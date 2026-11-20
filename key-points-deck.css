@@ -96,6 +96,10 @@
   min-height: 0;
 }
 
+/* No JS: all slides stay visible. JS adds .kpd-enhanced and shows one slide at a time. */
+.kpd-enhanced .kpd-slide { display: none; }
+.kpd-enhanced .kpd-slide.kpd-active { display: block; }
+
 .kpd-body {
   flex: 1;
   display: grid;
@@ -222,10 +226,6 @@
   cursor: pointer;
 }
 
-.kpd-dot.active {
-  background: #2ec4b6;
-}
-
 .kpd-counter {
   font-size: 14px;
   color: #c3ccdd;
@@ -241,7 +241,6 @@
   .kpd-body {
     grid-template-columns: 1fr;
     gap: 20px;
-    overflow-y: auto;
   }
 
   .kpd-row {

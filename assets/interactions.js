@@ -8,7 +8,6 @@
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/></svg>'
       : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
     toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    toggle.setAttribute('aria-pressed', String(light));
   }
   sync();
   toggle.addEventListener('click', () => {
@@ -27,6 +26,7 @@ if (artifactNav) {
     const readingLine = Math.max(nav.height + 32, window.innerHeight * 0.25);
     let current = -1;
     sections.forEach((section, index) => {
+      if (!section) return;
       if (section.getBoundingClientRect().top <= readingLine) current = index;
     });
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
@@ -38,7 +38,13 @@ if (artifactNav) {
       else link.removeAttribute('aria-current');
     });
   };
-  window.addEventListener('scroll', markCurrentArtifact, {passive:true});
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; markCurrentArtifact(); });
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', markCurrentArtifact);
   window.addEventListener('hashchange', markCurrentArtifact);
   markCurrentArtifact();

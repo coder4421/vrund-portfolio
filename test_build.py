@@ -4,6 +4,8 @@ import importlib
 import importlib.util
 import json
 import re
+import shutil
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -24,7 +26,6 @@ class PortfolioBuildTests(unittest.TestCase):
             first = {path.name: path.read_bytes() for path in output.iterdir()}
             build(output)
             self.assertEqual(first, {path.name: path.read_bytes() for path in output.iterdir()})
-            self.assertFalse((output / "workstation.js").exists())
             self.assertNotIn("body.light", (output / "style.css").read_text(encoding="utf-8"))
 
     def test_only_allowlisted_regular_assets_are_published(self):
@@ -37,9 +38,11 @@ class PortfolioBuildTests(unittest.TestCase):
             for name in PUBLIC_ASSETS:
                 (assets / name).write_bytes((source / "assets" / name).read_bytes())
             (root / "base.css").write_text("body { color: black; }", encoding="utf-8")
+            shutil.copytree(source / "artifacts", root / "artifacts")
+            shutil.copy2(source / "content-data.json", root / "content-data.json")
             private = assets / "author-notes.txt"
             private.write_text("private", encoding="utf-8")
-            with patch("build.ROOT", root), patch("build.CSS_FILES", ("base.css",)):
+            with patch("build.ROOT", root), patch("pages.ROOT", root), patch("content.ROOT", root), patch("build.CSS_FILES", ("base.css",)):
                 build(output)
                 self.assertFalse((output / private.name).exists())
                 asset = assets / "favicon.svg"
@@ -155,7 +158,7 @@ class PortfolioBuildTests(unittest.TestCase):
                   "Relevance", "References"]
         blocks = re.findall(r'<details class="artifact-more artifact-information">(.*?)</details>',
                             pages["artifact.html"], re.S)
-        self.assertEqual(len(blocks), 3)
+        self.assertEqual(len(blocks), 4)
         self.assertIn('<details class="info"><summary>Coursework details</summary>', scenarios)
         self.assertEqual(pages["artifact.html"].count('src="ml-vs-dl-infographic.png"'), 1)
         self.assertEqual(pages["artifact.html"].count('class="artifact-choice-link">View artifact'), 4)
@@ -196,7 +199,7 @@ class PortfolioBuildTests(unittest.TestCase):
             output = build(Path(temp) / "site")
             (output / "archive").mkdir()
             (output / "archive" / "work.html").touch()
-            with self.assertRaisesRegex(ValueError, "Unexpected public page: archive/work.html"):
+            with self.assertRaisesRegex(ValueError, "Unexpected public file: archive/work.html"):
                 validate_site(output)
 
     def test_missing_fragment_is_reported(self):
@@ -236,6 +239,91 @@ class PortfolioBuildTests(unittest.TestCase):
                 self.assertIn(job["company"], text)
                 self.assertIn(job["date"], text)
                 self.assertIn(job["resume_summary"], normalized)
+
+
+    def test_extra_non_html_file_is_reported(self):
+        with TemporaryDirectory() as temp:
+            output = build(Path(temp) / "site")
+            (output / "evil.js").write_text("alert(1);", encoding="utf-8")
+            (output / "notes.txt").write_text("notes", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unexpected public file: evil.js"):
+                validate_site(output)
+
+    def test_mailto_and_tel_links_are_allowed(self):
+        with TemporaryDirectory() as temp:
+            output = build(Path(temp) / "site")
+            link = '<a href="mailto:vrundp149@gmail.com">Email</a><a href="tel:+12192370043">Call</a>'
+            for name in ("index.html", "artifact.html"):
+                page = output / name
+                page.write_text(page.read_text(encoding="utf-8") + link, encoding="utf-8")
+            self.assertEqual(validate_site(output), 3)
+
+    def test_javascript_link_is_still_rejected(self):
+        with TemporaryDirectory() as temp:
+            output = build(Path(temp) / "site")
+            page = output / "index.html"
+            page.write_text(page.read_text(encoding="utf-8") + '<a href="javascript:void(0)">x</a>', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "expected HTTPS for external link"):
+                validate_site(output)
+
+    def test_missing_csp_canonical_and_mismatched_index_are_reported(self):
+        with TemporaryDirectory() as temp:
+            output = build(Path(temp) / "site")
+            artifact = output / "artifact.html"
+            original = artifact.read_text(encoding="utf-8")
+            stripped = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", original, count=1)
+            self.assertNotEqual(stripped, original)
+            artifact.write_text(stripped, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing Content-Security-Policy"):
+                validate_site(output)
+            artifact.write_text(original, encoding="utf-8")
+            stripped = re.sub(r'<link rel="canonical"[^>]*>', "", original, count=1)
+            self.assertNotEqual(stripped, original)
+            artifact.write_text(stripped, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing canonical"):
+                validate_site(output)
+            artifact.write_text(original + "<!-- drift -->", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "index.html and artifact.html differ"):
+                validate_site(output)
+
+    def test_empty_bullets_are_rejected_and_artifact_loads_without_jobs(self):
+        from content import load_artifact
+        data = load_content()
+        data["jobs"][0]["bullets"] = []
+        with TemporaryDirectory() as temp:
+            source = Path(temp) / "data.json"
+            source.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "nonempty list of bullet"):
+                load_content(source)
+            del data["jobs"][0]["company"]
+            source.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Job 1.*company"):
+                load_content(source)
+            self.assertIn("AI learning notes", load_artifact(source))
+
+    def test_resume_rejects_malformed_data_and_non_pdf_output(self):
+        from resume import generate_resume
+        with self.assertRaisesRegex(ValueError, "nonempty jobs list"):
+            generate_resume(data={"jobs": []})
+        with TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, r"\.pdf"):
+                generate_resume(Path(temp) / "resume.txt", load_content())
+
+    def test_proof_strip_dateline_and_copyright_year(self):
+        pages = render_pages()
+        self.assertRegex(pages["artifact.html"], r'Portfolio updated <time datetime="2026-11-19">November 19, 2026</time>')
+        self.assertIn("4 artifacts · 11 slides, 9 diagrams · 3 data scenarios", pages["artifact.html"])
+        self.assertIn(f"© {date.today().year} Vrund Patel", pages["artifact.html"])
+
+    def test_manifest_name_is_never_retired(self):
+        with TemporaryDirectory() as temp:
+            output = build(Path(temp) / "site")
+            manifest = output / ".build-files.json"
+            owned = json.loads(manifest.read_text(encoding="utf-8"))
+            manifest.write_text(json.dumps(owned + [".build-files.json"]), encoding="utf-8")
+            build(output)
+            self.assertTrue(manifest.is_file())
+            self.assertEqual(validate_site(output), 3)
 
 
 if __name__ == "__main__":

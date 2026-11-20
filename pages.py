@@ -1,7 +1,19 @@
 """Render portfolio HTML with no file writes or import side effects."""
 
+from datetime import date
 from html import escape
-from content import ROOT, load_content
+import re
+
+from content import ROOT, load_artifact
+
+
+def _newline_between_tags(html):
+    """Put each tag on its own line, except inside <pre> where >< is content."""
+    parts = re.split(r"(<pre\b.*?</pre>)", html, flags=re.S | re.I)
+    return "".join(
+        part if part.lower().startswith("<pre") else part.replace("><", ">\n<")
+        for part in parts
+    )
 
 
 def render_pages():
@@ -12,7 +24,7 @@ def render_pages():
 <div class="eyebrow">AI coursework · Vrund Patel</div>
 <h1>AI Learning <em>Artifacts</em></h1>
 <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, and three data challenge scenarios.</p>
-<p class="updated-label">4 artifacts · 11 slides, 9 diagrams · 3 data scenarios</p>
+<p class="updated-label">Portfolio updated <time datetime="2026-11-19">November 19, 2026</time> · 4 artifacts · 11 slides, 9 diagrams · 3 data scenarios</p>
 </div>
 <div class="artifact-layout">
 <nav class="artifact-jumps" aria-label="Artifact sections">
@@ -62,16 +74,16 @@ def render_pages():
 </div>
 <h2 class="artifact-details-heading">Artifact details</h2>'''
     first=(ROOT/'artifacts'/'screenwise.html').read_text(encoding='utf-8')
-    for level in range(3,0,-1):
-        first=first.replace(f'<h{level}', f'<h{level+2}').replace(f'</h{level}>', f'</h{level+2}>')
+    for level in range(4,0,-1):
+        first=re.sub(rf'<h{level}(?=[\s>])', f'<h{level+2}', first).replace(f'</h{level}>', f'</h{level+2}>')
     a+='<section class="first-artifact" id="artifact-1" aria-labelledby="screenwise-title">'+first+'</section>'
     a+=(ROOT/'artifacts'/'ml-vs-dl.html').read_text(encoding='utf-8')
     a+=(ROOT/'artifacts'/'key-concepts.html').read_text(encoding='utf-8')
     a += (ROOT / 'artifacts' / 'data-challenges-overview.html').read_text(encoding='utf-8')
-    notes = load_content()["artifact"].replace("<h1>", "<h2>").replace("</h1>", "</h2>")
+    notes = re.sub(r'<h1(?=[\s>])', '<h2', load_artifact()).replace('</h1>', '</h2>')
     body = a + '<section id="ai-notes" aria-label="AI notes archive"><details class="artifact-more"><summary>AI notes archive · 2022–2024</summary>' + notes + '</details></section></div></div>'
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{escape(description,quote=True)}"><meta name="color-scheme" content="dark light"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)} | Vrund Patel"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{site_url}/artifact.html"><meta property="og:image" content="{site_url}/portfolio-social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vrund Patel’s AI learning artifacts."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)} | Vrund Patel"><meta name="twitter:description" content="{escape(description,quote=True)}"><meta name="twitter:image" content="{site_url}/portfolio-social.png"><meta name="twitter:image:alt" content="Vrund Patel’s AI learning artifacts."><link rel="canonical" href="{site_url}/artifact.html"><title>{escape(title)} | Vrund Patel</title><script src="theme-init.js"></script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="style.css"></head><body class="artifact-page"><div class="safe-area-shield" aria-hidden="true"></div><a class="skip-link" href="#main-content">Skip to content</a><button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button><main id="main-content" tabindex="-1">{body}</main><footer><span>© 2026 Vrund Patel</span><span>AI Learning Artifacts</span></footer><script src="interactions.js" defer></script><script src="cascading-dots.js" defer></script><script src="key-points-deck.js" defer></script></body></html>'''
-    html = html.replace('><', '>\n<') + '\n'
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{escape(description,quote=True)}"><meta name="color-scheme" content="dark light"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)} | Vrund Patel"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{site_url}/artifact.html"><meta property="og:image" content="{site_url}/portfolio-social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vrund Patel’s AI learning artifacts."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)} | Vrund Patel"><meta name="twitter:description" content="{escape(description,quote=True)}"><meta name="twitter:image" content="{site_url}/portfolio-social.png"><meta name="twitter:image:alt" content="Vrund Patel’s AI learning artifacts."><link rel="canonical" href="{site_url}/artifact.html"><title>{escape(title)} | Vrund Patel</title><script src="theme-init.js"></script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="style.css"></head><body class="artifact-page"><div class="safe-area-shield" aria-hidden="true"></div><a class="skip-link" href="#main-content">Skip to content</a><button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button><main id="main-content" tabindex="-1">{body}</main><footer><span>© {date.today().year} Vrund Patel</span><span>AI Learning Artifacts</span></footer><script src="interactions.js" defer></script><script src="cascading-dots.js" defer></script><script src="key-points-deck.js" defer></script></body></html>'''
+    html = _newline_between_tags(html) + '\n'
     pages = {
         'index.html': html,
         'artifact.html': html,
@@ -84,7 +96,12 @@ def render_pages():
         "base-uri 'none'; form-action 'none'"
     )
     meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
-    return {name: markup.replace("<head>", f"<head>\n{meta}", 1) for name, markup in pages.items()}
+    for name, markup in pages.items():
+        injected, count = re.subn(r'<head[^>]*>', lambda match: match.group(0) + f'\n{meta}', markup, count=1)
+        if count != 1 or 'Content-Security-Policy' not in injected:
+            raise ValueError(f"CSP injection failed for {name}")
+        pages[name] = injected
+    return pages
 
 
 if __name__ == "__main__":

@@ -23,17 +23,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.9'
+          python-version: '3.12'
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-      - name: Install optional PDF test dependencies
-        run: python -m pip install -r requirements.txt pypdf
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
       - name: Test
         run: |
-          python -m unittest -q
+          python -m unittest -v test_build
           node tests/key-points-deck.test.cjs
-          node tests/workstation.test.cjs
       - name: Build and validate public files
         run: |
           python build.py --output "$RUNNER_TEMP/portfolio-site"

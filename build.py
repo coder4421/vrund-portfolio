@@ -47,7 +47,7 @@ def build(output_dir=None):
                 pdf.unlink()
         for artifact in staged.iterdir():
             artifact.replace(output / artifact.name)
-        for name in set(previous) - set(generated):
+        for name in set(previous) - set(generated) - {".build-files.json"}:
             retired = output / name
             if retired.is_file() or retired.is_symlink():
                 retired.unlink()

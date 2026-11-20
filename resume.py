@@ -5,10 +5,20 @@ from html import escape
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from content import ROOT, load_content
+from content import ROOT, load_content, validate_content
 
 
 def generate_resume(output=None, data=None):
+    data = load_content() if data is None else validate_content(data)
+    for field in ("contact_email", "contact_phone", "profile", "skills"):
+        if not isinstance(data.get(field), str) or not data[field].strip():
+            raise ValueError(f"Résumé data needs a nonempty {field} string.")
+    destination = Path(output) if output is not None else ROOT / "assets" / "Vrund_Patel_Resume.pdf"
+    destination = destination.resolve()
+    if destination.suffix.lower() != ".pdf":
+        raise ValueError("Résumé output must be a .pdf file.")
+    if destination == ROOT or destination in ROOT.parents:
+        raise ValueError("Résumé output must not overwrite the source directory.")
     try:
         import reportlab
         from reportlab.lib.colors import HexColor
@@ -21,10 +31,10 @@ def generate_resume(output=None, data=None):
             "Résumé generation needs ReportLab. Install requirements.txt in your Python environment."
         ) from error
 
-    data = load_content() if data is None else data
-    destination = Path(output) if output is not None else ROOT / "assets" / "Vrund_Patel_Resume.pdf"
-    destination = destination.resolve()
     fonts = Path(reportlab.__file__).resolve().parent / "fonts"
+    for name in ("Vera.ttf", "VeraBd.ttf"):
+        if not (fonts / name).is_file():
+            raise RuntimeError(f"Résumé font is missing from the ReportLab install: {fonts / name}")
     pdfmetrics.registerFont(TTFont("Resume", str(fonts / "Vera.ttf")))
     pdfmetrics.registerFont(TTFont("ResumeBold", str(fonts / "VeraBd.ttf")))
     styles = {
@@ -48,23 +58,15 @@ def generate_resume(output=None, data=None):
 
     add("VRUND PATEL", "name")
     add("JAVA FULL STACK DEVELOPER | HEALTHCARE APPLICATIONS", "subtitle")
-    add('<link href="mailto:vrundp149@gmail.com">vrundp149@gmail.com</link> | 219-237-0043')
+    add(f'<link href="mailto:{escape(data["contact_email"])}">{escape(data["contact_email"])}</link> | {escape(data["contact_phone"])}')
     add("PROFILE", "section")
-    add(
-        "Software developer with a career beginning in 2015 and recent experience at Cigna Evernorth, "
-        "Centene, and Gentiva Health. Experience in Java/Spring applications, healthcare API integration, "
-        "authentication, Python automation, and web interfaces. Currently studying AI and machine learning."
-    )
+    add(data["profile"])
     add("CORE SKILLS", "section")
-    add(
-        "Java, Spring Boot, Spring MVC, Spring Security, Hibernate/JPA, REST, FHIR, OAuth2/OpenID Connect, "
-        "Angular, React, TypeScript, Python, Django, Pandas, Oracle, MySQL, PostgreSQL, MongoDB, AWS, "
-        "Docker, Jenkins, Maven, Git, JUnit, Mockito, SonarQube."
-    )
+    add(data["skills"])
     add("PROFESSIONAL EXPERIENCE", "section")
     for job in data["jobs"]:
         add(f'{escape(job["company"])} | {escape(job["role"])}', "role")
-        add(f'{escape(job["date"])}<br/>{escape(job["resume_summary"])}')
+        add(f'{escape(job["date"])}<br/>{escape(job["resume_summary"])}<br/>{escape(job["tech"])}')
     add("SELECTED WORK", "section")
     add(
         '<link href="https://coder4421.github.io/vrund-portfolio/artifact.html">'
