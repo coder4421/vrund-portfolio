@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Web3 Portfolio Preview — Vrund Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F0; --bg2:#ECEEE6; --surface:#FFFFFF; --surface2:#F8F9F4;
+  --ink:#121713; --muted:#5B665E; --line:#DDE1D6;
+  --lime:#3F6212; --lime-bright:#84CC16; --lime-soft:#ECFCCB;
+  --dark:#0C120E; --dark2:#141B16;
+  --amber:#D97706; --teal:#0F766E;
+  --radius:18px;
+  --font:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0A0E0B; --bg2:#0F1511; --surface:#131A15; --surface2:#171F19; --ink:#EDF2EA; --muted:#9AA79E; --line:#263028; --lime:#BFF747; --lime-bright:#BFF747; --lime-soft:#1E2E12; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--dark);color:#BFF747;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px}
+@media(prefers-color-scheme:dark){.logo-mark{background:#BFF747;color:#0C120E}}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:7px 10px;border-radius:999px;background:var(--surface)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--surface2)}
+
+/* HERO */
+.hero{padding:44px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:700;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--lime-bright);display:inline-block}
+h1{font-size:clamp(36px,6vw,64px);line-height:.95;letter-spacing:-.04em;margin:14px 0 16px;font-weight:800}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.verdict{margin-top:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+@media(max-width:760px){.verdict{grid-template-columns:1fr}}
+.verdict-card{background:var(--dark);color:#EAF0E8;border-radius:20px;padding:22px}
+@media(prefers-color-scheme:dark){.verdict-card{background:#171F19;border:1px solid var(--line)}}
+.verdict-card h3{margin:0 0 8px;font-size:15px}
+.verdict-card p{margin:0;color:#B9C4B9;font-size:14px;line-height:1.6}
+.verdict-card strong{color:#BFF747}
+.score-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.score-row:last-child{border:none}
+.bar{height:6px;background:var(--bg2);border-radius:999px;overflow:hidden;width:110px}
+.bar i{display:block;height:100%;background:var(--lime-bright);border-radius:999px}
+
+/* BROWSER MOCK */
+.browser{margin:28px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.browser-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.mock{padding:0;background:#0B100E;color:#EDF2EA}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #222D24;flex-wrap:wrap;gap:12px}
+.mock-nav b{letter-spacing:-.02em}
+.mock-links{display:flex;gap:6px;flex-wrap:wrap}
+.mock-links span{font-size:12px;padding:7px 10px;border-radius:999px;border:1px solid #2A352C}
+.mock-links span.active{background:#BFF747;color:#0B100E;border-color:#BFF747;font-weight:800}
+.mock-hero{padding:28px 20px 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:760px){.mock-hero{grid-template-columns:1fr}}
+.mock-hero h2{font-size:32px;line-height:1;letter-spacing:-.03em;margin:8px 0 10px}
+.mock-hero h2 span{color:#BFF747}
+.mock-hero p{color:#9FB0A1;font-size:14px;margin:0}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-family:var(--mono);font-size:11px;padding:7px 9px;border-radius:999px;background:#162017;border:1px solid #2A352C}
+.wallet{background:#131A15;border:1px solid #2A352C;border-radius:16px;padding:16px}
+.wallet-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:#8A9A8D;text-transform:uppercase;letter-spacing:.08em}
+.wallet-addr{font-family:var(--mono);font-size:13px;background:#0B100E;border:1px solid #2A352C;border-radius:10px;padding:10px;margin:12px 0;word-break:break-all}
+.btn-lime{background:#BFF747;color:#0B100E;border:none;font-weight:800;padding:12px 16px;border-radius:999px;cursor:pointer;width:100%}
+.btn-ghost{background:transparent;color:#EDF2EA;border:1px solid #334033;padding:11px 14px;border-radius:999px;cursor:pointer}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px 20px}
+@media(max-width:760px){.mock-grid{grid-template-columns:1fr}}
+.artifact{background:#131A15;border:1px solid #263028;border-radius:16px;padding:16px}
+.artifact-top{display:flex;justify-content:space-between;align-items:center}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:999px;background:#1E2E12;color:#BFF747;border:1px solid #2E441C}
+.badge.amber{background:#2A1E08;color:#FBBF24;border-color:#4A3410}
+.artifact h4{margin:10px 0 6px;font-size:15px;line-height:1.3}
+.artifact p{margin:0;color:#93A495;font-size:13px;line-height:1.5}
+.artifact-foot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:#8A9A8D}
+.progress{height:5px;background:#222D24;border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:#BFF747}
+
+/* SECTIONS */
+section{padding:36px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:28px;letter-spacing:-.03em;line-height:1;margin:6px 0 0}
+.sec-head p{color:var(--muted);max-width:560px;margin:0;font-size:15px}
+
+/* FRAMEWORK PICKER */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--surface);padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-family:var(--font)}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.fw-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.card p{color:var(--muted);font-size:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kv b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+.kv span{font-weight:700;font-size:14px}
+pre{background:#0B100E;color:#D1E7C5;border-radius:16px;padding:18px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;margin:0}
+pre .c{color:#7A8F7D} pre .k{color:#BFF747} pre .s{color:#FDE68A}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:999px;background:var(--lime-soft);color:var(--lime);font-weight:700;margin:2px}
+
+/* ARCH */
+.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.arch{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.arch{grid-template-columns:1fr}}
+.arch-step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.arch-step::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--muted);z-index:2}
+.arch-step:last-child::after{display:none}
+@media(max-width:900px){.arch-step::after{display:none}}
+.arch-step i{font-family:var(--mono);font-size:11px;color:var(--lime);font-style:normal;font-weight:700}
+.arch-step h4{margin:8px 0 6px;font-size:15px}
+.arch-step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* COMPONENT PLAYGROUND */
+.play{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.play{grid-template-columns:1fr}}
+.comp-demo{border:1px dashed var(--line);border-radius:16px;padding:18px;background:var(--surface2)}
+.btn{border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--surface)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-lime2{background:#BFF747;color:#0B100E;border-color:#BFF747}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);font-size:14px;padding-bottom:14px;margin:0}
+.switch-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.filter-btn{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.filter-btn.active{background:var(--ink);color:var(--bg)}
+
+/* TABLE */
+.table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:14px 16px;background:var(--surface2);font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800}
+@media(max-width:680px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border-top:1px solid var(--line);padding:10px 0} td{border:none;padding:6px 16px} }
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px}
+.step h4{margin:12px 0 6px;font-size:15px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.step code{font-family:var(--mono);font-size:11px;background:var(--bg2);padding:2px 5px;border-radius:6px}
+
+/* FOOTER CTA */
+.cta{background:var(--dark);color:#EDF2EA;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+@media(max-width:760px){.cta{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){.cta{border:1px solid var(--line);background:#131A15}}
+.cta h2{margin:0 0 8px;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.cta p{color:#A8B8AA;margin:0;font-size:15px}
+.cta-box{background:#0B100E;border:1px solid #2A352C;border-radius:16px;padding:16px;font-family:var(--mono);font-size:12px;line-height:1.8;color:#BFF747;overflow:auto}
+.foot{padding:22px 0 36px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <div class="logo"><span class="logo-mark">VP</span> Vrund Patel <span class="pill" style="margin-left:6px">Preview</span></div>
+  <nav class="nav"><a href="#look">How it looks</a><a href="#stack">Stack</a><a href="#components">Components</a><a href="#plan">Migration plan</a></nav>
+</div></header>
+
+<div class="wrap">
+  <!-- HERO / VERDICT -->
+  <div class="hero">
+    <div class="eyebrow">Web3 architecture • Framework conversion • Honest take</div>
+    <h1>Your portfolio,<br>rebuilt like a <em>product</em> —<br>not a static page.</h1>
+    <p class="lede">You asked what I think about moving to React / Next.js / Astro + Tailwind + TypeScript + shadcn/ui &amp; Radix. Short answer: <strong style="color:var(--ink)">do it — but with Astro or Next.js, not plain React.</strong> Here’s exactly how it would look and feel.</p>
+
+    <div class="verdict">
+      <div class="verdict-card">
+        <h3>💡 My recommendation</h3>
+        <p><strong>Next.js (App Router) if you want a career skill</strong> — it’s what healthcare / enterprise teams actually hire for, pairs with your Spring Boot APIs, and deploys cleanly. <strong>Astro if you want the fastest portfolio</strong> — near-zero JS by default, Lighthouse scores in the high 90s are realistic, and you can still drop in React islands for the deck &amp; demos. Plain Vite + React is fine, but you lose routing, SEO, and image handling for free.</p>
+        <p style="margin-top:10px">Web3 styling ≠ Web3 tech. You don’t need a wallet or blockchain to get the look — dark glass, mono type, on-chain-style cards, and verifiable artifact blocks give you the aesthetic without the gimmick.</p>
+      </div>
+      <div class="score-card">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Fit for your portfolio</div>
+        <div class="score-row"><span>Next.js + shadcn/ui</span><span class="bar"><i style="width:96%"></i></span><b>9.6</b></div>
+        <div class="score-row"><span>Astro + React islands</span><span class="bar"><i style="width:92%"></i></span><b>9.2</b></div>
+        <div class="score-row"><span>Vite + React SPA</span><span class="bar"><i style="width:74%"></i></span><b>7.4</b></div>
+        <div class="score-row"><span>Stay static HTML</span><span class="bar"><i style="width:58%"></i></span><b>5.8</b></div>
+        <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Scores weigh: hiring signal, speed, maintainability for 5+ artifacts, and GitHub Pages / Vercel deploy.</p>
+      </div>
+    </div>
+
+    <!-- BROWSER MOCK -->
+    <div class="browser" id="look">
+      <div class="browser-bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><div class="url"><span>vrundpatel.dev</span><span>○ Proposed domain — mock</span></div><span class="pill">Next.js</span></div>
+      <div class="mock">
+        <div class="mock-nav"><b>◈ vrundpatel<span style="color:#BFF747">.dev</span></b><div class="mock-links"><span class="active">Artifacts</span><span>About</span><span>Experience</span><span>Contact</span></div><button class="btn-ghost" onclick="toggleMockTheme(this)">☀ Light</button></div>
+        <div class="mock-hero">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#BFF747">JAVA FULL STACK • HEALTHCARE • AI — ALML-500</div>
+            <h2>Building reliable<br>healthcare software,<br><span>learning AI in public.</span></h2>
+            <p>Spring Boot &amp; FHIR APIs at Cigna Evernorth by day. A growing portfolio of AI artifacts — chatbots, neural nets, and data challenges — documented like products, not homework.</p>
+            <div class="chiprow"><span class="chip">⬢ 5 Artifacts</span><span class="chip">⬢ 11-slide deck</span><span class="chip">⬢ TypeScript</span><span class="chip">⬢ shadcn/ui</span></div>
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn-lime" style="width:auto;padding:12px 18px">View artifacts →</button><button class="btn-ghost">Résumé ↓</button></div>
+          </div>
+          <div class="wallet">
+            <div class="wallet-head"><span>Developer identity</span><span style="color:#BFF747">● Verified</span></div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:14px"><div style="width:48px;height:48px;border-radius:12px;background:#BFF747;color:#0B100E;display:grid;place-items:center;font-weight:800;font-size:18px">VP</div><div><b>Vrund Patel</b><div style="font-size:13px;color:#93A495">Full Stack Developer • Since 2015</div></div></div>
+            <div class="wallet-addr">github.com/coder4421/vrund-portfolio<br>stack: Next.js • Tailwind • TS • Radix</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+              <div style="background:#0B100E;border:1px solid #263028;border-radius:10px;padding:10px"><b style="font-size:18px">10+</b><div style="font-size:11px;color:#8A9A8D">Years exp.</div></div>
+              <div style="background:#0B100E;border:1px solid #263028;border-radius:10px;padding:10px"><b style="font-size:18px">5</b><div style="font-size:11px;color:#8A9A8D">AI artifacts</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:0 20px 8px;display:flex;gap:8px;flex-wrap:wrap" id="mockFilters">
+          <button class="filter-btn active" data-f="all" style="background:#BFF747;color:#0B100E;border-color:#BFF747">All artifacts</button>
+          <button class="filter-btn" data-f="ai" style="background:transparent;color:#EDF2EA;border-color:#334033">AI / ML</button>
+          <button class="filter-btn" data-f="data" style="background:transparent;color:#EDF2EA;border-color:#334033">Data</button>
+          <button class="filter-btn" data-f="lead" style="background:transparent;color:#EDF2EA;border-color:#334033">Leadership</button>
+        </div>
+        <div class="mock-grid" id="mockGrid">
+          <article class="artifact" data-cat="ai"><div class="artifact-top"><span class="badge">Artifact 01 • Live</span><span>↗</span></div><h4>ScreenWise — Two-Mode Family Chatbot</h4><p>Safe, age-aware chatbot built with Raghvendra, Mitang &amp; Vincent. Parent &amp; kid modes.</p><div class="progress"><i style="width:100%"></i></div><div class="artifact-foot"><span>Oct 24, 2026</span><span>View →</span></div></article>
+          <article class="artifact" data-cat="ai"><div class="artifact-top"><span class="badge">Artifact 02 • Live</span><span>↗</span></div><h4>ML vs Deep Learning</h4><p>Spam detection vs medical image analysis — when simple models beat deep nets, and when they don’t.</p><div class="progress"><i style="width:100%"></i></div><div class="artifact-foot"><span>ALML-500</span><span>View →</span></div></article>
+          <article class="artifact" data-cat="ai"><div class="artifact-top"><span class="badge">Artifact 03 • Live</span><span>↗</span></div><h4>Key Concepts in AI &amp; ML</h4><p>Interactive 11-slide deck, 9 diagrams — from neural networks to leading change.</p><div class="progress"><i style="width:100%"></i></div><div class="artifact-foot"><span>11 slides</span><span>Open deck →</span></div></article>
+          <article class="artifact" data-cat="data"><div class="artifact-top"><span class="badge">Artifact 04 • Live</span><span>↗</span></div><h4>Data Challenge Scenarios</h4><p>Leakage, duplicates &amp; honest evaluation — with a live split demo you can toggle.</p><div class="progress"><i style="width:100%"></i></div><div class="artifact-foot"><span>Interactive</span><span>View →</span></div></article>
+          <article class="artifact" data-cat="lead"><div class="artifact-top"><span class="badge amber">Artifact 05 • Draft</span><span>◐</span></div><h4>Leading Change with AI</h4><p>10 communication strategies, 12 presentation principles, applied to healthcare IT.</p><div class="progress"><i style="width:70%;background:#FBBF24"></i></div><div class="artifact-foot"><span>In progress</span><span>Preview →</span></div></article>
+          <article class="artifact" data-cat="ai"><div class="artifact-top"><span class="badge amber">Next • Planned</span><span>○</span></div><h4>Small Classifier — Spam Detection</h4><p>Logistic Regression + Naive Bayes with TF-IDF, called from a Spring Boot API.</p><div class="progress"><i style="width:25%;background:#FBBF24"></i></div><div class="artifact-foot"><span>Coming soon</span><span>—</span></div></article>
+        </div>
+        <div style="padding:0 20px 18px;font-family:var(--mono);font-size:11px;color:#6B7D6E">↑ This is a live mock inside this page — try the filters and the Light button. In Next.js each card is a &lt;ArtifactCard /&gt; component.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK PICKER -->
+  <section id="stack">
+    <div class="sec-head"><div><div class="eyebrow">Choose your framework</div><h2>Tap one — see the trade-off instantly</h2></div><p>All three use the same Tailwind + TypeScript + shadcn/ui layer. The difference is how much JavaScript you ship and how you grow.</p></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-fw="next">▲ Next.js — Recommended for you</button>
+      <button class="tab" data-fw="astro">◆ Astro — Fastest portfolio</button>
+      <button class="tab" data-fw="vite">● Vite + React — Simplest SPA</button>
+    </div>
+    <div class="fw-grid">
+      <div class="card" id="fwDetail"></div>
+      <div><pre id="fwCode"></pre><div style="margin-top:12px" id="fwTags"></div></div>
+    </div>
+
+    <div style="margin-top:16px" class="card">
+      <h3>What a <em>real</em> Web3 layer would add — optional, phase 2</h3>
+      <p>The stack above is Web3-<em>styled</em> Web2, which is the right core for a portfolio. If you want actual Web3 architecture later, it slots in as an extra layer — not a rewrite:</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="tag">ENS name as identity (vrund.eth)</span><span class="tag">IPFS / Arweave mirror of the build</span><span class="tag">Hash of each artifact anchored on-chain — tamper-proof “this existed on this date”</span><span class="tag">Optional wallet sign-in (SIWE) — no wallet required to view</span></div>
+      <p style="margin-top:10px"><b>Trade-off:</b> real credibility signal for Web3 roles, but extra cost, complexity, and friction for instructors who just need a link that opens. Recommendation: ship the Next.js/Astro core first, add the IPFS mirror + artifact hashes as a “Verified ↗” badge once the site is live.</p>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="eyebrow" style="margin-bottom:12px">Architecture — how the pieces fit</div>
+      <div class="arch">
+        <div class="arch-step"><i>01 / CONTENT</i><h4>MDX + TypeScript</h4><p>Each artifact is a typed <code>.mdx</code> file with the 10 course fields as frontmatter. No CMS needed.</p></div>
+        <div class="arch-step"><i>02 / UI</i><h4>shadcn/ui + Radix</h4><p>Accessible Dialog, Tabs, Accordion, Tooltip — you own the code, no locked library.</p></div>
+        <div class="arch-step"><i>03 / STYLE</i><h4>Tailwind CSS</h4><p>Design tokens in <code>tailwind.config.ts</code>. Dark mode is a class, not a rewrite.</p></div>
+        <div class="arch-step"><i>04 / FRAMEWORK</i><h4>Next.js / Astro</h4><p>Static export for your portfolio, server power when you add the classifier API demo.</p></div>
+        <div class="arch-step"><i>05 / DEPLOY</i><h4>Vercel or Pages</h4><p>Push to GitHub → auto-deploy. Keep <code>coder4421.github.io</code> or move to a custom domain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="sec-head"><div><div class="eyebrow">shadcn/ui + Radix in action</div><h2>What the component library actually gives you</h2></div><p>Not a theme you fight — small, copy-in components built on Radix primitives. Keyboard, focus, and screen-reader behavior come free.</p></div>
+    <div class="play">
+      <div class="card">
+        <h3>Buttons, badges &amp; cards — your design system</h3>
+        <p>One source of truth. Change a token, every artifact updates.</p>
+        <div class="comp-demo">
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary">Primary</button><button class="btn btn-lime2">Lime CTA</button><button class="btn">Outline</button><button class="btn" style="border-style:dashed">Ghost</button></div>
+          <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag">Badge: Live</span><span class="tag" style="background:#FEF3C7;color:#92400E">Badge: Draft</span><span class="tag" style="background:#E0F2FE;color:#075985">TypeScript</span><span class="tag" style="background:#FCE7F3;color:#9D174D">Radix</span></div>
+          <div style="margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px"><b style="font-size:14px">Card component</b><p style="margin:4px 0 0;font-size:13px">Header, content, footer slots — used for every artifact, experience role, and course.</p></div>
+        </div>
+        <div style="margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--bg2);border-radius:10px;padding:12px">npx shadcn@latest add button card badge tabs dialog accordion</div>
+      </div>
+      <div class="card">
+        <h3>Radix Accordion — the 10-field block, reimagined</h3>
+        <p>Instead of a long static list, instructors expand what they need. Fully keyboard accessible.</p>
+        <details open><summary>Title, Introduction &amp; Objective — Artifact 04</summary><p>Data Challenge Scenarios: spot leakage and duplicate contamination before they inflate a model’s score. Objective — demonstrate honest evaluation with row vs cluster splits.</p></details>
+        <details><summary>Process &amp; Tools</summary><p>Python, scikit-learn, and a hand-built split demo. In the React version this becomes a client island — the rest of the page stays static and fast.</p></details>
+        <details><summary>Value &amp; Relevance</summary><p>Directly mirrors healthcare ML risk: a model that looks 99% accurate in the lab and fails on a new hospital site. That’s why evaluation design matters.</p></details>
+        <p style="font-size:13px;margin-top:12px">💡 Your current site already has this content — migration is mostly <em>re-housing</em> it in components, not rewriting it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section>
+    <div class="sec-head"><div><div class="eyebrow">Before vs after</div><h2>What actually changes</h2></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>Today — Static HTML</th><th>Next.js + Tailwind + shadcn</th><th>Astro + Islands</th></tr></thead>
+      <tbody>
+        <tr><td>Adding Artifact 06</td><td>Copy a page, hand-edit nav, proof strip, index cards</td><td><b>Add one MDX file</b> — nav, cards &amp; counts update automatically</td><td>Same — one content file</td></tr>
+        <tr><td>JavaScript shipped</td><td>Small, but duplicated per page</td><td>~90–120 KB (React runtime)</td><td><b>~0–15 KB</b> — JS only where interactive</td></tr>
+        <tr><td>Deck &amp; demos</td><td>Vanilla JS, re-wired per page</td><td>Real React components — reuse your KeyPointsDeck.jsx as-is</td><td>Same React components, loaded as islands</td></tr>
+        <tr><td>Dark / light mode</td><td>CSS per page, easy to drift</td><td>One token set, one toggle, everywhere</td><td>One token set, one toggle</td></tr>
+        <tr><td>Deploy</td><td>Python build → GitHub Pages</td><td>Git push → Vercel (or static export → Pages)</td><td>Git push → Pages / Vercel / Netlify</td></tr>
+        <tr><td>Hiring signal</td><td>Shows craft, not modern stack</td><td><b>Strongest</b> — TS + Next.js is the job-posting stack</td><td>Strong — modern, performance-focused</td></tr>
+      </tbody>
+    </table></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px" class="play">
+      <div class="card" style="border-color:#BBF7D0"><h3>✓ Worth it if…</h3><p>You’ll keep adding artifacts (you need 5+, classifier next), you want the React deck native instead of ported, and you want a portfolio that itself proves the stack on your résumé.</p></div>
+      <div class="card" style="border-color:#FDE68A"><h3>⚠ Honest downsides</h3><p>Build step &amp; <code>node_modules</code> where today there’s none, a weekend to migrate properly, and GitHub Pages needs a static-export config with Next.js. None are blockers — just don’t migrate the night before a deadline.</p></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="plan">
+    <div class="sec-head"><div><div class="eyebrow">Migration plan — your Route B, visualised</div><h2>Five steps, no big-bang rewrite</h2></div><p>You already chose Route B on Nov 17 — full React/Next.js rebuild on a <b>react-rebuild</b> branch, current site stays live until the new one is verified.</p></div>
+    <div class="road">
+      <div class="step"><div class="step-num">1</div><h4>Scaffold</h4><p><code>create-next-app</code> with TS + Tailwind + App Router. Add shadcn/ui, port your design tokens (dark hero, blue→lime accent, mint CTA).</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Components first</h4><p>Build <code>ArtifactCard</code>, <code>InfoBlock</code>, <code>ProofStrip</code>, nav &amp; footer once — from your current pages as the spec.</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Port content</h4><p>Artifacts 01–04 become MDX. Drop in <code>KeyPointsDeck.jsx</code> and the Artifact 04 React component natively — no more zips.</p></div>
+      <div class="step"><div class="step-num">4</div><h4>Verify parity</h4><p>Same URLs (<code>/artifact</code> preserved), 10-field blocks, references, no-JS fallback checked, 360px + desktop.</p></div>
+      <div class="step"><div class="step-num">5</div><h4>Ship</h4><p>Swap the Pages workflow only after local verification. Merge to <code>main</code>, keep the old build tagged as fallback.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div><h2>My call: Next.js for the main site,<br>Astro thinking for speed.</h2><p>Start Next.js + TypeScript + Tailwind + shadcn/ui on the <b>react-rebuild</b> branch. Keep every artifact’s content — just give it components, types, and a design system. If Lighthouse or load time ever bothers you, the same components port to Astro islands later with little pain.</p><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a href="https://github.com/coder4421/vrund-portfolio" target="_blank" rel="noopener" style="background:#BFF747;color:#0B100E;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Current repo ↗</a><a href="https://ui.shadcn.com" target="_blank" rel="noopener" style="border:1px solid #334033;color:#EDF2EA;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">shadcn/ui ↗</a></div></div>
+    <div class="cta-box">$ npx create-next-app@latest vrund-portfolio \<br>&nbsp;&nbsp;--typescript --tailwind --app<br>$ npx shadcn@latest init<br>$ npx shadcn@latest add button card<br>&nbsp;&nbsp;badge tabs accordion dialog<br><span style="color:#8A9A8D"># branch: react-rebuild — main stays live</span></div>
+  </div>
+
+  <div class="foot"><span>Preview built for Vrund Patel • ALML-500 portfolio • Content from the live site as of Nov 19, 2026</span><span>Next.js • Astro • Tailwind • TypeScript • shadcn/ui • Radix</span></div>
+</div>
+
+<script>
+var FW={
+ next:{title:"Next.js 15 — App Router",desc:"The full-stack React framework. Your portfolio stays static-fast (SSG), but you gain file-based routing, metadata/SEO per artifact, image optimisation, and a real API route later for the Spring Boot classifier demo.",kv:[["Best for","Career + growth"],["JS shipped","~100 KB"],["Deploy","Vercel / Pages (static export)"],["Learning curve","Medium — you know React basics"]],code:'<span class="c">// app/artifacts/[slug]/page.tsx — typed, server-rendered</span>\n<span class="k">import</span> { ArtifactCard } <span class="k">from</span> <span class="s">"@/components/artifact-card"</span>\n<span class="k">import</span> { getArtifact } <span class="k">from</span> <span class="s">"@/lib/artifacts"</span>\n\n<span class="k">export default async function</span> Page({ params }) {\n  <span class="k">const</span> a = <span class="k">await</span> getArtifact(params.slug)\n  <span class="k">return</span> &lt;ArtifactCard {...a} /&gt;\n}',tags:["TypeScript","Tailwind CSS","shadcn/ui","Radix","App Router","MDX"]},
+ astro:{title:"Astro 5 — Content-first, islands of React",desc:"Ships HTML with almost no JavaScript. Your KeyPointsDeck and split demo load as React islands only on the pages that need them. Best Lighthouse scores of the three, slightly less common on job postings than Next.js.",kv:[["Best for","Speed + simplicity"],["JS shipped","~0–15 KB"],["Deploy","Pages / Netlify / Vercel"],["Learning curve","Low — HTML-first"]],code:'<span class="c">--- // artifacts/key-concepts.astro — zero JS by default</span>\n<span class="k">import</span> Deck <span class="k">from</span> <span class="s">"../components/KeyPointsDeck.jsx"</span>\n<span class="k">import</span> Layout <span class="k">from</span> <span class="s">"../layouts/Base.astro"</span>\n---\n&lt;Layout title=<span class="s">"Key Concepts"</span>&gt;\n  &lt;Deck client:visible /&gt; <span class="c">{/* island */}</span>\n&lt;/Layout&gt;',tags:["Astro Islands","React","Tailwind CSS","TypeScript","MDX Collections"]},
+ vite:{title:"Vite + React — Single-page app",desc:"Fastest to start, but everything is client-rendered: weaker SEO, no per-artifact routes without extra setup, and the instructor link (artifact.html) becomes hash routing. Fine for a demo, weakest for a portfolio that needs to be found and shared.",kv:[["Best for","Quick prototypes"],["JS shipped","~140 KB+"],["Deploy","Any static host"],["Learning curve","Lowest"]],code:'<span class="c">// src/App.tsx — one page renders everything</span>\n<span class="k">import</span> { ArtifactCard } <span class="k">from</span> <span class="s">"./components/ArtifactCard"</span>\n\n<span class="k">export function</span> App() {\n  <span class="k">return</span> &lt;ArtifactCard title=<span class="s">"ScreenWise"</span> /&gt;\n}\n<span class="c">// No SSR, no file routing, no metadata API</span>',tags:["React","Vite","Tailwind CSS","TypeScript"]}
+};
+function renderFW(key){
+  var d=FW[key]; if(!d) return;
+  document.getElementById('fwDetail').innerHTML='<h3>'+d.title+'</h3><p>'+d.desc+'</p><div class="kv">'+d.kv.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+  document.getElementById('fwCode').innerHTML=d.code;
+  document.getElementById('fwTags').innerHTML=d.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('');
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.fw===key)});
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){renderFW(b.dataset.fw)})});
+renderFW('next');
+
+// Mock filters
+document.querySelectorAll('#mockFilters .filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('#mockFilters .filter-btn').forEach(function(b){b.classList.remove('active');b.style.background='transparent';b.style.color='#EDF2EA';b.style.borderColor='#334033'});
+    btn.classList.add('active'); btn.style.background='#BFF747'; btn.style.color='#0B100E'; btn.style.borderColor='#BFF747';
+    var f=btn.dataset.f;
+    document.querySelectorAll('#mockGrid .artifact').forEach(function(c){ c.classList.toggle('hidden', !(f==='all'||c.dataset.cat===f)); });
+  });
+});
+function toggleMockTheme(btn){
+  var mock=document.querySelector('.mock'); var light=mock.dataset.light==='1';
+  if(light){ mock.style.background='#0B100E'; mock.style.color='#EDF2EA'; mock.dataset.light='0'; btn.textContent='☀ Light'; }
+  else{ mock.style.background='#F4F5F0'; mock.style.color='#121713'; mock.dataset.light='1'; btn.textContent='🌙 Dark'; }
+}
+</script>
+</body>
+</html>

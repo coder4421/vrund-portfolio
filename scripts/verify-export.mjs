@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { copyFileSync, readFileSync, readdirSync } from "node:fs";
+
+for (const route of ["artifact", "data-challenge-scenarios"]) {
+  copyFileSync(`out/${route}/index.html`, `out/${route}.html`);
+}
+const home = readFileSync("out/index.html", "utf8");
+const artifact = readFileSync("out/artifact.html", "utf8");
+const scenarios = readFileSync("out/data-challenge-scenarios.html", "utf8");
+assert.match(home, /href="\/vrund-portfolio\/artifact\.html"/);
+const blocks = [...artifact.matchAll(/<details[^>]+class="[^"]*artifact-information[^"]*"[^>]*>(.*?)<\/details>/gs)];
+assert.equal(blocks.length, 4);
+const labels = ["Title", "Introduction", "Description", "Objective", "Process", "Tools and Technologies Used", "Value Proposition", "Unique Value", "Relevance", "References"];
+for (const [, block] of blocks) {
+  assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
+}
+assert.equal((artifact.match(/aria-label="Go to slide \d+"/g) ?? []).length, 11);
+assert.match(scenarios, /Bonawitz/);
+const forbidden = /Professional reflection|Reflections for this artifact|contact_phone|github\.com\/coder4421|linkedin\.com/i;
+assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
+assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));
+console.log("Verified the static instructor URL, 4 ten-field blocks, 11 slide controls, and public export exclusions.");
