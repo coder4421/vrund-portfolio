@@ -7,7 +7,16 @@ for (const route of ["artifact", "data-challenge-scenarios"]) {
 const home = readFileSync("out/index.html", "utf8");
 const artifact = readFileSync("out/artifact.html", "utf8");
 const scenarios = readFileSync("out/data-challenge-scenarios.html", "utf8");
+assert.match(artifact, /id="screenwise-title">ScreenWise Family Companion case study<\/h2>/);
+const designNotes = artifact.match(/<h3>Design process notes<\/h3><details[^>]*>([\s\S]*?)<\/details>/);
+assert.ok(designNotes, "ScreenWise design notes need a level-three heading and a disclosure");
+assert.deepEqual([...designNotes[1].matchAll(/<h([1-6])>([^<]+)<\/h\1>/g)].map(([, level, title]) => [level, title]), [
+  ["4", "Empathize"], ["4", "Define"], ["4", "Ideate"], ["4", "Prototype"], ["4", "Test"],
+]);
 assert.match(home, /href="\/vrund-portfolio\/artifact\.html"/);
+assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\.html#(artifact-\d+)"/g)].map(match => match[1]), [
+  "artifact-1", "artifact-2", "artifact-3", "artifact-4",
+]);
 const blocks = [...artifact.matchAll(/<details[^>]+class="[^"]*artifact-information[^"]*"[^>]*>(.*?)<\/details>/gs)];
 assert.equal(blocks.length, 4);
 const labels = ["Title", "Introduction", "Description", "Objective", "Process", "Tools and Technologies Used", "Value Proposition", "Unique Value", "Relevance", "References"];

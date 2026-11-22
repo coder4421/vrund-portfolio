@@ -116,18 +116,17 @@ export default function DataChallengeScenarios({ embedded = false }) {
           <button
             className="backlink theme-toggle"
             type="button"
-            aria-label="Switch theme"
             aria-pressed={theme === "light"}
             onClick={toggleTheme}
           >
-            ☀
+            Light theme
           </button>
         </div>
 
         <header className="hero-panel">
           <div className="hero-inner">
-            <div className="eyebrow"><i /> Artifact 4 / Applied judgment</div>
-            <Headline>Data doesn’t fail loudly. <span className="blue">It fails</span> <em>quietly.</em></Headline>
+            <div className="eyebrow">Artifact 4 / Applied judgment</div>
+            <Headline>Data doesn’t fail loudly. <span className="blue">It fails quietly.</span></Headline>
             <p className="lede">Three data challenges, worked end-to-end: a messy review dataset, a hiring model that learned the gate instead of the job, and two hospitals that need to collaborate without exposing patients. <strong>The work isn’t cleaning data — it’s deciding what a model is allowed to learn, and proving it.</strong> Written for recruiters, engineering managers, and technical professionals.</p>
             <p className="dateline">Portfolio updated November 19, 2026</p>
             <div className="tagrow" aria-label="Topics">
@@ -194,7 +193,6 @@ export default function DataChallengeScenarios({ embedded = false }) {
         {/* SCENARIO 1 */}
         <section id="s1" className="s1">
           <div className="sec-head">
-            <div className="sec-num" aria-hidden="true">01</div>
             <div>
               <div className="tag">Scenario 01 — Data Quality &amp; Cleaning</div>
               <h2>Are the labels lying?</h2>
@@ -202,7 +200,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             </div>
           </div>
 
-          <div className="prompt"><label>The setup</label><p>A review dataset needs checking before any training: similarities and near-duplicates, missing data, and label quality — especially labels that come partly from star ratings rather than from what the review actually says.</p></div>
+          <div className="prompt"><strong>The setup</strong><p>A review dataset needs checking before any training: similarities and near-duplicates, missing data, and label quality — especially labels that come partly from star ratings rather than from what the review actually says.</p></div>
 
           <div className="grid3">
             <article className="card"><span className="label">1 · Audit the labels</span><h3>Blind human annotation</h3><p>Test star labels against annotators who <strong>cannot see the stars</strong>. If they could, they’d just copy them — and you’d learn nothing about whether the labels are trustworthy.</p></article>
@@ -215,7 +213,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
               <div><h3>Try it: why the split matters</h3><p>Same reviews, two ways to split. Toggle to see what leaks into the test set.</p></div>
               <div className="toggle" role="group" aria-label="Split method">
                 <button type="button" aria-pressed={split === 'row'} onClick={() => setSplit('row')}>Split by row</button>
-                <button type="button" aria-pressed={split === 'cluster'} onClick={() => setSplit('cluster')}>Split by cluster ✓</button>
+                <button type="button" aria-pressed={split === 'cluster'} onClick={() => setSplit('cluster')}>Split by cluster</button>
               </div>
             </div>
             <div className="splitviz">
@@ -237,7 +235,6 @@ export default function DataChallengeScenarios({ embedded = false }) {
         {/* SCENARIO 2 */}
         <section id="s2" className="s2">
           <div className="sec-head">
-            <div className="sec-num" aria-hidden="true">02</div>
             <div>
               <div className="tag">Scenario 02 — Bias, Distribution Shift &amp; Responsible Scaling</div>
               <h2>A model doesn’t get a passport.</h2>
@@ -245,7 +242,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             </div>
           </div>
 
-          <div className="prompt"><label>The trap</label><p>“Hired in the past” sounds like a label for talent. It isn’t. The old held-out test can’t reveal the problem — it contains no new-country examples, and it shares the old feature semantics, base rates, and decisions.</p></div>
+          <div className="prompt"><strong>The trap</strong><p>“Hired in the past” sounds like a label for talent. It isn’t. The old held-out test can’t reveal the problem — it contains no new-country examples, and it shares the old feature semantics, base rates, and decisions.</p></div>
 
           <figure className="quote"><div className="quote-mark" aria-hidden="true">“</div><div><blockquote>“Hired in the past” measures past gatekeeping, not talent or future job performance.</blockquote><figcaption>A model trained to reproduce those decisions learns the gate, not the job.</figcaption></div></figure>
 
@@ -268,7 +265,6 @@ export default function DataChallengeScenarios({ embedded = false }) {
         {/* SCENARIO 3 */}
         <section id="s3" className="s3">
           <div className="sec-head">
-            <div className="sec-num" aria-hidden="true">03</div>
             <div>
               <div className="tag">Scenario 03 — Data Sharing, Privacy, Security &amp; Governance</div>
               <h2>Collaborate without handing over the patients.</h2>
@@ -276,7 +272,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             </div>
           </div>
 
-          <div className="prompt"><label>The proposal</label><p><strong>A federated learning consortium</strong> — common data model, local preprocessing, secure aggregation, and formal governance. Not a central data lake. Not a naive “just share the weights” arrangement. <sup>[5]</sup></p></div>
+          <div className="prompt"><strong>The proposal</strong><p><strong>A federated learning consortium</strong> — common data model, local preprocessing, secure aggregation, and formal governance. Not a central data lake. Not a naive “just share the weights” arrangement. <sup>[5]</sup></p></div>
 
           <div className="fed" aria-label="Federated learning diagram">
             <p className="fed-hint" id="fed-hint">Scroll horizontally to read the full diagram.</p>

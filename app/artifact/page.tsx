@@ -34,6 +34,8 @@ function lowerHeading(_: string, slash: string, level: string) {
 export default function ArtifactPage() {
   const screenwise = source("screenwise")
     .replace(/<(\/?)(h[1-4])\b/g, (_, slash, heading) => `<${slash}h${Number(heading[1]) + 1}`)
+    .replace(/<details class="artifact-more"><summary>Design process notes<\/summary>([\s\S]*?)<\/details>/, (_, stages: string) =>
+      `<h3>Design process notes</h3><details class="artifact-more"><summary>Read the five design stages</summary>${stages.replace(/<(\/?)h3\b/g, "<$1h4")}</details>`)
     .replace('<div><dt>Team</dt><dd>Vrund, Raghvendra, Mitang, Vincent</dd></div>', "");
   const keyConcepts = source("key-concepts").replace(/<(\/?)h([34])\b/g, lowerHeading);
   const deckStart = keyConcepts.indexOf('<p class="scope-note" id="deck-help">');
@@ -50,8 +52,8 @@ export default function ArtifactPage() {
   const notes = notesSource.replace(/<article[^>]*><div class="eyebrow">Professional reflection<\/div>[\s\S]*?<\/article>/, "");
   return <main id="main-content" className="shell collection" tabIndex={-1}>
     <header className="collection-head">
-      <p className="eyebrow">ALML-500 / VRUND PATEL</p>
-      <h1>AI Learning <em>Artifacts.</em></h1>
+      <p className="eyebrow">ALML-500 · Vrund Patel</p>
+      <h1>AI Learning Artifacts</h1>
       <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, and three data challenge scenarios.</p>
       <p className="updated-label">Portfolio updated <time dateTime="2026-11-19">November 19, 2026</time></p>
       <ProofStrip />

@@ -7,6 +7,4 @@ export const entries = [
   { title: "Machine Learning vs. Deep Learning", description: "Model tradeoffs for email spam detection and medical image analysis.", category: "Model selection" },
   { title: "Key Concepts in AI & Machine Learning", description: "Eleven slides on neural networks, AI ethics, communication, and leading change.", category: "Course presentation" },
   { title: "Data Challenge Scenarios", description: "Three scenarios on data quality, hiring bias, and privacy-preserving collaboration.", category: "Applied judgment" },
-  { title: "Change-leadership draft", category: "In progress" },
-  { title: "Email-spam classifier", category: "In progress" },
 ];

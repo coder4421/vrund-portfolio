@@ -151,7 +151,7 @@ const SLIDES = [
     ],
     image: audienceImg,
     imageAlt: "Three audiences: recruiters, engineering managers, technical peers",
-    footnote: "Four published artifacts and two in-progress slots.",
+    footnote: "Four published artifacts.",
   },
   {
     type: "closing",
@@ -162,7 +162,7 @@ const SLIDES = [
       { label: "Build the models", body: "ANN · CNN · RNN · GAN — how they learn, and where each one fits.", color: BLUE },
       { label: "Learn with AI", body: "Professor Predict — next-token prediction, the Velmora trap, Good Fit vs Danger Zone.", color: TEAL },
       { label: "Lead the change", body: "Communication strategies + presentation principles — the overlap is where adoption happens.", color: GREEN },
-      { label: "Show the work", body: "Artifacts 01–04, each customized for its audience — and two more to come.", color: PURPLE },
+      { label: "Show the work", body: "Artifacts 01–04, each customized for its audience.", color: PURPLE },
     ],
     footer: "ALML-500 · Vrund Patel · Fall 2026",
   },

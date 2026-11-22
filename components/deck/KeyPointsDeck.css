@@ -17,15 +17,12 @@
 .kpd-progress {
   height: 4px;
   background: #2ec4b6;
-  transition: width 0.25s ease;
   flex: 0 0 auto;
 }
 
 .kpd-kicker {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin: 0 0 12px;
 }
 
@@ -167,7 +164,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px 4vw;
+  padding: 12px 16px;
   border-top: 1px solid #232838;
   cursor: default;
 }
@@ -177,7 +174,8 @@
   color: #e8eaf0;
   border: 1px solid #2a3142;
   border-radius: 6px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 8px 12px;
   font-size: 14px;
   cursor: pointer;
 }
@@ -199,17 +197,18 @@
 }
 
 .kpd-nav .kpd-dot {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
   border-radius: 50%;
   padding: 0;
-  background: #2a3142;
+  background: radial-gradient(circle, #5b6478 5px, transparent 6px);
   border: none;
   cursor: pointer;
 }
 
 .kpd-nav .kpd-dot.active {
-  background: #2ec4b6;
+  background: radial-gradient(circle, #2ec4b6 5px, transparent 6px);
 }
 
 .kpd-counter {
@@ -236,7 +235,6 @@
 .kpd ul { list-style: disc; }
 .kpd-diagram { height: auto; }
 @media (max-width: 600px) {
-  .kpd-nav { flex-wrap: wrap; gap: 10px; }
-  .kpd-dots { flex: 0 0 100%; order: -1; gap: 5px; }
+  .kpd-nav { flex-wrap: wrap; gap: 8px; }
+  .kpd-dots { flex-wrap: wrap; gap: 4px; }
 }
-@media (prefers-reduced-motion: reduce) { .kpd-progress { transition: none; } }

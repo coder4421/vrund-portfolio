@@ -18,7 +18,7 @@ export default function Home() {
     <section id="architecture" aria-labelledby="architecture-title">
       <h2 id="architecture-title">Five-layer architecture</h2>
       <ol className="architecture-grid">
-        {layers.map(([name, detail], index) => <li key={name} className="glass"><span className="eyebrow">0{index + 1}</span><h3>{name}</h3><p>{detail}</p></li>)}
+        {layers.map(([name, detail]) => <li key={name} className="glass"><h3>{name}</h3><p>{detail}</p></li>)}
       </ol>
     </section>
     <Playground />

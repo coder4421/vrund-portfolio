@@ -12,9 +12,9 @@ export function WalletDemo() {
   const [open, setOpen] = useState(false);
   return <div className="wallet-control">
     {/* Demo only until the ENS name is registered. */}
-    <Button type="button" variant="outline" aria-expanded={open} aria-controls="wallet-demo" onClick={() => setOpen(!open)}>Connect Wallet</Button>
+    <Button type="button" variant="outline" aria-expanded={open} aria-controls="wallet-demo" onClick={() => setOpen(!open)}>Wallet preview</Button>
     <p id="wallet-demo" className="wallet-message" role="status" hidden={!open}>
-      Demo — wallet connection goes live after the ENS name is registered
+      Preview only. Wallet connection and artifact verification are unavailable.
     </p>
   </div>;
 }
@@ -69,7 +69,6 @@ export function NotesArchive({ children }: { children: ReactNode }) {
 export function Playground() {
   return <section className="glass playground" aria-labelledby="playground-title">
     <div>
-      <p className="eyebrow">SHADCN/UI + RADIX</p>
       <h2 id="playground-title">Component playground</h2>
       <p>Switch between examples used in the portfolio.</p>
     </div>
