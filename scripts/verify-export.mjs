@@ -7,6 +7,13 @@ for (const route of ["artifact", "data-challenge-scenarios"]) {
 const home = readFileSync("out/index.html", "utf8");
 const artifact = readFileSync("out/artifact.html", "utf8");
 const scenarios = readFileSync("out/data-challenge-scenarios.html", "utf8");
+for (const page of [home, artifact, scenarios]) {
+  assert.match(page, /class="site-header shell"/);
+  assert.match(page, /src="\/vrund-portfolio\/_next\/static\//);
+}
+assert.match(artifact, /src="\/vrund-portfolio\/ml-vs-dl-infographic\.png"/);
+assert.match(artifact, /Selected milestones, 2022–2024\./);
+assert.doesNotMatch(artifact, /ml-vs-dl-preview\.jpg/);
 assert.match(artifact, /id="screenwise-title">ScreenWise Family Companion case study<\/h2>/);
 const designNotes = artifact.match(/<h3>Design process notes<\/h3><details[^>]*>([\s\S]*?)<\/details>/);
 assert.ok(designNotes, "ScreenWise design notes need a level-three heading and a disclosure");

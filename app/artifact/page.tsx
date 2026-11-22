@@ -48,8 +48,6 @@ export default function ArtifactPage() {
     .replace('href="data-challenge-scenarios.html#references"', 'href="#references"')
     .replace('href="data-challenge-scenarios.html"', `href="${scenarioUrl}"`)
     .replace('class="artifact-more artifact-information"', 'class="artifact-more artifact-information" id="artifact-4-information"');
-  const { artifact: notesSource }: { artifact: string } = JSON.parse(readFileSync("content-data.json", "utf8"));
-  const notes = notesSource.replace(/<article[^>]*><div class="eyebrow">Professional reflection<\/div>[\s\S]*?<\/article>/, "");
   return <main id="main-content" className="shell collection" tabIndex={-1}>
     <header className="collection-head">
       <p className="eyebrow">ALML-500 · Vrund Patel</p>
@@ -77,6 +75,6 @@ export default function ArtifactPage() {
       <ArtifactMarkup html={overview} />
       <DataChallengeScenarios embedded />
     </section>
-    <NotesArchive><ArtifactMarkup html={notes.replace(/<(\/?)h1\b/g, "<$1h2")} /></NotesArchive>
+    <NotesArchive><ArtifactMarkup html={source("ai-learning-notes")} /></NotesArchive>
   </main>;
 }

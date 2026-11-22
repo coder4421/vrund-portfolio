@@ -2,7 +2,7 @@
 
 ## November 19, 2026 release audit
 
-Reviewed the tracked workspace against `8d507a2`, including source HTML and CSS, browser scripts, build and validation code, the optional résumé generator, regression tests, the generated public files, the GitHub Pages workflow, and graph artifacts. [FILE-AUDIT.csv](FILE-AUDIT.csv) records each tracked path, its release disposition, and hashes of the final files. The inventory omits its own hash because it is self-referential. The earlier snapshots passed 13 Python tests. The release added a regression for the public asset allowlist and symlink rejection, bringing the total to 14. The Graphify release refresh supersedes the historical 245-node, 370-edge snapshot with 317 nodes and 417 links.
+Reviewed the tracked workspace against `8d507a2`, including source HTML and CSS, browser scripts, build and validation code, the optional résumé generator, regression tests, the generated public files, the GitHub Pages workflow, and graph artifacts. The historical `FILE-AUDIT.csv` at commit `045333d` records each tracked path, its release disposition, and hashes of the final files. The inventory omits its own hash because it is self-referential. The earlier snapshots passed 13 Python tests. The release added a regression for the public asset allowlist and symlink rejection, bringing the total to 14. The Graphify release refresh supersedes the historical 245-node, 370-edge snapshot with 317 nodes and 417 links.
 
 | Area | Finding and resolution |
 | --- | --- |
@@ -39,7 +39,7 @@ This follow-up covered the local build. Physical devices, assistive technology, 
 
 ## Historical baseline · November 17, 2026
 
-This section records completed findings and verification as of November 17, 2026 against commit `c7577b3`. Current release status appears above. The public site is an artifact collection built with Python and served by GitHub Pages. Its homepage and instructor URL serve the same three artifacts. The baseline inventoried 75 paths. The [current file inventory](FILE-AUDIT.csv) now covers the release audit. The earlier inventory remains in Git history.
+This section records completed findings and verification as of November 17, 2026 against commit `c7577b3`. Current release status appears above. The public site is an artifact collection built with Python and served by GitHub Pages. Its homepage and instructor URL serve the same three artifacts. The baseline inventoried 75 paths. The release inventory is available in Git history at commit `045333d`. The earlier inventory remains in Git history.
 
 ### Findings and fixes
 

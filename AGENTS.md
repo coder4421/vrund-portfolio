@@ -40,7 +40,7 @@ Ponytail rules sourced from https://github.com/DietrichGebert/ponytail/blob/main
 - Keep resume downloads and PDF files out of the public build.
 - Preserve the native cursor, reduced-motion handling, keyboard access, and touch-device exclusions.
 - Use Next.js App Router, TypeScript, Tailwind CSS and shadcn/ui with Radix. Maintain the dark glass interface with violet/cyan accents and preview-only wallet identity. Keep generated exports and the design reference out of public source assets.
-- Run `npm run build` for the verified GitHub Pages export in `out/`. The legacy Python sources retain their own build, validation, and tests.
+- Run `npm run build` for the verified GitHub Pages export in `out/`.
 
 ## Persistent project memory
 
