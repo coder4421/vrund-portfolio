@@ -1,6 +1,6 @@
 # Vrund Patel Portfolio
 
-A static Next.js App Router portfolio for four ALML-500 artifacts. It uses TypeScript, Tailwind CSS, and shadcn/ui with Radix components. The ShadcnSpace block adaptations are covered by the [MIT license](docs/shadcnspace-LICENSE.txt).
+A static Next.js App Router portfolio for four AIML-500 artifacts. It uses TypeScript, Tailwind CSS, and shadcn/ui with Radix components. The ShadcnSpace block adaptations are covered by the [MIT license](docs/shadcnspace-LICENSE.txt).
 
 ## Build and preview
 

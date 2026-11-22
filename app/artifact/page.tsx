@@ -19,8 +19,7 @@ export const metadata: Metadata = {
 };
 
 function source(file: string) {
-  return readFileSync(`artifacts/${file}.html`, "utf8")
-    .replaceAll("<summary>Coursework details</summary>", "<summary>Artifact information</summary>");
+  return readFileSync(`artifacts/${file}.html`, "utf8");
 }
 
 function ArtifactMarkup({ html }: { html: string }) {
@@ -46,11 +45,10 @@ export default function ArtifactPage() {
     .replace(/<(\/?)h([34])\b/g, lowerHeading)
     .replaceAll('href="data-challenge-scenarios.html#s', 'href="#s')
     .replace('href="data-challenge-scenarios.html#references"', 'href="#references"')
-    .replace('href="data-challenge-scenarios.html"', `href="${scenarioUrl}"`)
-    .replace('class="artifact-more artifact-information"', 'class="artifact-more artifact-information" id="artifact-4-information"');
+    .replace('href="data-challenge-scenarios.html"', `href="${scenarioUrl}"`);
   return <main id="main-content" className="shell collection" tabIndex={-1}>
     <header className="collection-head">
-      <p className="eyebrow">ALML-500 · Vrund Patel</p>
+      <p className="eyebrow">AIML-500 · Vrund Patel</p>
       <h1>AI Learning Artifacts</h1>
       <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, and three data challenge scenarios.</p>
       <p className="updated-label">Portfolio updated <time dateTime="2026-11-19">November 19, 2026</time></p>
@@ -67,8 +65,7 @@ export default function ArtifactPage() {
     </div>
     <section id="artifact-3" className="artifact-section" aria-labelledby="key-concepts-title">
       <ArtifactMarkup html={keyConcepts.slice(keyConcepts.indexOf("\n") + 1, deckStart)} />
-      <p className="deck-help" id="deck-help">Use the slide buttons, or focus the deck and use the arrow keys, Space, Home, or End.</p>
-      <KeyPointsDeck />
+        <KeyPointsDeck />
       <ArtifactMarkup html={keyConcepts.slice(deckEnd, keyConcepts.lastIndexOf("</section>"))} />
     </section>
     <section id="artifact-4" className="artifact-section" aria-labelledby="data-challenges-title">

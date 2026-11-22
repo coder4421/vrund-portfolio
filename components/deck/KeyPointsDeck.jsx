@@ -23,7 +23,7 @@ const PURPLE = "#9B7EDE";
 const SLIDES = [
   {
     type: "cover",
-    kicker: "ALML-500 · AI LEARNING PORTFOLIO",
+    kicker: "AIML-500 · AI LEARNING PORTFOLIO",
     title: "Key Concepts",
     subtitle: "Neural networks · Learning with AI · Leading change · Showing the work",
     chips: ["ANN", "CNN", "RNN", "GAN", "Activation functions", "Deepfakes",
@@ -42,6 +42,7 @@ const SLIDES = [
     ],
     image: annImg,
     imageAlt: "Three-layer neural network: inputs, hidden layer, output, with backpropagation",
+    caption: "Inputs move forward to make a prediction. Errors travel back to update the weights.",
     footnote: "Artifact 02: neuron diagram + spirals experiment (8+8 hidden units, 99.8% test accuracy).",
   },
   {
@@ -56,6 +57,7 @@ const SLIDES = [
     ],
     image: cnnImg,
     imageAlt: "CNN pipeline: image, convolution, pooling, convolution, pooling, dense layer, prediction",
+    caption: "Convolution detects local patterns. Pooling shrinks the feature maps before classification.",
     footnote: "Artifact 02: CNN for medical image analysis vs a traditional ML baseline.",
   },
   {
@@ -70,6 +72,7 @@ const SLIDES = [
     ],
     image: rnnImg,
     imageAlt: "Unrolled recurrent network: three steps with the hidden state passing forward",
+    caption: "Each step passes a hidden state forward, giving the next step context.",
   },
   {
     kicker: "Neural networks · 4 of 4",
@@ -83,6 +86,7 @@ const SLIDES = [
     ],
     image: ganImg,
     imageAlt: "GAN: generator sends fakes to the discriminator, which also sees real images",
+    caption: "The discriminator compares real and generated examples, giving the generator feedback.",
     footnote: "GANs are the engine behind realistic synthetic data — and deepfakes.",
   },
   {
@@ -97,6 +101,7 @@ const SLIDES = [
     ],
     image: activationsImg,
     imageAlt: "Curves for sigmoid, tanh, and ReLU activation functions",
+    caption: "Activation functions change how signals pass through layers so a network can learn nonlinear patterns.",
     footnote: "Artifact 02's spirals network uses tanh in its hidden layers.",
   },
   {
@@ -111,6 +116,7 @@ const SLIDES = [
     ],
     image: ethicsImg,
     imageAlt: "Two panels: genuinely useful uses of synthetic data vs harmful uses without guardrails",
+    caption: "Synthetic examples can expand training data. Consent and provenance matter when people are depicted.",
   },
   {
     kicker: "Professor Predict · LLM training",
@@ -124,6 +130,7 @@ const SLIDES = [
     ],
     image: fitDangerImg,
     imageAlt: "Good Fit tasks vs Danger Zone tasks for a language model",
+    caption: "Use language models for drafts and brainstorming. Verify answers when accuracy matters.",
     footnote: "Stage 4 verdicts: Good Fit = drafting, explaining, brainstorming · Danger Zone = live, rare, private, exact, high-stakes.",
   },
   {
@@ -138,7 +145,7 @@ const SLIDES = [
     ],
     image: overlapImg,
     imageAlt: "Venn diagram: communication strategies overlapping presentation principles",
-    footnote: "Artifact 05: change-leadership draft in progress.",
+    caption: "Audience tailoring, stories, visuals, and feedback help people understand and adopt a change.",
   },
   {
     kicker: "Portfolio · showing the work",
@@ -151,6 +158,7 @@ const SLIDES = [
     ],
     image: audienceImg,
     imageAlt: "Three audiences: recruiters, engineering managers, technical peers",
+    caption: "Tailor the same artifact to the reader’s question about outcomes, process, or method.",
     footnote: "Four published artifacts.",
   },
   {
@@ -164,7 +172,7 @@ const SLIDES = [
       { label: "Lead the change", body: "Communication strategies + presentation principles — the overlap is where adoption happens.", color: GREEN },
       { label: "Show the work", body: "Artifacts 01–04, each customized for its audience.", color: PURPLE },
     ],
-    footer: "ALML-500 · Vrund Patel · Fall 2026",
+    footer: "AIML-500 · Vrund Patel · Fall 2026",
   },
 ];
 
@@ -239,9 +247,15 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
       }}
     >
       <div className="kpd-progress" aria-hidden="true" style={{ width: `${((index + 1) / total) * 100}%` }} />
+      <div className="kpd-hud" hidden={!enhanced}>
+        <p className="kpd-keyboard" id="deck-help"><span className="sr-only">Focus the deck. Use Left or Right Arrow to change slides, Home for the first slide, or End for the last.</span><kbd aria-hidden="true">←</kbd> <kbd aria-hidden="true">→</kbd> <kbd aria-hidden="true">Home</kbd> <kbd aria-hidden="true">End</kbd></p>
+        <p className="kpd-counter" role="status" aria-atomic="true">
+          <span className="sr-only">Slide </span>{String(index + 1).padStart(2, "0")} / {total}<span className="sr-only"> · {SLIDES[index].title}</span>
+        </p>
+      </div>
 
       {SLIDES.map((slide, slideIndex) => (
-        <div key={slide.title} hidden={enhanced && slideIndex !== index}>
+        <div key={slide.title} className={enhanced && slideIndex === index ? "kpd-page kpd-current" : "kpd-page"} hidden={enhanced && slideIndex !== index}>
           {slide.type === "cover" && (
             <div className="kpd-cover">
               <p className="kpd-kicker" style={{ color: slide.accent }}>{slide.kicker}</p>
@@ -282,7 +296,7 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
-                <Image src={slide.image} alt={slide.imageAlt} className="kpd-diagram" />
+                <figure><Image src={slide.image} alt={slide.imageAlt} className="kpd-diagram" /><figcaption>{slide.caption}</figcaption></figure>
               </div>
               {slide.footnote && <p className="kpd-footnote">{slide.footnote}</p>}
             </div>
@@ -298,14 +312,13 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
           {SLIDES.map((_, i) => (
             <button
               key={i}
-              className={i === index ? "kpd-dot active" : "kpd-dot"}
+              className="kpd-dot"
               onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === index ? "true" : undefined}
             />
           ))}
         </div>
-        <span className="kpd-counter" role="status" aria-atomic="true">{index + 1} / {total}<span className="sr-only"> · {SLIDES[index].title}</span></span>
         <button onClick={() => goTo(index + 1)} disabled={index === total - 1} aria-label="Next slide">
           Next →
         </button>

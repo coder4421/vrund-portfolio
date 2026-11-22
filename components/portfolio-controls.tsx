@@ -77,17 +77,19 @@ export function Playground() {
         <TabsTrigger value="status">Badges</TabsTrigger>
         <TabsTrigger value="fields">Accordion</TabsTrigger>
       </TabsList>
-      <TabsContent value="status" className="play-panel">
-        <div className="flex flex-wrap gap-2"><Badge className="verified">Verified</Badge><Badge className="planned">In progress</Badge></div>
-        <p>Published coursework and planned work have distinct status badges.</p>
-        <Button asChild variant="outline"><a href={artifactUrl}>View coursework</a></Button>
-      </TabsContent>
-      <TabsContent value="fields" className="play-panel">
-        <Accordion type="single" collapsible>
-          <AccordionItem value="references"><AccordionTrigger>References</AccordionTrigger><AccordionContent>Each artifact links to its sources from its coursework details.</AccordionContent></AccordionItem>
-          <AccordionItem value="process"><AccordionTrigger>Process</AccordionTrigger><AccordionContent>Read how the team tested ScreenWise or try the row and cluster split in Artifact 04.</AccordionContent></AccordionItem>
-        </Accordion>
-      </TabsContent>
+      <div className="play-panels">
+        <TabsContent forceMount value="status" className="play-panel">
+          <div className="flex flex-wrap gap-2"><Badge className="verified">Verified</Badge><Badge className="planned">In progress</Badge></div>
+          <p>Published coursework and planned work have distinct status badges.</p>
+          <Button asChild variant="outline"><a href={artifactUrl}>View coursework</a></Button>
+        </TabsContent>
+        <TabsContent forceMount value="fields" className="play-panel">
+          <Accordion type="single" collapsible>
+            <AccordionItem value="references"><AccordionTrigger>References</AccordionTrigger><AccordionContent>Each artifact links to its sources from its coursework details.</AccordionContent></AccordionItem>
+            <AccordionItem value="process"><AccordionTrigger>Process</AccordionTrigger><AccordionContent>Read how the team tested ScreenWise or try the row and cluster split in Artifact 04.</AccordionContent></AccordionItem>
+          </Accordion>
+        </TabsContent>
+      </div>
     </Tabs>
   </section>;
 }

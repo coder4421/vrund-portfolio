@@ -1,7 +1,6 @@
 /* Data Challenge Scenarios — Artifact 04.
    Scoped under .dcs so it drops into the React/Next.js rebuild without
-   leaking styles into the rest of the app. Fonts (Archivo, Newsreader,
-   IBM Plex Mono) come from the page — see README.md. */
+   leaking styles into the rest of the app. */
 .dcs{
   --bg:#F4F5F6; --surface:#FFFFFF; --surface2:#ECEEF0; --ink:#101418; --muted:#5B6470; --line:#DEE2E6;
   --panel:#101418; --panel-text:#F2F4F6; --panel-muted:#9AA3AD;
@@ -12,14 +11,14 @@
   --c3:#1B4F6E; --c3-bg:#E6EFF5; --c3-line:#BCD6E6;
   --radius:18px;
   background:var(--bg); color:var(--ink);
-  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  font-family:var(--font-sans);
   line-height:1.6; -webkit-font-smoothing:antialiased;
 }
 .dcs[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0A0B0D; --surface:#15181C; --surface2:#1C2026; --ink:#F2F4F6; --muted:#9AA3AD; --line:#262B32;
-  --panel:#15181C; --panel-text:#F2F4F6; --panel-muted:#9AA3AD;
-  --accent:#8AC6FF; --accent-soft:#16222E;
+  --bg:var(--background); --surface:var(--surface-card); --line:var(--hairline); --surface2:var(--elevated); --ink:var(--foreground); --muted:var(--muted-text);
+  --panel:var(--elevated); --panel-text:var(--foreground); --panel-muted:var(--muted-text);
+  --accent:var(--accent-link); --panel-accent:var(--accent-link); --accent-soft:#16222E;
   --mint:#7FE7D2; --mint-bg:#7FE7D2; --mint-ink:#06231E;
   --c1:#4CC38A; --c1-bg:#12251D; --c1-line:#234636;
   --c2:#E8B44A; --c2-bg:#2A2210; --c2-line:#4A3D1F;
@@ -36,115 +35,114 @@
   --c3:#1B4F6E; --c3-bg:#E6EFF5; --c3-line:#BCD6E6;
 }
 .dcs, .dcs *{box-sizing:border-box}
-@media (prefers-reduced-motion: reduce){ .dcs *{animation:none!important; transition:none!important} }
-.dcs :focus-visible{outline-color:var(--accent)}
-.dcs :is(.hero-panel,.demo,.synthesis) :focus-visible{outline-color:var(--panel-accent)}
+.dcs[data-theme="light"]{--focus-ring:#0B6BCB}
+.dcs :is(.hero-panel,.demo,.synthesis){--focus-ring:var(--accent-link)}
 .dcs a{color:inherit}
 .dcs button, .dcs [role="button"], .dcs summary{min-height:44px}
-.dcs .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.dcs .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .dcs .skip-link{position:fixed;top:12px;left:12px;z-index:30;padding:10px 14px;background:var(--surface);color:var(--ink);transform:translateY(-200%)}
 .dcs .skip-link:focus{transform:none}
 /* PORTFOLIO BAR */
-.dcs .portbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 0}
-.dcs .backlink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:44px}
+.dcs .portbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 0}
+.dcs .backlink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:700;padding:10px 14px;border:1px solid var(--control-border);background:var(--surface);border-radius:8px;min-height:44px}
 .dcs .theme-toggle{justify-content:center;min-width:44px;padding:0 12px;color:var(--ink);cursor:pointer}
 .dcs .theme-toggle[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.dcs .backlink:hover{border-color:var(--accent);color:var(--accent)}
-.dcs .portbar .who{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.dcs .backlink:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+.dcs .portbar .who{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .dcs .portbar .who strong{color:var(--ink)}
 /* HERO */
 .dcs .hero-panel{margin-top:16px;border-radius:16px;background:var(--panel);color:var(--panel-text);padding:40px;border:1px solid var(--line)}
-@media(max-width:640px){.dcs .hero-panel{padding:20px}}
+@media(max-width:var(--measure)){.dcs .hero-panel{padding:24px}}
 .dcs .eyebrow{font-size:.85rem;color:var(--panel-accent)}
 .dcs .hero-inner :is(h1,h3){font-size:clamp(32px,5.5vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:600;margin:16px 0;text-wrap:balance;max-width:820px}
 .dcs .hero-inner :is(h1,h3) .blue{color:var(--panel-accent)}
-.dcs .lede{font-size:18px;line-height:1.55;color:var(--panel-muted);max-width:660px;margin:0}
+.dcs .lede{font-size:18px;line-height:1.55;color:var(--panel-muted);max-width:var(--measure);margin:0}
 .dcs .lede strong{color:var(--panel-text)}
-.dcs .dateline{margin:18px 0 0;font-size:13.5px;color:var(--panel-muted)}
-.dcs .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.dcs .tagrow span{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:8px 12px;border:1px solid rgba(154,163,173,.35);border-radius:8px;color:var(--panel-text)}
-.dcs .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dcs .dateline{margin:16px 0 0;font-size:13.5px;color:var(--panel-muted)}
+.dcs .hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .dcs .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 20px;border-radius:12px;min-height:48px}
-.dcs .btn-primary{background:var(--mint-bg);color:var(--mint-ink)}
-.dcs .btn-ghost{border:1px solid rgba(154,163,173,.45);color:var(--panel-text)}
-.dcs .proofpill{display:inline-flex;margin-top:24px;font-size:13px;color:var(--panel-muted);font-variant-numeric:tabular-nums}
-.dcs .throughline{margin-top:22px;border-top:1px solid rgba(154,163,173,.25);padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;position:relative;z-index:1}
-@media(max-width:640px){.dcs .throughline{grid-template-columns:1fr}}
+.dcs .btn-primary{background:var(--accent-primary);color:var(--action-ink)}
+.dcs .btn-primary:is(:hover,:focus-visible){background:var(--accent-hover);color:var(--background)}
+.dcs .btn-ghost{border:1px solid var(--control-border);color:var(--panel-text)}
+.dcs .throughline{margin-top:24px;border-top:1px solid rgba(154,163,173,.25);padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;position:relative;z-index:1}
+@media(max-width:var(--measure)){.dcs .throughline{grid-template-columns:1fr}}
 .dcs .throughline .num{font-size:.85rem;color:var(--panel-accent);padding-top:4px}
 .dcs .throughline .big{font-family:"Newsreader",serif;font-size:clamp(21px,2.6vw,27px);line-height:1.3;font-style:italic;margin:0}
-.dcs .throughline .small{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--panel-muted);max-width:640px}
+.dcs .throughline .small{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--panel-muted);max-width:var(--measure)}
 /* PORTFOLIO CONTEXT STRIP */
-.dcs .context{margin-top:22px}
-.dcs .context-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.dcs .context{margin-top:24px}
+.dcs .context-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .dcs .context-head h2{font-size:19px;letter-spacing:-.02em;margin:0}
 .dcs .context-head a{font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}
 .dcs .context-head a:hover{text-decoration:underline;text-underline-offset:3px}
-.dcs .ctx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.dcs .ctx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
 @media(max-width:900px){.dcs .ctx-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.dcs .ctx-grid{grid-template-columns:1fr}}
 .dcs .ctx-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;display:block}
-.dcs .ctx-card .n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);display:inline-block;padding:5px 9px;border-radius:999px}
+.dcs .ctx-card .n{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);display:inline-block;padding:5px 9px;border-radius:999px}
 .dcs .ctx-card h3{margin:12px 0 6px;font-size:16.5px;line-height:1.25;letter-spacing:-.015em}
 .dcs .ctx-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
 .dcs .ctx-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .dcs .ctx-card.current .n{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .dcs .ctx-card .here{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
 /* NAV */
-.dcs .scenav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
-.dcs .scenav-inner{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
-.dcs .scenav a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);min-height:44px;display:inline-flex;align-items:center;gap:8px}
-.dcs .scenav a span{font-family:"IBM Plex Mono",monospace;font-size:11px;opacity:.7}
-.scenario-page .dcs :is(#s1,#s2,#s3,#artifact-info,#references){scroll-margin-top:80px}
+.dcs .scenav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:24px}
+.dcs .scenav-inner{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
+.dcs .scenav a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:10px 14px;border-radius:8px;border:1px solid var(--control-border);background:var(--surface);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.dcs .scenav a span{font-family:var(--font-mono);font-size:11px;opacity:.7}
+.scenario-page .dcs :is(#s1,#s2,#s3,#scenario-2,#artifact-info,#references,.refs li){scroll-margin-top:80px}
 @media(max-width:820px){
   .dcs .scenav{position:static;backdrop-filter:none}
-  .scenario-page .dcs :is(#s1,#s2,#s3,#artifact-info,#references){scroll-margin-top:12px}
+  .scenario-page .dcs :is(#s1,#s2,#s3,#scenario-2,#artifact-info,#references,.refs li){scroll-margin-top:16px}
 }
-.dcs .scenav a.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dcs .scenav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* SECTIONS */
 .dcs section{padding:56px 0 8px}
 .dcs .sec-head h2{font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.02;letter-spacing:-.03em;margin:4px 0 8px}
-.dcs .sec-head p{margin:0;color:var(--muted);max-width:680px;font-size:16px}
+.dcs .sec-head p{margin:0;color:var(--muted);max-width:var(--measure);font-size:16px}
 .dcs .tag{font-size:.85rem}
 .dcs .s1 .tag{color:var(--c1)} .dcs .s2 .tag{color:var(--c2)} .dcs .s3 .tag{color:var(--c3)}
-.dcs .prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:24px;display:grid;grid-template-columns:110px 1fr;gap:18px}
-@media(max-width:640px){.dcs .prompt{grid-template-columns:1fr}}
+.dcs .prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px;display:grid;grid-template-columns:110px 1fr;gap:16px}
+@media(max-width:var(--measure)){.dcs .prompt{grid-template-columns:1fr}}
 .dcs .prompt > strong{font-size:.85rem;color:var(--muted)}
 .dcs .prompt p{margin:0;font-size:15.5px}
-.dcs .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.dcs .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 @media(max-width:820px){.dcs .grid3{grid-template-columns:1fr}}
-.dcs .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.dcs .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .dcs .card h3{font-weight:600;margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
 .dcs :is(.card,.info) ul{list-style:disc}
 .dcs .card p,.dcs .card li{font-size:14.5px;color:var(--muted)}
 .dcs .card p{margin:0} .dcs .card ul{margin:8px 0 0;padding-left:18px} .dcs .card li{margin:5px 0}
 .dcs .card .label{font-size:.85rem;margin-bottom:8px;display:block}
 .dcs .s1 .label{color:var(--c1)} .dcs .s2 .label{color:var(--c2)} .dcs .s3 .label{color:var(--c3)}
-.dcs .quote{margin:18px 0 0;border-radius:var(--radius);padding:26px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.dcs .quote{margin:16px 0 0;border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
 .dcs .s1 .quote{background:var(--c1-bg);border:1px solid var(--c1-line)} .dcs .s2 .quote{background:var(--c2-bg);border:1px solid var(--c2-line)} .dcs .s3 .quote{background:var(--c3-bg);border:1px solid var(--c3-line)}
 .dcs .quote-mark{font-family:"Newsreader",serif;font-size:52px;line-height:.7;opacity:.5}
 .dcs .quote blockquote{margin:0;font-family:"Newsreader",serif;font-style:italic;font-size:clamp(20px,2.6vw,26px);line-height:1.3}
-.dcs .quote figcaption{margin-top:8px;font-size:13px;color:var(--muted);font-family:"Archivo",sans-serif;font-style:normal}
+.dcs .quote figcaption{margin-top:8px;font-size:13px;color:var(--muted);font-family:var(--font-sans);font-style:normal}
 /* Interactive split demo */
-.dcs .demo{margin-top:14px;background:var(--panel);color:var(--panel-text);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden}
+.dcs .demo{margin-top:16px;background:var(--panel);color:var(--panel-text);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;box-shadow:var(--top-edge)}
 .dcs .demo-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .dcs .demo-head h3{margin:0;font-size:17px;letter-spacing:-.02em}
-.dcs .demo-head p{margin:4px 0 0;font-size:13.5px;opacity:.75;max-width:520px}
-.dcs .toggle{display:flex;background:rgba(128,128,128,.22);padding:4px;border-radius:999px;gap:4px}
-.dcs .toggle button{border:0;background:transparent;color:inherit;padding:10px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
-.dcs .toggle button[aria-pressed="true"]{background:var(--mint-bg);color:var(--mint-ink)}
-.dcs .splitviz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-@media(max-width:640px){.dcs .splitviz{grid-template-columns:1fr}}
+.dcs .demo-head p{margin:4px 0 0;font-size:13.5px;opacity:.75;max-width:var(--measure)}
+.dcs .toggle{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));background:rgb(0 0 0 / .25);border:1px solid rgb(255 255 255 / .12);padding:3px;border-radius:999px;gap:3px}
+.dcs .toggle button{min-height:44px;background:transparent;color:inherit;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background-color 150ms ease-out}
+.dcs .toggle button[aria-pressed="true"]{background:var(--accent-primary);color:var(--action-ink);box-shadow:var(--top-edge)}
+.dcs .split-status{display:inline-block;margin-top:16px;padding:5px 8px 4px;border:1px solid currentColor;border-radius:999px;color:var(--accent-link);font:500 .75rem/1.25 var(--font-mono)}
+.dcs .split-status[data-split="row"]{color:#ffb6a8}
+.dcs .splitviz{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:var(--measure)){.dcs .splitviz{grid-template-columns:1fr}}
 .dcs .splitbox{border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:16px}
-.dcs .splitbox h4{margin:0 0 10px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.dcs .splitbox h4{margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .dcs .chips{display:flex;flex-wrap:wrap;gap:6px}
 .dcs .chip{font-size:12px;font-weight:600;padding:6px 8px;border-radius:999px;border:1px solid rgba(128,128,128,.45)}
 .dcs .chip.dup{border-style:dashed}
 .dcs .chip.leak{background:#C0392B;color:white;border-color:#C0392B}
 .dcs .chip.safe{background:#0E6B4A;color:white;border-color:#0E6B4A}
-.dcs .demo-foot{margin-top:14px;font-size:13.5px;line-height:1.5;padding:12px 14px;border-radius:12px;background:rgba(128,128,128,.16)}
+.dcs .demo-foot{margin-top:16px;font-size:13.5px;line-height:1.5;padding:16px;border-radius:12px;background:rgba(128,128,128,.16)}
 .dcs .demo-foot strong{display:block;margin-bottom:2px}
 /* Federated diagram */
-.dcs .fed{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.dcs .fed{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
 .dcs .fed svg{width:100%;height:auto;display:block}
 .dcs .fed-diagram{overflow-x:auto}
 .dcs .fed-hint{display:none}
@@ -152,21 +150,21 @@
   .dcs .fed svg{min-width:760px}
   .dcs .fed-hint{display:block;margin:0 0 8px;color:var(--muted);font-size:13px}
 }
-.dcs .fed-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dcs .fed-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .dcs .fed-legend span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface2);padding:7px 10px;border-radius:999px}
 /* Gate list */
-.dcs .gates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dcs .gates{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media(max-width:700px){.dcs .gates{grid-template-columns:1fr}}
-.dcs .gate{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.dcs .gate{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .dcs .gate b{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;font-size:14px}
 .dcs .s2 .gate b{background:var(--c2-bg);color:var(--c2);border:1px solid var(--c2-line)}
 .dcs .gate h4{margin:1px 0 4px;font-size:14.5px} .dcs .gate p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
 /* Synthesis */
-.dcs .synthesis{background:var(--panel);color:var(--panel-text);border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:36px}
+.dcs .synthesis{background:var(--panel);color:var(--panel-text);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:32px}
 .dcs .synthesis h2{font-size:clamp(26px,3.5vw,38px);letter-spacing:-.03em;line-height:1.05;margin:8px 0 12px}
 .dcs .synthesis p{color:var(--panel-muted);max-width:720px}
 .dcs .synthesis .tag{color:var(--panel-accent)}
-.dcs .syn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.dcs .syn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 @media(max-width:760px){.dcs .syn-grid{grid-template-columns:1fr}}
 .dcs .syn-grid div{background:rgba(255,255,255,.06);border:1px solid rgba(154,163,173,.25);border-radius:14px;padding:16px}
 .dcs .syn-grid b{display:block;margin-bottom:6px} .dcs .syn-grid span{font-size:13.5px;color:var(--panel-muted);line-height:1.5;display:block}
@@ -174,32 +172,43 @@
 .dcs .info{margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
 .dcs .info-head{padding:22px 24px 4px}
 .dcs .info-head h3{margin:0;font-size:22px;letter-spacing:-.02em}
-.dcs .info dl{margin:0;padding:10px 24px 14px}
-.dcs .info .row{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
-.dcs .info .row:last-child{border-bottom:0}
+.dcs .info dl{margin:0;padding:8px 24px 16px}
 @media(max-width:700px){.dcs .info .row{grid-template-columns:1fr;gap:4px}}
-.dcs .info dt{font-size:13.5px;font-weight:700;color:var(--ink)}
+.dcs .info dt{color:var(--ink)}
 .dcs .info dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.dcs .scenario-snapshot{margin-top:16px}
+.dcs .scenario-snapshot > div{background:var(--surface2)}
+.dcs .scenario-snapshot dt{font:500 .76rem/1.5 var(--font-mono);text-transform:uppercase}
+.dcs .scenario-snapshot dd{margin:0;color:var(--muted);max-width:65ch}
 .dcs .info dd strong{color:var(--ink)}
 .dcs .info dd ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 /* Artifact info — summary above the collapsible details. The static page
    leaves these two unstyled; the component styles them to match the rows. */
-.dcs #artifact-info > p{margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.55;max-width:680px}
-.dcs .info-summary{margin:18px 0 0}
-.dcs .info-summary div{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dcs #artifact-info > p{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.55;max-width:var(--measure)}
+.dcs .info-summary{margin:16px 0 0}
+.dcs .info-summary div{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:10px 0;border-bottom:1px solid var(--line)}
 .dcs .info-summary div:last-child{border-bottom:0}
 @media(max-width:700px){.dcs .info-summary div{grid-template-columns:1fr;gap:4px}}
 .dcs .info-summary dt{font-size:13.5px;font-weight:700;color:var(--ink)}
 .dcs .info-summary dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .dcs .info-summary dd a{color:var(--accent);font-weight:600;text-decoration:none}
-.dcs details.info summary{padding:18px 24px;font-weight:700;font-size:17px;cursor:pointer}
+.dcs details.info summary{padding:16px 24px;font-weight:700;font-size:17px;cursor:pointer}
 /* Refs */
-.dcs .refs{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.dcs .refs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .dcs .refs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-wrap:anywhere;font-size:14px;line-height:1.55;color:var(--muted)}
 .dcs .refs li strong{color:var(--ink)}
 .dcs .refs a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.dcs footer{padding:36px 0 44px;color:var(--muted);font-size:13px;line-height:1.6}
+.dcs footer{padding:32px 0 40px;color:var(--muted);font-size:13px;line-height:1.6}
 .dcs footer a{color:var(--accent);font-weight:600;text-decoration:none}
 .dcs footer a:hover{text-decoration:underline;text-underline-offset:3px}
-.dcs .next{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.dcs .next{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:16px}
 .dcs .next h3{margin:0 0 6px} .dcs .next p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Both states size the same grid cell, so switching never moves surrounding content. */
+.dcs .split-states{display:grid}
+.dcs .split-state{grid-area:1 / 1;min-width:0}
+.dcs .split-state[aria-hidden="true"]{visibility:hidden}
+.dcs .cite a{margin-inline:2px;color:var(--accent);text-decoration:underline}
+.dcs .fed figcaption{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.dcs .scenav a:is(:hover,:focus-visible):not([aria-current]){color:var(--accent);border-color:var(--accent)}
+.dcs .toggle button:is(:hover,:focus-visible):not([aria-pressed="true"]){background:rgb(255 255 255 / .1)}

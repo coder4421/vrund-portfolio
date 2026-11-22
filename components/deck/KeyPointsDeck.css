@@ -1,9 +1,11 @@
 /* KeyPointsDeck — dark theme matching the slide deck. */
 
 .kpd {
-  background: #10131a;
-  color: #e8eaf0;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--top-edge);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -16,7 +18,7 @@
 
 .kpd-progress {
   height: 4px;
-  background: #2ec4b6;
+  background: var(--accent-link);
   flex: 0 0 auto;
 }
 
@@ -30,7 +32,7 @@
   font-size: clamp(26px, 3.4vw, 40px);
   line-height: 1.15;
   margin: 0 0 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .kpd-rule {
@@ -46,7 +48,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 48px 6vw;
+  padding: 48px 24px;
 }
 
 .kpd-cover h4 {
@@ -56,19 +58,19 @@
 
 .kpd-subtitle {
   font-size: clamp(17px, 2vw, 23px);
-  color: #9aa3b2;
+  color: var(--muted-text);
   margin: 0 0 26px;
 }
 
 .kpd-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
 }
 
 .kpd-chip {
-  color: #5b8def;
+  color: var(--muted-text);
   font-size: 15px;
   padding: 6px 0;
 }
@@ -76,7 +78,7 @@
 /* --- content slides --- */
 .kpd-slide {
   flex: 1;
-  padding: 40px 4vw 8px;
+  padding: 40px 24px 8px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -86,7 +88,7 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 48px;
+  gap: 24px;
   align-items: center;
   min-height: 0;
 }
@@ -102,14 +104,14 @@
   font-size: clamp(15px, 1.5vw, 19px);
   line-height: 1.5;
   margin-bottom: 18px;
-  color: #e8eaf0;
+  color: var(--foreground);
 }
 
 .kpd-body li::before {
   content: "•";
   position: absolute;
   left: -22px;
-  color: #9aa3b2;
+  color: var(--muted-text);
 }
 
 .kpd-diagram {
@@ -120,14 +122,14 @@
 
 .kpd-footnote {
   font-size: 13px;
-  color: #9aa3b2;
+  color: var(--muted-text);
   margin: 16px 0 0;
 }
 
 /* --- closing --- */
 .kpd-closing {
   flex: 1;
-  padding: 48px 6vw 24px;
+  padding: 48px 24px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -139,7 +141,7 @@
   gap: 24px;
   align-items: baseline;
   padding: 16px 0;
-  border-top: 1px solid #232838;
+  border-top: 1px solid var(--line);
 }
 
 .kpd-row-label {
@@ -154,7 +156,7 @@
 
 .kpd-footer {
   font-size: 13px;
-  color: #9aa3b2;
+  color: var(--muted-text);
   margin-top: 32px;
 }
 
@@ -164,15 +166,15 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 16px;
-  border-top: 1px solid #232838;
+  padding: 16px;
+  border-top: 1px solid var(--line);
   cursor: default;
 }
 
 .kpd-nav button {
-  background: #1a1f2b;
-  color: #e8eaf0;
-  border: 1px solid #2a3142;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   min-height: 44px;
   padding: 8px 12px;
@@ -186,7 +188,7 @@
 }
 
 .kpd-nav button:hover:not(:disabled) {
-  border-color: #5b8def;
+  border-color: var(--muted-text);
 }
 
 .kpd-dots {
@@ -197,31 +199,42 @@
 }
 
 .kpd-nav .kpd-dot {
+  flex: 0 0 24px;
   width: 24px;
   height: 24px;
   min-height: 24px;
   border-radius: 50%;
   padding: 0;
-  background: radial-gradient(circle, #5b6478 5px, transparent 6px);
+  background: radial-gradient(circle, var(--control-border) 5px, transparent 6px);
   border: none;
   cursor: pointer;
 }
 
-.kpd-nav .kpd-dot.active {
-  background: radial-gradient(circle, #2ec4b6 5px, transparent 6px);
+.kpd-nav .kpd-dot[aria-current=true] {
+  background: radial-gradient(circle, var(--accent-link) 5px, transparent 6px);
 }
 
-.kpd-counter {
-  font-size: 14px;
-  color: #9aa3b2;
-  min-width: 48px;
-  text-align: center;
+.kpd-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--muted-text);
+  font: .78rem/1.5 var(--font-mono);
+}
+.kpd-counter { text-align: end; }
+.kpd-keyboard kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kpd-current { animation: kpd-enter 150ms ease-out; }
+  @keyframes kpd-enter { from { opacity: .45; } to { opacity: 1; } }
 }
 
 @media (max-width: 820px) {
   .kpd-body {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
     overflow-y: auto;
   }
 
@@ -238,3 +251,5 @@
   .kpd-nav { flex-wrap: wrap; gap: 8px; }
   .kpd-dots { flex-wrap: wrap; gap: 4px; }
 }
+
+.kpd-body figcaption { margin-top: 8px; color: var(--muted-text); font-size: .85rem; }

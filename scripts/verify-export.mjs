@@ -24,13 +24,29 @@ assert.match(home, /href="\/vrund-portfolio\/artifact\.html"/);
 assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\.html#(artifact-\d+)"/g)].map(match => match[1]), [
   "artifact-1", "artifact-2", "artifact-3", "artifact-4",
 ]);
-const blocks = [...artifact.matchAll(/<details[^>]+class="[^"]*artifact-information[^"]*"[^>]*>(.*?)<\/details>/gs)];
+const planned = home.replaceAll("<!-- -->", "").match(/work-planned"[^>]*>(.*?)<span class="work-status">In progress<\/span>/s);
+assert.ok(planned);
+assert.match(planned[1], /Artifact 05.*?Change Leadership Draft.*?Artifact 06.*?Email Spam Classifier/s);
+assert.doesNotMatch(planned[1], /<a\s/);
+assert.match(home, /Off-chain HTML export · AIML-500/);
+const blocks = [...artifact.matchAll(/<section class="artifact-information"[^>]*>(.*?)<\/section>/gs)];
 assert.equal(blocks.length, 4);
-const labels = ["Title", "Introduction", "Description", "Objective", "Process", "Tools and Technologies Used", "Value Proposition", "Unique Value", "Relevance", "References"];
+const labels = ["Objective", "Value Proposition", "Unique Value", "Title", "Introduction", "Description", "Process", "Tools and Technologies Used", "Relevance", "References"];
 for (const [, block] of blocks) {
   assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
 }
 assert.equal((artifact.match(/aria-label="Go to slide \d+"/g) ?? []).length, 11);
+for (const page of [artifact, scenarios]) {
+  assert.match(page, /role="status">Shared Cluster Leakage/);
+  assert.match(page, /id="scenario-2"/);
+  assert.deepEqual([...page.matchAll(/href="#scenario-ref-(\d+)"/g)].map(match => Number(match[1])).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  for (let citation = 1; citation <= 9; citation++) {
+    assert.match(page, new RegExp(`id="scenario-ref-${citation}"`));
+  }
+}
+const scenarioFields = scenarios.match(/<dl class="artifact-snapshot scenario-snapshot">(.*?)<\/dl>.*?<dl class="artifact-spec">(.*?)<\/dl>/s);
+assert.ok(scenarioFields);
+assert.deepEqual([...scenarioFields.slice(1).join("").matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
 assert.match(scenarios, /Bonawitz/);
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone|github\.com\/coder4421|linkedin\.com/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
