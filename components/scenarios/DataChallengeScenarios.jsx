@@ -207,11 +207,11 @@ export default function DataChallengeScenarios({ embedded = false }) {
       <Content className="wrap" id="scenario-content" tabIndex={-1}>
 
         {/* SCENARIO 1 */}
-        <section id="s1" className="s1">
+        <section id="s1" className="s1" aria-labelledby="scenario-1">
           <div className="sec-head">
             <div>
               <div className="tag">Scenario 01 — Data Quality &amp; Cleaning</div>
-              <h2>Are the labels lying?</h2>
+              <h2 id="scenario-1">Are the labels lying?</h2>
               <p>Sentiment labels derived from star ratings, near-duplicates everywhere, and “unusual” reviews that turn out to be real voices. Cleaning here defines whose language counts as valid.</p>
             </div>
           </div>
@@ -281,11 +281,11 @@ export default function DataChallengeScenarios({ embedded = false }) {
         </section>
 
         {/* SCENARIO 3 */}
-        <section id="s3" className="s3">
+        <section id="s3" className="s3" aria-labelledby="scenario-3">
           <div className="sec-head">
             <div>
               <div className="tag">Scenario 03 — Data Sharing, Privacy, Security &amp; Governance</div>
-              <h2>Collaborate without handing over the patients.</h2>
+              <h2 id="scenario-3">Collaborate without handing over the patients.</h2>
               <p>Riverbend Hospital and Lakeside Medical Center each have too little data alone. Their records are sensitive, their coding practices differ, and neither will pour raw records into the other’s systems.</p>
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             <div><dt>Practice</dt><dd><a href="#s1">Interactive split demo</a></dd></div>
             <div><dt>Research</dt><dd><a href="#references">Nine references</a></dd></div>
           </dl>
-          {!embedded && <details className="info artifact-information">
+          {!embedded && <details className="info artifact-information" open>
             <summary>Artifact information</summary>
             <dl className="artifact-spec">
               <div className="row"><dt>Title</dt><dd>Data Challenge Scenarios: Data Quality, Bias &amp; Responsible Scaling, and Privacy in Collaborative Learning</dd></div>

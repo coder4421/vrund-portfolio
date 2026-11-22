@@ -33,12 +33,13 @@ const blocks = [...artifact.matchAll(/<section class="artifact-information"[^>]*
 assert.equal(blocks.length, 4);
 const labels = ["Objective", "Value Proposition", "Unique Value", "Title", "Introduction", "Description", "Process", "Tools and Technologies Used", "Relevance", "References"];
 for (const [, block] of blocks) {
+  assert.match(block, /<details\b[^>]*\bopen(?:=""|(?=[\s>]))[^>]*><summary>Artifact information<\/summary>/);
   assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
 }
 assert.equal((artifact.match(/aria-label="Go to slide \d+"/g) ?? []).length, 11);
 for (const page of [artifact, scenarios]) {
   assert.match(page, /role="status">Shared Cluster Leakage/);
-  assert.match(page, /id="scenario-2"/);
+  assert.deepEqual([...page.matchAll(/<h2 id="scenario-([1-3])"/g)].map(match => match[1]), ["1", "2", "3"]);
   assert.deepEqual([...page.matchAll(/href="#scenario-ref-(\d+)"/g)].map(match => Number(match[1])).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   for (let citation = 1; citation <= 9; citation++) {
     assert.match(page, new RegExp(`id="scenario-ref-${citation}"`));
@@ -46,6 +47,7 @@ for (const page of [artifact, scenarios]) {
 }
 const scenarioFields = scenarios.match(/<dl class="artifact-snapshot scenario-snapshot">(.*?)<\/dl>.*?<dl class="artifact-spec">(.*?)<\/dl>/s);
 assert.ok(scenarioFields);
+assert.match(scenarios, /<details class="info artifact-information" open=""><summary>Artifact information<\/summary>/);
 assert.deepEqual([...scenarioFields.slice(1).join("").matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
 assert.match(scenarios, /Bonawitz/);
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone|github\.com\/coder4421|linkedin\.com/i;

@@ -26,6 +26,7 @@
 
 :root {
   color-scheme: dark;
+  --anchor-offset: 5rem;
   --background: #080a0f;
   --foreground: #e2e6ee;
   --surface-card: #0f131d;
@@ -126,15 +127,14 @@ button:disabled { cursor: default; }
 .play-panel > p { margin-block: 8px; }
 .site-footer { border-top: 1px solid var(--line); flex-wrap: wrap; }
 
-.collection { --jump-offset: 72px; }
 .collection-head { padding-top: 40px; }
 .collection-head h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
 .updated-label { font-size: .83rem; margin-block: 16px; }
 .collection .proof-strip { margin-top: 24px; }
 .jump-nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: var(--elevated); border: 1px solid var(--line); border-radius: 12px; margin-block: 16px 24px; }
-.jump-nav a { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; padding: 4px 12px; font-size: .86rem; color: var(--muted-text); }
+.jump-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; flex-shrink: 0; white-space: nowrap; border-radius: 8px; padding: 4px 12px; font-size: .86rem; color: var(--muted-text); transition: color 150ms ease, background-color 150ms ease; }
 .jump-nav a:hover, .jump-nav a[aria-current] { background: var(--surface); color: var(--accent-link); }
-.collection :is(#artifact-1,#artifact-2,#artifact-3,#artifact-4,#ai-notes,#s1,#s2,#s3,#scenario-2,#references,#artifact-4-information,.coursework [id],.dcs #artifact-info,.dcs .refs li) { scroll-margin-top: var(--jump-offset); }
+:is([id^="artifact-"],[id^="scenario-"],[id^="ref-"],#ai-notes,#main-content,#proof-title,#ml-comparison,#ml-references,#s1,#s2,#s3,#references,.coursework [id]) { scroll-margin-top: var(--anchor-offset); }
 .artifact-section { padding-block: 24px 40px; border-bottom: 1px solid var(--line); min-width: 0; }
 .coursework { overflow-wrap: anywhere; }
 .coursework > :first-child { margin-top: 0; }
@@ -188,8 +188,21 @@ button:disabled { cursor: default; }
   .hero-grid, .about-section { grid-template-columns: 1fr; }
   .architecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playground, .discuss { display: grid; }
-  .jump-nav { position: static; }
-  .collection { --jump-offset: 16px; }
+}
+@media (min-width: 768px) {
+  :root { --anchor-offset: 8.5rem; }
+}
+@media (width < 768px) {
+  .jump-nav {
+    position: static;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-block: .375rem;
+    padding-inline: .25rem;
+    scroll-padding-inline: calc(.25rem + 1px);
+  }
+  .jump-nav a:last-child { margin-inline-end: 1px; }
 }
 @media (max-width: 960px) {
   .work-card, .work-card:nth-child(-n+2) { grid-column: span 6; }
@@ -209,7 +222,11 @@ button:disabled { cursor: default; }
   .jump-nav a { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 /* Keep reading width independent of the surrounding card or section. */
