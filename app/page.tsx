@@ -1,4 +1,4 @@
-import { About, ArtifactIndex, Discuss, Hero, ProofStrip } from "@/components/blocks/portfolio";
+import { About, ArtifactIndex, Discuss, Hero, ProofStrip, TargetAudience, WorkInProgress } from "@/components/blocks/portfolio";
 import { Playground } from "@/components/portfolio-controls";
 
 const layers = [
@@ -15,6 +15,7 @@ export default function Home() {
     <ProofStrip />
     <ArtifactIndex />
     <About />
+    <TargetAudience />
     <section id="architecture" aria-labelledby="architecture-title">
       <h2 id="architecture-title">Five-layer architecture</h2>
       <ol className="architecture-grid">
@@ -22,6 +23,7 @@ export default function Home() {
       </ol>
     </section>
     <Playground />
+    <WorkInProgress />
     <Discuss />
   </main>;
 }

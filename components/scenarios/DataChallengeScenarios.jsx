@@ -64,15 +64,12 @@ const SPLITS = {
   },
 };
 
-function Cite({ numbers }) {
-  return <sup className="cite">{numbers.map(number => (
-    <a key={number} href={`#scenario-ref-${number}`} aria-label={`Reference ${number}`}>[{number}]</a>
-  ))}</sup>;
+function Cite({ number, children }) {
+  return <a href={'#scenario-ref-' + number}>{children}</a>;
 }
 
-const SCROLL_TARGETS = ['s1', 's2', 's3', 'artifact-info', 'references'];
-
 export default function DataChallengeScenarios({ embedded = false }) {
+  const infoTarget = embedded ? 'artifact-4-information' : 'artifact-info';
   const [split, setSplit] = useState('row');
   const [active, setActive] = useState('');
   const [theme, setTheme] = useState('dark');
@@ -106,12 +103,12 @@ export default function DataChallengeScenarios({ embedded = false }) {
       },
       { rootMargin: '-30% 0px -60% 0px' }
     );
-    SCROLL_TARGETS.forEach((id) => {
+    ['s1', 's2', 's3', infoTarget, 'references'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
-  }, []);
+  }, [infoTarget]);
 
   const navLink = (id, num, label) => (
     <a
@@ -151,7 +148,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             <p className="dateline">Portfolio updated November 19, 2026</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#s1">Start with Scenario 01</a>
-              <a className="btn btn-ghost" href={embedded ? '#artifact-4-information' : '#artifact-info'}>See artifact information</a>
+              <a className="btn btn-ghost" href={'#' + infoTarget}>See artifact information</a>
             </div>
             <div className="throughline">
               <div className="num">The throughline</div>
@@ -199,7 +196,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
           {navLink('s1', '01', 'Data Quality')}
           {navLink('s2', '02', 'Bias & Scaling')}
           {navLink('s3', '03', 'Privacy & Hospitals')}
-          {navLink('artifact-info', '§', 'Artifact Info')}
+          {navLink(infoTarget, '§', 'Artifact Info')}
           {navLink('references', '§', 'References')}
         </div></div>
       </nav>
@@ -220,7 +217,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
 
           <div className="grid3">
             <article className="card"><span className="label">1 · Audit the labels</span><h3>Blind human annotation</h3><p>Test star labels against annotators who <strong>cannot see the stars</strong>. If they could, they’d just copy them — and you’d learn nothing about whether the labels are trustworthy.</p></article>
-            <article className="card"><span className="label">2 · Stop the leakage</span><h3>Split by cluster, not by row</h3><ul><li>Detect near-dupes: MinHash / SimHash, TF-IDF cosine, embedding similarity <Cite numbers={[1, 2]} /></li><li>Cluster duplicates first, then split by cluster</li><li>Optionally group by reviewer / product / time</li><li>Report rows &amp; clusters removed</li></ul></article>
+            <article className="card"><span className="label">2 · Stop the leakage</span><h3>Split by cluster, not by row</h3><ul><li>Detect near-dupes: MinHash / SimHash, TF-IDF cosine, embedding similarity (<Cite number={1}>Broder et al., 1998</Cite>{"; "}<Cite number={2}>Charikar, 2002</Cite>)</li><li>Cluster duplicates first, then split by cluster</li><li>Optionally group by reviewer / product / time</li><li>Report rows &amp; clusters removed</li></ul></article>
             <article className="card"><span className="label">3 · Don’t erase people</span><h3>Tag, don’t delete</h3><ul><li>Keep a raw view <em>and</em> a cleaned view</li><li>Preserve emoji as tokens / features</li><li>Detect language → multilingual annotation &amp; models</li><li>Flag spam separately from “unusual”</li><li>Stratify the audit: emoji-only, non-English, short, oddly formatted</li></ul></article>
           </div>
 
@@ -247,7 +244,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             </div>
           </div>
 
-          <figure className="quote"><div className="quote-mark" aria-hidden="true">“</div><div><blockquote>If the conclusion changes a lot when you exclude those reviews, that’s a finding — not a cleaning detail.</blockquote><figcaption>Run the star-vs-human comparison with <em>and</em> without exclusions, and report inclusion / exclusion rates.<Cite numbers={[4]} /> Sensitivity is evidence.</figcaption></div></figure>
+          <figure className="quote"><div className="quote-mark" aria-hidden="true">“</div><div><blockquote>If the conclusion changes a lot when you exclude those reviews, that’s a finding — not a cleaning detail.</blockquote><figcaption>Run the star-vs-human comparison with <em>and</em> without exclusions, and report inclusion / exclusion rates (<Cite number={4}>Gebru et al., 2021</Cite>). Sensitivity is evidence.</figcaption></div></figure>
         </section>
 
         {/* SCENARIO 2 */}
@@ -266,7 +263,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
 
           <div className="grid3">
             <article className="card"><span className="label">Fix the target</span><h3>Validate what “good” means</h3><ul><li>Structured job-performance ratings</li><li>Productivity / quality metrics</li><li>Retention &amp; promotion outcomes</li><li>Supervisor &amp; peer assessments</li><li>Work samples / structured interviews validated against later performance</li></ul></article>
-            <article className="card"><span className="label">Prove it locally</span><h3>Evidence before scale</h3><ul><li>Local validation on target-country applicants</li><li>Scores must predict <em>outcomes</em>, not old decisions</li><li>Subgroup &amp; proxy fairness checks <Cite numbers={[6]} /></li><li>Calibration by local selection rates</li><li>Legal review for the new jurisdiction</li></ul></article>
+            <article className="card"><span className="label">Prove it locally</span><h3>Evidence before scale</h3><ul><li>Local validation on target-country applicants</li><li>Scores must predict <em>outcomes</em>, not old decisions</li><li>Subgroup &amp; proxy fairness checks (<Cite number={6}>Mitchell et al., 2019</Cite>)</li><li>Calibration by local selection rates</li><li>Legal review for the new jurisdiction</li></ul></article>
             <article className="card"><span className="label">What breaks in a new country</span><h3>Shift the test can’t see</h3><ul><li>Different credentials, titles &amp; career paths</li><li>Different language &amp; résumé conventions</li><li>Different base rates &amp; labour markets</li><li>Features that meant one thing there mean another here</li></ul></article>
           </div>
 
@@ -290,7 +287,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             </div>
           </div>
 
-          <div className="prompt"><strong>The proposal</strong><p><strong>A federated learning consortium</strong> — common data model, local preprocessing, secure aggregation, and formal governance. Not a central data lake. Not a naive “just share the weights” arrangement. <Cite numbers={[5]} /></p></div>
+          <div className="prompt"><strong>The proposal</strong><p><strong>A federated learning consortium</strong> — common data model, local preprocessing, secure aggregation, and formal governance. Not a central data lake. Not a naive “just share the weights” arrangement (<Cite number={5}>McMahan et al., 2017</Cite>).</p></div>
 
           <figure className="fed">
             <p className="fed-hint" id="fed-hint">Scroll horizontally to read the full diagram.</p>
@@ -331,8 +328,8 @@ export default function DataChallengeScenarios({ embedded = false }) {
           </figure>
 
           <div className="grid3">
-            <article className="card"><span className="label">The honest catch</span><h3>Federated ≠ private by default</h3><p>Federated learning removes the raw-record transfer — but replaces it with a <strong>learned-channel leakage surface</strong>:</p><ul><li>Gradients can be inverted to reconstruct patient data <Cite numbers={[8]} /></li><li>Membership can be inferred from updates or the final model <Cite numbers={[7]} /></li><li>The final model can be probed for training-like inputs</li></ul></article>
-            <article className="card"><span className="label">Load-bearing defenses</span><h3>Two, plus proof</h3><ul><li><strong>Secure aggregation</strong> — protects individual inputs during aggregation. The released aggregate can still reveal information about a site, especially with only two participants. Define who can see the output and what the privacy guarantee covers <Cite numbers={[9]} /></li><li><strong>Differential privacy</strong> — formal bound on what any one record can reveal <Cite numbers={[3]} /></li><li>Query restrictions on the released model</li><li>Empirical attack testing — try to break it</li><li>Honest privacy-budget accounting</li></ul></article>
+            <article className="card"><span className="label">The honest catch</span><h3>Federated ≠ private by default</h3><p>Federated learning removes the raw-record transfer — but replaces it with a <strong>learned-channel leakage surface</strong>:</p><ul><li>Gradients can be inverted to reconstruct patient data (<Cite number={8}>Zhu et al., 2019</Cite>)</li><li>Membership can be inferred from updates or the final model (<Cite number={7}>Shokri et al., 2017</Cite>)</li><li>The final model can be probed for training-like inputs</li></ul></article>
+            <article className="card"><span className="label">Load-bearing defenses</span><h3>Two, plus proof</h3><ul><li><strong>Secure aggregation</strong> — protects individual inputs during aggregation. The released aggregate can still reveal information about a site, especially with only two participants. Define who can see the output and what the privacy guarantee covers (<Cite number={9}>Bonawitz et al., 2017</Cite>)</li><li><strong>Differential privacy</strong> — formal bound on what any one record can reveal (<Cite number={3}>Dwork, 2006</Cite>)</li><li>Query restrictions on the released model</li><li>Empirical attack testing — try to break it</li><li>Honest privacy-budget accounting</li></ul></article>
             <article className="card"><span className="label">Trustworthy = per site</span><h3>Never just on average</h3><ul><li>Test on each hospital’s own locked holdout</li><li>Discrimination, calibration, decision curves &amp; subgroups per site, with CIs</li><li>Leave-one-site-out transportability checks</li><li>Validate the phenotype mapping locally</li><li>Compare against local-only models</li><li>Per-site shadow phase with stopping rules</li></ul></article>
           </div>
 
@@ -373,32 +370,31 @@ export default function DataChallengeScenarios({ embedded = false }) {
           {!embedded && <details className="info artifact-information" open>
             <summary>Artifact information</summary>
             <dl className="artifact-spec">
-              <div className="row"><dt>Title</dt><dd>Data Challenge Scenarios: Data Quality, Bias &amp; Responsible Scaling, and Privacy in Collaborative Learning</dd></div>
+              <div className="row"><dt>Artifact Title</dt><dd>Data Challenge Scenarios: Data Quality, Bias &amp; Responsible Scaling, and Privacy in Collaborative Learning</dd></div>
               <div className="row"><dt>Introduction</dt><dd>AIML-500 guided practice exercise</dd></div>
               <div className="row"><dt>Description</dt><dd>Sentiment-label quality, hiring model expansion, and federated hospital data</dd></div>
               <div className="row"><dt>Process</dt><dd>Initial proposals refined through follow-up questions</dd></div>
               <div className="row"><dt>Tools and Technologies Used</dt><dd><ul><li>MinHash / SimHash, TF-IDF cosine, embedding similarity</li><li>Blind human annotation &amp; stratified sampling</li><li>Federated learning, secure aggregation, differential privacy</li><li>Fairness &amp; calibration testing, leave-one-site-out validation</li></ul></dd></div>
               <div className="row"><dt>Relevance</dt><dd>FHIR data quality, cross-site healthcare validation, and text classification</dd></div>
-              <div className="row"><dt>References</dt><dd><a href="#references">Nine research references</a></dd></div>
+              <div className="row"><dt>References (APA 7)</dt><dd><a href="#references">Nine research references</a></dd></div>
             </dl>
           </details>}
         </section>
 
         {/* REFERENCES */}
         <section id="references">
-          <div className="tag" style={{ color: 'var(--muted)' }}>References</div>
-          <h2 style={{ fontSize: 'clamp(26px,3.5vw,36px)', letterSpacing: '-.03em', margin: '8px 0 4px' }}>Sources behind the techniques</h2>
-          <ol className="refs">
-            <li id="scenario-ref-1"><strong>[1] Broder, A. Z., Charikar, M. S., Frieze, A. M., &amp; Mitzenmacher, M. (1998).</strong> Min-wise independent permutations. <em>Proceedings of the 30th Annual ACM Symposium on Theory of Computing (STOC ’98)</em>, 327–336.</li>
-            <li id="scenario-ref-2"><strong>[2] Charikar, M. S. (2002).</strong> Similarity estimation techniques from rounding algorithms. <em>Proceedings of STOC ’02</em>, 380–388 — SimHash / locality-sensitive hashing.</li>
-            <li id="scenario-ref-3"><strong>[3] Dwork, C. (2006).</strong> Differential privacy. In <em>Automata, Languages and Programming (ICALP)</em>, LNCS 4052, 1–12 — the formal definition used for the privacy budget in Scenario 03.</li>
-            <li id="scenario-ref-4"><strong>[4] Gebru, T., et al. (2021).</strong> Datasheets for datasets. <em>Communications of the ACM, 64</em>(12), 86–92 — documenting provenance, inclusion, and exclusion for a dataset.</li>
-            <li id="scenario-ref-5"><strong>[5] McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; Arcas, B. A. y. (2017).</strong> Communication-efficient learning of deep networks from decentralized data. <em>Proceedings of AISTATS</em>, PMLR 54, 1273–1282 — federated averaging.</li>
-            <li id="scenario-ref-6"><strong>[6] Mitchell, M., et al. (2019).</strong> Model cards for model reporting. <em>Proceedings of FAT*</em>, 220–229 — reporting performance per group, not just overall.</li>
-            <li id="scenario-ref-7"><strong>[7] Shokri, R., Stronati, M., Song, C., &amp; Shmatikov, V. (2017).</strong> Membership inference attacks against machine learning models. <em>IEEE Symposium on Security and Privacy</em>, 3–18.</li>
-            <li id="scenario-ref-8"><strong>[8] Zhu, L., Liu, Z., &amp; Han, S. (2019).</strong> <a href="https://proceedings.neurips.cc/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html">Deep leakage from gradients.</a> <em>Advances in Neural Information Processing Systems, 32</em> — reconstructing training data from shared gradients.</li>
-            <li id="scenario-ref-9"><strong>[9] Bonawitz, K., et al. (2017).</strong> <a href="https://research.google/pubs/practical-secure-aggregation-for-privacy-preserving-machine-learning/">Practical secure aggregation for privacy-preserving machine learning.</a> <em>Proceedings of ACM CCS</em>, 1175–1191.</li>
-          </ol>
+          <h2 style={{ fontSize: 'clamp(26px,3.5vw,36px)', letterSpacing: '-.03em', margin: '8px 0 4px' }}>References (APA 7)</h2>
+          <ul className="refs apa-references" role="list">
+            <li id="scenario-ref-9">Bonawitz, K., Ivanov, V., Kreuter, B., Marcedone, A., McMahan, H. B., Patel, S., Ramage, D., Segal, A., &amp; Seth, K. (2017). Practical secure aggregation for privacy-preserving machine learning. In <em>Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security</em> (pp. 1175–1191). Association for Computing Machinery. <a href="https://doi.org/10.1145/3133956.3133982">https://doi.org/10.1145/3133956.3133982</a></li>
+            <li id="scenario-ref-1">Broder, A. Z., Charikar, M. S., Frieze, A. M., &amp; Mitzenmacher, M. (1998). Min-wise independent permutations. In <em>Proceedings of the Thirtieth Annual ACM Symposium on Theory of Computing</em> (pp. 327–336). Association for Computing Machinery. <a href="https://doi.org/10.1145/276698.276781">https://doi.org/10.1145/276698.276781</a></li>
+            <li id="scenario-ref-2">Charikar, M. S. (2002). Similarity estimation techniques from rounding algorithms. In <em>Proceedings of the Thirty-Fourth Annual ACM Symposium on Theory of Computing</em> (pp. 380–388). Association for Computing Machinery. <a href="https://doi.org/10.1145/509907.509965">https://doi.org/10.1145/509907.509965</a></li>
+            <li id="scenario-ref-3">Dwork, C. (2006). Differential privacy. In M. Bugliesi, B. Preneel, V. Sassone, &amp; I. Wegener (Eds.), <em>Automata, languages and programming</em> (pp. 1–12). Springer. <a href="https://doi.org/10.1007/11787006_1">https://doi.org/10.1007/11787006_1</a></li>
+            <li id="scenario-ref-4">Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé, H., III, &amp; Crawford, K. (2021). Datasheets for datasets. <em>Communications of the ACM, 64</em>(12), 86–92. <a href="https://doi.org/10.1145/3458723">https://doi.org/10.1145/3458723</a></li>
+            <li id="scenario-ref-5">McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; Agüera y Arcas, B. (2017). Communication-efficient learning of deep networks from decentralized data. In A. Singh &amp; J. Zhu (Eds.), <em>Proceedings of the 20th International Conference on Artificial Intelligence and Statistics</em> (Vol. 54, pp. 1273–1282). PMLR. <a href="https://proceedings.mlr.press/v54/mcmahan17a.html">https://proceedings.mlr.press/v54/mcmahan17a.html</a></li>
+            <li id="scenario-ref-6">Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., &amp; Gebru, T. (2019). Model cards for model reporting. In <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em> (pp. 220–229). Association for Computing Machinery. <a href="https://doi.org/10.1145/3287560.3287596">https://doi.org/10.1145/3287560.3287596</a></li>
+            <li id="scenario-ref-7">Shokri, R., Stronati, M., Song, C., &amp; Shmatikov, V. (2017). Membership inference attacks against machine learning models. In <em>2017 IEEE Symposium on Security and Privacy (SP)</em> (pp. 3–18). IEEE. <a href="https://doi.org/10.1109/SP.2017.41">https://doi.org/10.1109/SP.2017.41</a></li>
+            <li id="scenario-ref-8">Zhu, L., Liu, Z., &amp; Han, S. (2019). Deep leakage from gradients. <em>Advances in Neural Information Processing Systems, 32.</em> <a href="https://proceedings.neurips.cc/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html">https://proceedings.neurips.cc/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html</a></li>
+          </ul>
         </section>
 
         <footer>

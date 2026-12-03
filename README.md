@@ -17,6 +17,7 @@ Open http://localhost:3000/vrund-portfolio/ for development. The build verifies 
 - Homepage — https://coder4421.github.io/vrund-portfolio/
 - Instructor link — https://coder4421.github.io/vrund-portfolio/artifact.html
 - Standalone Artifact 4 — https://coder4421.github.io/vrund-portfolio/data-challenge-scenarios.html
+- Wallet and ENS preview — https://coder4421.github.io/vrund-portfolio/experiments/
 
 [The Pages workflow](.github/workflows/pages.yml) builds pull requests and deploys the `out/` export from `main`. In repository settings, the Pages publishing source is GitHub Actions.
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, readFileSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
 for (const route of ["artifact", "data-challenge-scenarios"]) {
   copyFileSync(`out/${route}/index.html`, `out/${route}.html`);
@@ -24,14 +24,24 @@ assert.match(home, /href="\/vrund-portfolio\/artifact\.html"/);
 assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\.html#(artifact-\d+)"/g)].map(match => match[1]), [
   "artifact-1", "artifact-2", "artifact-3", "artifact-4",
 ]);
-const planned = home.replaceAll("<!-- -->", "").match(/work-planned"[^>]*>(.*?)<span class="work-status">In progress<\/span>/s);
-assert.ok(planned);
+const experiments = readFileSync("out/experiments/index.html", "utf8");
+const homepage = home.replaceAll("<!-- -->", "");
+assert.match(homepage, /id="audience-title">Target Audience<\/h2>/);
+const completed = homepage.match(/id="work"[^>]*>(.*?)<\/section>/s);
+const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
+assert.ok(completed && planned);
+assert.doesNotMatch(completed[1], /Change Leadership Draft|Email Spam Classifier/);
 assert.match(planned[1], /Artifact 05.*?Change Leadership Draft.*?Artifact 06.*?Email Spam Classifier/s);
 assert.doesNotMatch(planned[1], /<a\s/);
-assert.match(home, /Off-chain HTML export · AIML-500/);
+for (const page of [home, artifact, scenarios]) {
+  assert.doesNotMatch(page, /Wallet preview|ENS preview|vrund\.eth/);
+}
+assert.match(experiments, /Wallet preview/);
+assert.match(experiments, /vrund\.eth/);
+
 const blocks = [...artifact.matchAll(/<section class="artifact-information"[^>]*>(.*?)<\/section>/gs)];
 assert.equal(blocks.length, 4);
-const labels = ["Objective", "Value Proposition", "Unique Value", "Title", "Introduction", "Description", "Process", "Tools and Technologies Used", "Relevance", "References"];
+const labels = ["Objective", "Value Proposition", "Unique Value", "Artifact Title", "Introduction", "Description", "Process", "Tools and Technologies Used", "Relevance", "References (APA 7)"];
 for (const [, block] of blocks) {
   assert.match(block, /<details\b[^>]*\bopen(?:=""|(?=[\s>]))[^>]*><summary>Artifact information<\/summary>/);
   assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
@@ -49,7 +59,32 @@ const scenarioFields = scenarios.match(/<dl class="artifact-snapshot scenario-sn
 assert.ok(scenarioFields);
 assert.match(scenarios, /<details class="info artifact-information" open=""><summary>Artifact information<\/summary>/);
 assert.deepEqual([...scenarioFields.slice(1).join("").matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
-assert.match(scenarios, /Bonawitz/);
+assert.match(artifact, /data-target="artifact-4-information"/);
+assert.match(scenarios, /data-target="artifact-info"/);
+assert.equal((artifact.match(/class="[^"]*apa-references[^"]*"/g) ?? []).length, 4);
+
+const pages = new Map([
+  ["/vrund-portfolio/", home],
+  ["/vrund-portfolio/artifact.html", artifact],
+  ["/vrund-portfolio/data-challenge-scenarios.html", scenarios],
+  ["/vrund-portfolio/experiments/", experiments],
+]);
+const origin = "https://coder4421.github.io";
+for (const [route, html] of pages) {
+  const ids = [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in ${route}`);
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+    const target = new URL(href.replaceAll("&amp;", "&"), origin + route);
+    if (target.origin !== origin) continue;
+    assert.ok(target.pathname.startsWith("/vrund-portfolio/"), `Link leaves Pages base path: ${href}`);
+    const path = `out${decodeURIComponent(target.pathname.slice("/vrund-portfolio".length))}`;
+    assert.ok(existsSync(path), `Missing export: ${href} on ${route}`);
+    if (!target.hash) continue;
+    const destination = pages.get(target.pathname) ??
+      readFileSync(statSync(path).isDirectory() ? path + "index.html" : path, "utf8");
+    assert.ok(destination.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `Missing anchor: ${href} on ${route}`);
+  }
+}
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone|github\.com\/coder4421|linkedin\.com/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));

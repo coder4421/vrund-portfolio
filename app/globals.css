@@ -65,7 +65,7 @@ button:disabled { cursor: default; }
 .wordmark { font-weight: 600; white-space: nowrap; }
 .wordmark span { margin-right: .2em; }
 .wallet-control { position: relative; }
-.wallet-message { position: absolute; z-index: 20; right: 0; top: calc(100% + 12px); width: min(17rem, 85vw); padding: 12px; background: var(--elevated); border: 1px solid var(--line); border-radius: 10px; font-size: .85rem; }
+.wallet-message { position: absolute; z-index: 20; left: 0; top: calc(100% + 12px); width: min(17rem, 85vw); padding: 12px; background: var(--elevated); border: 1px solid var(--line); border-radius: 10px; font-size: .85rem; }
 .glass { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--top-edge); }
 .eyebrow { color: var(--muted-text); font: 500 .82rem/1.45 var(--font-mono); }
 .home > section { margin-block: 48px; }
@@ -76,7 +76,10 @@ button:disabled { cursor: default; }
 .identity-card { padding-block: 24px; gap: 16px; }
 .identity-label, .work-meta { color: var(--muted-text); font: .82rem/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
 .identity-label { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.identity-status, .work-status { border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 4px; font: .72rem/1 var(--font-mono); }
+.identity-status { border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 4px; font: .72rem/1 var(--font-mono); }
+.home .profile-title { margin: 0; font-size: 1.25rem; letter-spacing: normal; line-height: 1.35; }
+.profile-copy, .audience-list { color: var(--muted-text); }
+.audience-list { display: grid; gap: 8px; }
 .identity-note { color: var(--muted-text); font-size: .82rem; }
 .identity-avatar, .team-strip li > span { flex: none; display: grid; place-items: center; background: var(--elevated); color: var(--foreground); font-weight: 600; }
 .identity-avatar { width: 52px; height: 52px; border-radius: 8px; font: 600 1.125rem var(--font-mono); }
@@ -89,12 +92,8 @@ button:disabled { cursor: default; }
 .proof-strip { display: flex; gap: 8px 24px; flex-wrap: wrap; border-block: 1px solid var(--line); padding: 16px 0; color: var(--muted-text); font: .78rem/1.5 var(--font-mono); }
 .home h2, .coursework .pagehead h2 { font-size: clamp(1.65rem, 4vw, 2.7rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.13; margin-block: 8px 16px; }
 .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-.work-card { position: relative; grid-column: span 4; min-width: 0; gap: 16px; transition: border-color 150ms ease-out; }
-.work-card:nth-child(-n+2) { grid-column: span 6; }
-.work-card:not(.work-planned):is(:hover,:has(a:focus-visible)) { border-color: color-mix(in srgb, var(--accent-link) 65%, var(--surface)); }
-.work-card.work-planned { border: 1px dashed rgb(255 255 255 / .28); box-shadow: none; }
-.work-planned [data-slot=card-header] + [data-slot=card-header] { margin-inline: 24px; padding: 16px 0 0; border-top: 1px solid var(--line); }
-.work-status { text-transform: uppercase; }
+.work-card { position: relative; grid-column: span 6; min-width: 0; gap: 16px; transition: border-color 150ms ease-out; }
+.work-card:is(:hover,:has(a:focus-visible)) { border-color: color-mix(in srgb, var(--accent-link) 65%, var(--surface)); }
 .work-arrow { transition: transform 150ms ease-out; }
 @media (prefers-reduced-motion: no-preference) {
   .work-card:is(:hover,:has(a:focus-visible)) .work-arrow { transform: translate(2px, -2px); }
@@ -142,6 +141,8 @@ button:disabled { cursor: default; }
 .coursework :is(p,ul,ol,dl,figure,aside,section,.note,details) { margin-block: 16px; }
 .coursework ul, .coursework ol { padding-inline-start: 1.25em; }
 .coursework ul { list-style: disc; }
+.coursework .apa-references { display: grid; gap: 8px; list-style: none; padding-inline-start: 0; }
+.coursework .apa-references li { padding-inline-start: 1.5em; text-indent: -1.5em; }
 .coursework ol { list-style: decimal; }
 .coursework p, .coursework dd { color: var(--muted-text); }
 .coursework a { color: var(--accent-link); text-decoration: underline; text-underline-offset: .15em; }
@@ -204,10 +205,6 @@ button:disabled { cursor: default; }
   }
   .jump-nav a:last-child { margin-inline-end: 1px; }
 }
-@media (max-width: 960px) {
-  .work-card, .work-card:nth-child(-n+2) { grid-column: span 6; }
-  .work-card.work-planned { grid-column: 1 / -1; }
-}
 @media (max-width: 520px) {
   .shell { width: calc(100% - 32px); }
   .home > section { margin-block: 32px; }
@@ -215,7 +212,7 @@ button:disabled { cursor: default; }
   .site-header { flex-direction: column; gap: 4px; font-size: .9rem; }
   .site-header nav { gap: 16px; }
   .wallet-message { width: min(15rem, 75vw); }
-  .work-card, .work-card:nth-child(-n+2) { grid-column: 1 / -1; }
+  .work-card { grid-column: 1 / -1; }
   .experiment-grid, .artifact-snapshot, .artifact-spec > div { grid-template-columns: 1fr; }
   .wallet-rows > div { grid-template-columns: 1fr; gap: 2px; }
   .artifact-spec > div { gap: 4px; }

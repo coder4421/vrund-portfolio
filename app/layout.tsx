@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/blocks/portfolio";
-import { WalletDemo } from "@/components/portfolio-controls";
 import { artifactUrl, base } from "@/lib/portfolio";
 import "./globals.css";
 
@@ -20,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <nav aria-label="Main navigation">
           <a href={artifactUrl}>Artifacts</a>
           <a href={`${base}/#about`}>About</a>
-          <WalletDemo />
+          <a href={`${base}/#audience`}>Target Audience</a>
         </nav>
       </header>
       {children}
