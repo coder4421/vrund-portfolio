@@ -108,7 +108,7 @@
 @media(max-width:820px){.dcs .grid3{grid-template-columns:1fr}}
 .dcs .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .dcs .card h3{font-weight:600;margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
-.dcs :is(.card,.info) ul{list-style:disc}
+.dcs .card ul{list-style:disc}
 .dcs .card p,.dcs .card li{font-size:14.5px;color:var(--muted)}
 .dcs .card p{margin:0} .dcs .card ul{margin:8px 0 0;padding-left:18px} .dcs .card li{margin:5px 0}
 .dcs .card .label{font-size:.85rem;margin-bottom:8px;display:block}
@@ -166,22 +166,11 @@
 @media(max-width:760px){.dcs .syn-grid{grid-template-columns:1fr}}
 .dcs .syn-grid div{background:rgba(255,255,255,.06);border:1px solid rgba(154,163,173,.25);border-radius:14px;padding:16px}
 .dcs .syn-grid b{display:block;margin-bottom:6px} .dcs .syn-grid span{font-size:13.5px;color:var(--panel-muted);line-height:1.5;display:block}
-/* Artifact info — live portfolio row style */
-.dcs .info{margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
-.dcs .info-head{padding:22px 24px 4px}
-.dcs .info-head h3{margin:0;font-size:22px;letter-spacing:-.02em}
-.dcs .info dl{margin:0;padding:8px 24px 16px}
-@media(max-width:700px){.dcs .info .row{grid-template-columns:1fr;gap:4px}}
-.dcs .info dt{color:var(--ink)}
-.dcs .info dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
-.dcs .scenario-snapshot{margin-top:16px}
-.dcs .scenario-snapshot > div{background:var(--surface2)}
-.dcs .scenario-snapshot dt{font:500 .76rem/1.5 var(--font-mono);text-transform:uppercase}
-.dcs .scenario-snapshot dd{margin:0;color:var(--muted);max-width:65ch}
-.dcs .info dd strong{color:var(--ink)}
-.dcs .info dd ul{margin:6px 0 0;padding-left:18px;font-size:14px}
-/* Artifact info — summary above the collapsible details. The static page
-   leaves these two unstyled; the component styles them to match the rows. */
+.dcs .artifact-information{margin-top:16px;color:var(--ink)}
+.dcs .artifact-information :is(p,ul){color:var(--muted)}
+.dcs .artifact-information a{color:var(--accent);text-decoration:underline}
+.dcs .artifact-reading-notes{margin-bottom:16px}
+.dcs .artifact-reading-notes :is(h2,h3){margin:0 0 8px;font-size:1.125rem;font-weight:600}
 .dcs #artifact-info > p{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.55;max-width:var(--measure)}
 .dcs .info-summary{margin:16px 0 0}
 .dcs .info-summary div{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -190,7 +179,6 @@
 .dcs .info-summary dt{font-size:13.5px;font-weight:700;color:var(--ink)}
 .dcs .info-summary dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .dcs .info-summary dd a{color:var(--accent);font-weight:600;text-decoration:none}
-.dcs details.info summary{padding:16px 24px;font-weight:700;font-size:17px;cursor:pointer}
 /* Refs */
 .dcs .refs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .dcs .refs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-wrap:anywhere;font-size:14px;line-height:1.55;color:var(--muted)}

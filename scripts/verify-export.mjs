@@ -26,7 +26,10 @@ assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\.html#(art
 ]);
 const experiments = readFileSync("out/experiments/index.html", "utf8");
 const homepage = home.replaceAll("<!-- -->", "");
-assert.match(homepage, /id="audience-title">Target Audience<\/h2>/);
+assert.match(homepage, /id="home-title">AI Learning Artifacts<\/h1>.*?class="profile-title".*?id="work".*?id="about".*?id="audience-title">Target Audience<\/h2>/s);
+assert.doesNotMatch(home, /id="(?:architecture|playground-title)"/);
+assert.match(experiments, /id="architecture"/);
+assert.match(experiments, /id="playground-title"/);
 const completed = homepage.match(/id="work"[^>]*>(.*?)<\/section>/s);
 const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
 assert.ok(completed && planned);
@@ -39,12 +42,20 @@ for (const page of [home, artifact, scenarios]) {
 assert.match(experiments, /Wallet preview/);
 assert.match(experiments, /vrund\.eth/);
 
-const blocks = [...artifact.matchAll(/<section class="artifact-information"[^>]*>(.*?)<\/section>/gs)];
-assert.equal(blocks.length, 4);
-const labels = ["Objective", "Value Proposition", "Unique Value", "Artifact Title", "Introduction", "Description", "Process", "Tools and Technologies Used", "Relevance", "References (APA 7)"];
-for (const [, block] of blocks) {
-  assert.match(block, /<details\b[^>]*\bopen(?:=""|(?=[\s>]))[^>]*><summary>Artifact information<\/summary>/);
-  assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
+const labels = ["Artifact Title", "Introduction", "Objective", "Description", "Process", "Tools and Technologies Used", "Value Proposition", "Unique Value", "Relevance", "References (APA 7)"];
+const fieldBlocks = html => [...html.matchAll(/<h3>Artifact information<\/h3>\s*<div class="artifact-spec">([\s\S]*?References \(APA 7\)<\/h4>[\s\S]*?<\/p>)/g)];
+const collectionFields = fieldBlocks(artifact);
+const standaloneFields = fieldBlocks(scenarios);
+assert.equal(collectionFields.length, 4);
+assert.equal(standaloneFields.length, 1);
+for (const [, block] of [...collectionFields, ...standaloneFields]) {
+  assert.deepEqual([...block.matchAll(/<h4>([^<]+)<\/h4>/g)].map(match => match[1]), labels);
+}
+assert.equal(standaloneFields[0][1].replace(/>\s+</g, "><"), collectionFields[3][1].replace(/>\s+</g, "><"));
+for (const [page, count] of [[artifact, 4], [scenarios, 1]]) {
+  for (const heading of ["Evidence and limitations", "Healthcare IT &amp; Backend Engineering Connection"]) {
+    assert.equal([...page.matchAll(new RegExp(`<h[23]>${heading}</h[23]>`, "g"))].length, count);
+  }
 }
 assert.equal((artifact.match(/aria-label="Go to slide \d+"/g) ?? []).length, 11);
 for (const page of [artifact, scenarios]) {
@@ -55,10 +66,6 @@ for (const page of [artifact, scenarios]) {
     assert.match(page, new RegExp(`id="scenario-ref-${citation}"`));
   }
 }
-const scenarioFields = scenarios.match(/<dl class="artifact-snapshot scenario-snapshot">(.*?)<\/dl>.*?<dl class="artifact-spec">(.*?)<\/dl>/s);
-assert.ok(scenarioFields);
-assert.match(scenarios, /<details class="info artifact-information" open=""><summary>Artifact information<\/summary>/);
-assert.deepEqual([...scenarioFields.slice(1).join("").matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
 assert.match(artifact, /data-target="artifact-4-information"/);
 assert.match(scenarios, /data-target="artifact-info"/);
 assert.equal((artifact.match(/class="[^"]*apa-references[^"]*"/g) ?? []).length, 4);

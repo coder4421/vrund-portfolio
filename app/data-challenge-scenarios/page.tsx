@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import DataChallengeScenarios from "@/components/scenarios/DataChallengeScenarios";
 
 export const metadata = {
@@ -6,5 +7,13 @@ export const metadata = {
 };
 
 export default function ScenarioPage() {
-  return <div id="main-content" className="scenario-page" tabIndex={-1}><DataChallengeScenarios /></div>;
+  const overview = readFileSync("artifacts/data-challenges-overview.html", "utf8");
+  const information = overview.match(/<section class="artifact-information"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  if (!information) throw new Error("Data Challenge Scenarios artifact information is missing");
+
+  const html = information.replace(/<(\/?)h([45])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`)
+    .replace('href="data-challenge-scenarios.html#references"', 'href="#references"');
+  return <div id="main-content" className="scenario-page" tabIndex={-1}>
+    <DataChallengeScenarios artifactInformation={<div className="artifact-information" dangerouslySetInnerHTML={{ __html: html }} />} />
+  </div>;
 }

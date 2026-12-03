@@ -36,13 +36,13 @@ export default function ArtifactPage() {
     .replace(/<details class="artifact-more"><summary>Design process notes<\/summary>([\s\S]*?)<\/details>/, (_, stages: string) =>
       `<h3>Design process notes</h3><details class="artifact-more"><summary>Read the five design stages</summary>${stages.replace(/<(\/?)h3\b/g, "<$1h4")}</details>`)
     .replace('<div><dt>Team</dt><dd>Vrund, Raghvendra, Mitang, Vincent</dd></div>', "");
-  const keyConcepts = source("key-concepts").replace(/<(\/?)h([34])\b/g, lowerHeading);
+  const keyConcepts = source("key-concepts").replace(/<(\/?)h([345])\b/g, lowerHeading);
   const deckStart = keyConcepts.indexOf('<p class="scope-note" id="deck-help">');
   const deckEnd = keyConcepts.indexOf('<details class="artifact-more">', deckStart);
   if (deckStart === -1 || deckEnd === -1) throw new Error("Key Concepts deck markers are missing");
   const scenarioOverview = source("data-challenges-overview");
   const overview = scenarioOverview.slice(scenarioOverview.indexOf("\n") + 1, scenarioOverview.lastIndexOf("</section>"))
-    .replace(/<(\/?)h([34])\b/g, lowerHeading)
+    .replace(/<(\/?)h([345])\b/g, lowerHeading)
     .replaceAll('href="data-challenge-scenarios.html#s', 'href="#s')
     .replace('href="data-challenge-scenarios.html#references"', 'href="#references"')
     .replace('href="data-challenge-scenarios.html"', `href="${scenarioUrl}"`);
@@ -60,7 +60,7 @@ export default function ArtifactPage() {
       <Team />
     </section>
     <div className="artifact-section">
-      <ArtifactMarkup html={source("ml-vs-dl").replace(/<(\/?)h([34])\b/g, lowerHeading).replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`)} />
+      <ArtifactMarkup html={source("ml-vs-dl").replace(/<(\/?)h([345])\b/g, lowerHeading).replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`)} />
       <NeuronAndSpirals />
     </div>
     <section id="artifact-3" className="artifact-section" aria-labelledby="key-concepts-title">

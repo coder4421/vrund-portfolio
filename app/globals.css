@@ -152,15 +152,16 @@ button:disabled { cursor: default; }
 .coursework .artifact-meta > div { padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
 .coursework dt { font-weight: 600; }
 .coursework dd { margin-bottom: 8px; }
-.artifact-snapshot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.artifact-snapshot > div { padding: 16px; background: var(--elevated); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--top-edge); }
-.artifact-information :is(.artifact-snapshot,.artifact-spec) dt { font: 500 .76rem/1.5 var(--font-mono); text-transform: uppercase; }
-.artifact-information :is(.artifact-snapshot,.artifact-spec) dd { max-width: var(--measure); margin: 0; }
-.artifact-spec > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding-block: 8px; border-top: 1px solid var(--line); }
-.coursework .artifact-spec ul { margin-block: 0; }
+.artifact-information { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--top-edge); }
+.artifact-information > h3 { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; }
+.artifact-spec > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.artifact-information .artifact-spec h4 { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+.artifact-information .artifact-spec :is(p,ul) { max-width: var(--measure); margin: 0; }
+.artifact-spec ul { list-style: disc; padding-inline-start: 1.25em; }
+.artifact-reading-notes li + li { margin-top: 8px; }
+#work .proof-strip { margin-bottom: 16px; }
 .coursework table { display: block; overflow-x: auto; border-collapse: collapse; width: fit-content; max-width: 100%; }
 .coursework :is(th,td) { border: 1px solid var(--line); padding: 8px; text-align: start; }
-.artifact-spec > div:nth-child(4), .artifact-spec > div:nth-child(7) { margin-top: 8px; padding-top: 16px; }
 .coursework .pagehead h2 em { font-style: normal; }
 .coursework :is(.buttons,.ml-flow) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 16px; }
 .coursework .buttons a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
@@ -213,9 +214,10 @@ button:disabled { cursor: default; }
   .site-header nav { gap: 16px; }
   .wallet-message { width: min(15rem, 75vw); }
   .work-card { grid-column: 1 / -1; }
-  .experiment-grid, .artifact-snapshot, .artifact-spec > div { grid-template-columns: 1fr; }
+  .experiment-grid, .artifact-spec > div { grid-template-columns: 1fr; }
   .wallet-rows > div { grid-template-columns: 1fr; gap: 2px; }
   .artifact-spec > div { gap: 4px; }
+  .artifact-information { padding: 16px; }
   .jump-nav a { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -285,7 +287,7 @@ button:disabled { cursor: default; }
   .kpd-page { break-inside: avoid; }
   .kpd :is(.kpd-kicker,.kpd-row-label) { color: var(--foreground) !important; }
   .split-state[aria-hidden="true"] { display: none; }
-  :is(.artifact-information,.artifact-snapshot,.artifact-spec,figure) { break-inside: avoid; }
+  :is(.artifact-spec > div,figure) { break-inside: avoid; }
   :is(h1,h2,h3,h4,summary) { break-after: avoid; }
   details::details-content { content-visibility: visible; }
   .dcs .fed-diagram, .coursework table { overflow: visible; }

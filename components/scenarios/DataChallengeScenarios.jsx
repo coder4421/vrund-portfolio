@@ -68,7 +68,8 @@ function Cite({ number, children }) {
   return <a href={'#scenario-ref-' + number}>{children}</a>;
 }
 
-export default function DataChallengeScenarios({ embedded = false }) {
+/** @param {{ embedded?: boolean, artifactInformation?: import('react').ReactNode }} props */
+export default function DataChallengeScenarios({ embedded = false, artifactInformation }) {
   const infoTarget = embedded ? 'artifact-4-information' : 'artifact-info';
   const [split, setSplit] = useState('row');
   const [active, setActive] = useState('');
@@ -122,6 +123,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
 
   const Content = embedded ? 'div' : 'main';
   const Headline = embedded ? 'h3' : 'h1';
+  const ReadingHeading = embedded ? 'h3' : 'h2';
 
   return (
     <div className="dcs" data-theme={theme}>
@@ -202,6 +204,19 @@ export default function DataChallengeScenarios({ embedded = false }) {
       </nav>
 
       <Content className="wrap" id="scenario-content" tabIndex={-1}>
+
+        <section className="card artifact-reading-notes">
+          <ReadingHeading>Evidence and limitations</ReadingHeading>
+          <ul>
+            <li><strong>Completed coursework.</strong> Three guided scenarios and a split demo illustrate evaluation decisions using example reviews. The hiring rollout and hospital collaboration are proposed designs.</li>
+            <li><strong>Data failure modes.</strong> Star ratings can mislabel text, near-duplicates can leak across splits, and a hiring model can fail when local applicant data differs from the data it was trained on.</li>
+            <li><strong>Proposed validation.</strong> Compare blind annotations with star labels, hold duplicate clusters together, and check local subgroup errors. Evaluate hospital models per site and document privacy guarantees for shared updates.</li>
+          </ul>
+        </section>
+        <section className="card artifact-reading-notes">
+          <ReadingHeading>Healthcare IT &amp; Backend Engineering Connection</ReadingHeading>
+          <p>FHIR gives hospitals a common exchange format, but sites can still differ in coding, missing fields, and patient populations. A Spring Boot ingestion service could validate resource profiles and record mapping failures. The hospital scenario adds a second design decision: keeping raw records local reduces data movement, while secure aggregation and differential privacy address different risks in shared updates.</p>
+        </section>
 
         {/* SCENARIO 1 */}
         <section id="s1" className="s1" aria-labelledby="scenario-1">
@@ -353,11 +368,6 @@ export default function DataChallengeScenarios({ embedded = false }) {
         <section id="artifact-info">
           <div className="eyebrow" style={{ color: 'var(--muted)' }}><i style={{ background: 'var(--muted)' }} /> Artifact 04 · AIML-500 · Applied judgment</div>
           <h2 style={{ fontSize: 'clamp(28px,4vw,44px)', letterSpacing: '-.03em', lineHeight: 1.02, margin: '10px 0 8px' }}>Data Challenge Scenarios</h2>
-          {!embedded && <dl className="artifact-snapshot scenario-snapshot">
-              <div><dt>Objective</dt><dd>Evaluate data quality, responsible scaling, and data-sharing risks</dd></div>
-              <div><dt>Value Proposition</dt><dd>Practical checks for model evaluation, deployment, and collaboration</dd></div>
-              <div><dt>Unique Value</dt><dd>Cluster counts, sensitivity checks, per-site results, and privacy-budget accounting</dd></div>
-          </dl>}
           <p style={{ margin: 0, color: 'var(--muted)', fontSize: 16 }}>Data quality, bias &amp; responsible scaling, and privacy in collaborative learning — the judgment layer behind the portfolio’s models.</p>
           <p style={{ margin: '14px 0 0', fontSize: 13.5, color: 'var(--muted)' }}>Portfolio updated November 19, 2026</p>
           <p>Scenario 1 uses duplicate-cluster splits, tags unusual reviews, and checks how exclusions affect results.</p>
@@ -367,18 +377,7 @@ export default function DataChallengeScenarios({ embedded = false }) {
             <div><dt>Practice</dt><dd><a href="#s1">Interactive split demo</a></dd></div>
             <div><dt>Research</dt><dd><a href="#references">Nine references</a></dd></div>
           </dl>
-          {!embedded && <details className="info artifact-information" open>
-            <summary>Artifact information</summary>
-            <dl className="artifact-spec">
-              <div className="row"><dt>Artifact Title</dt><dd>Data Challenge Scenarios: Data Quality, Bias &amp; Responsible Scaling, and Privacy in Collaborative Learning</dd></div>
-              <div className="row"><dt>Introduction</dt><dd>AIML-500 guided practice exercise</dd></div>
-              <div className="row"><dt>Description</dt><dd>Sentiment-label quality, hiring model expansion, and federated hospital data</dd></div>
-              <div className="row"><dt>Process</dt><dd>Initial proposals refined through follow-up questions</dd></div>
-              <div className="row"><dt>Tools and Technologies Used</dt><dd><ul><li>MinHash / SimHash, TF-IDF cosine, embedding similarity</li><li>Blind human annotation &amp; stratified sampling</li><li>Federated learning, secure aggregation, differential privacy</li><li>Fairness &amp; calibration testing, leave-one-site-out validation</li></ul></dd></div>
-              <div className="row"><dt>Relevance</dt><dd>FHIR data quality, cross-site healthcare validation, and text classification</dd></div>
-              <div className="row"><dt>References (APA 7)</dt><dd><a href="#references">Nine research references</a></dd></div>
-            </dl>
-          </details>}
+          {artifactInformation}
         </section>
 
         {/* REFERENCES */}

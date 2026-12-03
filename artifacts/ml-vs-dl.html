@@ -1,23 +1,29 @@
 <section class="ml-artifact" id="artifact-2" aria-labelledby="ml-title">
   <div class="pagehead"><div class="eyebrow">Artifact 02 · AIML-500 · Model selection</div><h3 id="ml-title">Machine learning.<br><em>Deep learning. Different tradeoffs.</em></h3><p>Start with a text baseline for spam and compare it with how neural networks learn visual features.</p><p class="updated-label">Portfolio entry updated <time datetime="2026-11-13">November 13, 2026</time></p>
 <section class="artifact-information">
-<dl class="artifact-snapshot">
-<div><dt>Objective</dt><dd>Explain how task, data, and compute inform model selection.</dd></div>
-<div><dt>Value Proposition</dt><dd>Baseline selection and evaluation criteria</dd></div>
-<div><dt>Unique Value</dt><dd>Sparse text features compared with learned visual features</dd></div>
-</dl>
-<details class="artifact-more" open><summary>Artifact information</summary>
-<dl class="artifact-spec">
-<div><dt>Artifact Title</dt><dd>Machine Learning vs. Deep Learning</dd></div>
-<div><dt>Introduction</dt><dd>A coursework comparison of two classification problems.</dd></div>
-<div><dt>Description</dt><dd>Email spam detection and medical image analysis</dd></div>
-<div><dt>Process</dt><dd>Workflow comparison and task-specific evaluation criteria</dd></div>
-<div><dt>Tools and Technologies Used</dt><dd>TF-IDF, Naive Bayes, logistic regression, CNNs</dd></div>
-<div><dt>Relevance</dt><dd>Model selection under data, compute, and error-cost constraints</dd></div>
-<div><dt>References (APA 7)</dt><dd><a href="#ml-references">scikit-learn and TensorFlow</a></dd></div>
-</dl>
-</details>
+<h4>Artifact information</h4>
+<div class="artifact-spec">
+<div><h5>Artifact Title</h5><p>Machine Learning vs. Deep Learning</p></div>
+<div><h5>Introduction</h5><p>A coursework comparison of two classification problems.</p></div>
+<div><h5>Objective</h5><p>Explain how task, data, and compute inform model selection.</p></div>
+<div><h5>Description</h5><p>Email spam detection and medical image analysis</p></div>
+<div><h5>Process</h5><p>Compared feature pipelines and selected evaluation criteria for two proposed classification workflows.</p></div>
+<div><h5>Tools and Technologies Used</h5><p>TF-IDF, Naive Bayes, logistic regression, CNNs</p></div>
+<div><h5>Value Proposition</h5><p>Baseline selection and evaluation criteria</p></div>
+<div><h5>Unique Value</h5><p>Sparse text features compared with learned visual features</p></div>
+<div><h5>Relevance</h5><p>Model selection under data, compute, and error-cost constraints</p></div>
+<div><h5>References (APA 7)</h5><p><a href="#ml-references">scikit-learn and TensorFlow</a></p></div>
+</div>
 </section></div>
+<section class="card artifact-reading-notes"><h4>Evidence and limitations</h4>
+<ul>
+<li><strong>Completed analysis.</strong> The infographic compares a TF-IDF text baseline with a CNN for images. Both applications are conceptual. The two-spirals scores come from the course deck.</li>
+<li><strong>Data assumptions.</strong> Spam labels need to reflect user intent. Medical images need reliable labels and enough coverage of the intended patient population.</li>
+<li><strong>Validation and trade-offs.</strong> Use precision and recall to track legitimate mail blocked by a spam model. For images, hold out patients to prevent leakage and review errors across sites. Compare the CNN’s compute cost and interpretability with a simpler baseline.</li>
+</ul></section>
+<section class="card artifact-reading-notes"><h4>Healthcare IT &amp; Backend Engineering Connection</h4>
+<p>A Java or Spring Boot API that serves model outputs would need input validation, a versioned response contract, and a way to report unavailable results. A FHIR integration could carry clinical context under controlled access. The coursework comparison proposes evaluation criteria for this kind of system.</p>
+</section>
   <dl class="artifact-meta"><div><dt>Coursework</dt><dd>Model selection</dd></div><div><dt>Text baseline</dt><dd>TF-IDF with Naive Bayes or logistic regression</dd></div><div><dt>Image approach</dt><dd>Convolutional neural network</dd></div><div><dt>Evidence</dt><dd><a href="#ml-comparison">Compare model tradeoffs</a></dd></div></dl>
   <div class="ml-takeaway note"><span class="sectionlabel">Comparison takeaway</span><p>Start with a baseline. Choose complexity when the task justifies it.</p><span>Deep learning is a subset of machine learning. Here, “traditional ML” means approaches such as Naive Bayes and logistic regression.</span></div>
   <figure class="ml-infographic card">

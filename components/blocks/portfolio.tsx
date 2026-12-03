@@ -9,7 +9,7 @@ export function Hero() {
   return <section className="hero-grid" aria-labelledby="home-title">
     <div className="hero-copy">
       <p className="eyebrow">AIML-500 · Fall 2026</p>
-      <h1 id="home-title">AI Learning<br />Artifacts</h1>
+      <h1 id="home-title">AI Learning Artifacts</h1>
       <p>Four AIML-500 projects by Vrund Patel on prototyping with AI, choosing models, explaining technical tradeoffs, and evaluating data risks.</p>
       <div className="hero-actions">
         <Button asChild><a href={artifactUrl}>Open full collection</a></Button>
@@ -82,6 +82,7 @@ export function ArtifactIndex() {
   ];
   return <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>
+    <ProofStrip />
     <div className="work-grid">
       {entries.map((entry, index) => {
         const number = String(index + 1).padStart(2, "0");

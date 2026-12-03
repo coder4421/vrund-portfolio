@@ -1,28 +1,11 @@
-import { About, ArtifactIndex, Discuss, Hero, ProofStrip, TargetAudience, WorkInProgress } from "@/components/blocks/portfolio";
-import { Playground } from "@/components/portfolio-controls";
-
-const layers = [
-  ["Content", "Four coursework artifacts with ten fields each."],
-  ["Components", "shadcn/ui and Radix for tabs and accordions."],
-  ["Theme", "Tailwind CSS and a violet–cyan glass design."],
-  ["Framework", "Next.js App Router and TypeScript static export."],
-  ["Hosting", "GitHub Pages with a direct instructor link."],
-];
+import { About, ArtifactIndex, Discuss, Hero, TargetAudience, WorkInProgress } from "@/components/blocks/portfolio";
 
 export default function Home() {
   return <main id="main-content" className="shell home" tabIndex={-1}>
     <Hero />
-    <ProofStrip />
     <ArtifactIndex />
     <About />
     <TargetAudience />
-    <section id="architecture" aria-labelledby="architecture-title">
-      <h2 id="architecture-title">Five-layer architecture</h2>
-      <ol className="architecture-grid">
-        {layers.map(([name, detail]) => <li key={name} className="glass"><h3>{name}</h3><p>{detail}</p></li>)}
-      </ol>
-    </section>
-    <Playground />
     <WorkInProgress />
     <Discuss />
   </main>;

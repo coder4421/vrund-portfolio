@@ -1,22 +1,28 @@
 <div class="pagehead screenwise-head"><div class="eyebrow">Artifact 01 · AIML-500 · Team prototype</div><h1 id="screenwise-title">ScreenWise Family Companion case study</h1><p>Two modes give children offline activities and help parents plan screen-time conversations.</p><p class="updated-label">Portfolio entry updated <time datetime="2026-11-13">November 13, 2026</time></p>
 <section class="artifact-information">
-<dl class="artifact-snapshot">
-<div><dt>Objective</dt><dd>Suggest offline activities and help parents prepare for conversations.</dd></div>
-<div><dt>Value Proposition</dt><dd>Offers activity ideas and draft conversation scripts families can adapt.</dd></div>
-<div><dt>Unique Value</dt><dd>Routes children and parents to different conversational roles.</dd></div>
-</dl>
-<details class="artifact-more" open><summary>Artifact information</summary>
-<dl class="artifact-spec">
-<div><dt>Artifact Title</dt><dd>ScreenWise Family Companion</dd></div>
-<div><dt>Introduction</dt><dd>A team lab on screen-time conversations and offline alternatives.</dd></div>
-<div><dt>Description</dt><dd>A two-mode chatbot with Quest Master for children and Family Coach for parents.</dd></div>
-<div><dt>Process</dt><dd>Design thinking and a simulated child-mode test</dd></div>
-<div><dt>Tools and Technologies Used</dt><dd>Poe, role-specific prompts, and conversational testing.</dd></div>
-<div><dt>Relevance</dt><dd>Role-specific prompt design and evaluation</dd></div>
-<div><dt>References (APA 7)</dt><dd><a href="#screenwise-references">Team lab and shared Poe session</a></dd></div>
-</dl>
-</details>
+<h2>Artifact information</h2>
+<div class="artifact-spec">
+<div><h3>Artifact Title</h3><p>ScreenWise Family Companion</p></div>
+<div><h3>Introduction</h3><p>A team lab on screen-time conversations and offline alternatives.</p></div>
+<div><h3>Objective</h3><p>Suggest offline activities and help parents prepare for conversations.</p></div>
+<div><h3>Description</h3><p>A two-mode chatbot with Quest Master for children and Family Coach for parents.</p></div>
+<div><h3>Process</h3><p>Built role-specific Poe prompts using five design-thinking stages; tested one simulated child-mode conversation.</p></div>
+<div><h3>Tools and Technologies Used</h3><p>Poe, role-specific prompts, and conversational testing.</p></div>
+<div><h3>Value Proposition</h3><p>Offers activity ideas and draft conversation scripts families can adapt.</p></div>
+<div><h3>Unique Value</h3><p>Routes children and parents to different conversational roles.</p></div>
+<div><h3>Relevance</h3><p>Role-specific prompt design and evaluation</p></div>
+<div><h3>References (APA 7)</h3><p><a href="#screenwise-references">Team lab and shared Poe session</a></p></div>
+</div>
 </section><div class="buttons"><a class="button primary" href="#proof-title">See the documented test</a><a class="button" href="https://poe.com/s/iKVuEs558cgSFTlOib4o" target="_blank" rel="noopener noreferrer">Open shared Poe link <span class="new-tab-note">(opens in new tab)</span> <span aria-hidden="true">↗</span></a></div><p class="artifact-link-note">The Poe link is optional. The documented test is summarized below, without an account.</p></div>
+<section class="card artifact-reading-notes"><h2>Evidence and limitations</h2>
+<ul>
+<li><strong>Documented work.</strong> The team built a two-mode Poe prototype and followed one child-mode conversation through to a game.</li>
+<li><strong>Failure modes.</strong> A long exchange may lose context, and suggestions depend on the details a family supplies. The parent mode and age appropriateness still need testing.</li>
+<li><strong>Proposed validation.</strong> Test both routes with unexpected inputs and longer conversations. Check role selection, tone, context retention, and what the system does when details are missing.</li>
+</ul></section>
+<section class="card artifact-reading-notes"><h2>Healthcare IT &amp; Backend Engineering Connection</h2>
+<p>For a healthcare-facing assistant, a Spring Boot service could enforce role checks and keep sensitive data out of prompt logs. FHIR access would require authorization outside the chatbot. These are backend design considerations for a separate healthcare use case.</p>
+</section>
 <dl class="artifact-meta"><div><dt>Team</dt><dd>Vrund, Raghvendra, Mitang, Vincent</dd></div><div><dt>Course</dt><dd>AIML-500</dd></div><div><dt>Prototype lab date</dt><dd><time datetime="2026-10-24">October 24, 2026</time></dd></div><div><dt>Status</dt><dd>Coursework prototype</dd></div></dl>
 <figure class="lab-proof card" id="lab-test" aria-labelledby="proof-title"><figcaption><div class="eyebrow">Documented lab interaction</div><h2 id="proof-title" tabindex="-1">One input. Three offline quests.</h2><p>The team simulated a child-mode conversation. This summary shows the interaction recorded in the lab submission.</p></figcaption><div class="mode-map" role="group" aria-label="ScreenWise conversation routes"><strong>Who needs help?</strong><div><span>Children use Quest Master</span><span>Parents use Family Coach</span></div></div><ol class="conversation-proof"><li class="proof-input"><span>Tester input</span><p>“2 hours, medium energy”</p></li><li><span>Chatbot response, summarized</span><p>Generated three offline quests.</p><div class="quest-selection">Selected quest <strong>Create-a-Game Challenge</strong></div></li><li class="proof-result"><span>Documented result</span><p>The conversation developed <strong>“Jimmie Bimmie”</strong>, including game rules and a two-minute time-out feature.</p></li></ol><div class="artifact-outcome"><span>What I learned</span><p>Separate user intents need separate conversational requirements. The child-mode test gave our team a concrete interaction to examine; parent-mode behavior still needs testing.</p></div></figure>
 <section class="case-detail card" id="screenwise"><div class="eyebrow">Project brief</div><h2>From screen-time limits to practical alternatives.</h2><dl><dt>Problem</dt><dd>Our team focused on the tension families can face around phone use: children may struggle to find something else to do, while parents may find it difficult to discuss boundaries calmly.</dd><dt>What we built</dt><dd>A chatbot with two roles: a playful “Quest Master” that proposes offline activities and a “Family Coach” that offers conversation scripts and family media-agreement ideas.</dd><dt>Tools</dt><dd>Poe, a custom system prompt, role-specific instructions, and conversational testing. The submitted lab did not identify the underlying model.</dd><dt>Result</dt><dd>In the documented child-mode simulation, the chatbot generated three offline quests and helped develop a game called “Jimmie Bimmie.” The test demonstrates a prototype interaction; it does not establish reduced screen time or improved family outcomes.</dd></dl></section>
