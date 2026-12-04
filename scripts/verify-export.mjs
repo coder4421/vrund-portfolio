@@ -33,8 +33,8 @@ assert.match(experiments, /id="playground-title"/);
 const completed = homepage.match(/id="work"[^>]*>(.*?)<\/section>/s);
 const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
 assert.ok(completed && planned);
-assert.doesNotMatch(completed[1], /Change Leadership Draft|Email Spam Classifier/);
-assert.match(planned[1], /Artifact 05.*?Change Leadership Draft.*?Artifact 06.*?Email Spam Classifier/s);
+assert.doesNotMatch(completed[1], /Change Leadership Plan|Email Spam Classifier/);
+assert.match(planned[1], /Artifact 05.*?Change Leadership Plan \(Planned: Workshop 6\).*?clinical AI adoption.*?Artifact 06.*?Email Spam Classifier \(Planned: Workshop 7\).*?neural text classifier/s);
 assert.doesNotMatch(planned[1], /<a\s/);
 for (const page of [home, artifact, scenarios]) {
   assert.doesNotMatch(page, /Wallet preview|ENS preview|vrund\.eth/);
@@ -92,7 +92,15 @@ for (const [route, html] of pages) {
     assert.ok(destination.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `Missing anchor: ${href} on ${route}`);
   }
 }
-const forbidden = /Professional reflection|Reflections for this artifact|contact_phone|github\.com\/coder4421|linkedin\.com/i;
+assert.match(homepage, /href="#work"[^>]*>Browse artifacts<\/a>/);
+assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
+assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 4);
+assert.match(homepage, /id="contact".*?href="https:\/\/github\.com\/coder4421"/s);
+assert.match(homepage, /Quest Master<\/span>.*?·.*?<span>Family Coach<\/span>/);
+assert.match(homepage, /single-layer model scored 68\.8% accuracy, while the multilayer neural network scored 99\.8%/);
+assert.match(homepage, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio\/issues\/new"[^>]*>Request resume \/ contact/);
+assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio">Portfolio source on GitHub/);
+const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));
 console.log("Verified the static instructor URL, 4 ten-field blocks, 11 slide controls, and public export exclusions.");

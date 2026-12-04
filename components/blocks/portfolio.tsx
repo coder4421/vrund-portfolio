@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { artifactUrl, base, entries, proof, walletUrl } from "@/lib/portfolio";
+import { artifactUrl, base, contactUrl, entries, proof, walletUrl } from "@/lib/portfolio";
+
+const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
 
 // Adapted from the MIT-licensed ShadcnSpace hero-01, about-us-section-01,
 // feature-01, cta-01, footer-01, and team-01 layouts.
@@ -69,12 +71,12 @@ export function TargetAudience() {
 
 export function ArtifactIndex() {
   const previews = [
-    <><div className="preview-pills"><span>Quest Master</span><span>Family Coach</span></div><p className="sample-prompt">“2 hours, medium energy”</p></>,
+    <><div className="preview-pills"><span>Quest Master</span>{" "}<span aria-hidden="true">·</span>{" "}<span>Family Coach</span></div><p className="sample-prompt">“2 hours, medium energy”</p></>,
     <figure className="ml-preview">
       <Image src={`${base}/ml-vs-dl-infographic.png`} width={1536} height={1024} alt="Crop of the feature engineering and neural layers infographic" />
       <figcaption>
         <div className="preview-pills"><span>2–32–32–1 · 99.8%</span><span>1-unit · 68.8%</span></div>
-        <p>Reported two-spirals results from the course deck</p>
+        <p>On the two-spirals test of curved patterns, the single-layer model scored 68.8% accuracy, while the multilayer neural network scored 99.8%.</p>
       </figcaption>
     </figure>,
     <div className="deck-preview"><span aria-hidden="true" />11 Slides · 9 Diagrams</div>,
@@ -93,7 +95,7 @@ export function ArtifactIndex() {
             <h3 className="work-title"><a href={`${artifactUrl}#artifact-${index + 1}`}>{entry.title}</a></h3>
           </CardHeader>
           <CardContent><p>{entry.description}</p></CardContent>
-          <CardFooter><span>AIML-500 · {entry.category}</span><span className="work-arrow" aria-hidden="true">↗</span></CardFooter>
+          <CardFooter><span>AIML-500 · {entry.category}</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
         </Card>;
       })}
     </div>
@@ -104,8 +106,8 @@ export function WorkInProgress() {
   return <section id="in-progress" className="about-section" aria-labelledby="in-progress-title">
     <h2 id="in-progress-title">Work in progress</h2>
     <ul className="audience-list">
-      <li>Artifact 05 · Change Leadership Draft</li>
-      <li>Artifact 06 · Email Spam Classifier</li>
+      <li>Artifact 05 · Change Leadership Plan (Planned: Workshop 6) — Apply structured change management to clinical AI adoption.</li>
+      <li>Artifact 06 · Email Spam Classifier (Planned: Workshop 7) — Compare a TF-IDF baseline with a neural text classifier.</li>
     </ul>
   </section>;
 }
@@ -117,12 +119,29 @@ export function Discuss() {
   </section>;
 }
 
+export function Contact() {
+  return <section id="contact" className="glass discuss" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Contact</h2>
+      <p>For resume requests or hiring inquiries, open a GitHub issue to ask for a private follow-up.</p>
+    </div>
+    <div className="hero-actions">
+      <Button asChild variant="outline"><a href="https://github.com/coder4421">GitHub profile <span aria-hidden="true">↗</span></a></Button>
+      <Button asChild variant="outline"><a href="https://github.com/coder4421/vrund-portfolio/issues/new">Request resume / contact <span aria-hidden="true">↗</span></a></Button>
+      {linkedInUrl
+        ? <Button asChild variant="outline"><a href={linkedInUrl}>LinkedIn <span aria-hidden="true">↗</span></a></Button>
+        : <p>LinkedIn profile coming soon</p>}
+    </div>
+  </section>;
+}
+
 export function Footer() {
   return <footer className="site-footer shell">
     <a className="wordmark" href={`${base}/`}><span aria-hidden="true">◈</span> Vrund Patel</a>
     <span>AI Learning Artifacts · AIML-500</span>
-    <a href={artifactUrl}>Artifact collection <span aria-hidden="true">↗</span></a>
+    <a href={artifactUrl}>Artifact collection</a>
     <a href={walletUrl}>Experiments</a>
+    <a href={contactUrl}>Contact</a>
   </footer>;
 }
 

@@ -165,7 +165,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
         {!embedded && <div className="context" aria-label="Where this artifact sits in the portfolio">
           <div className="context-head">
             <h2>In the portfolio</h2>
-            <a href={ARTIFACTS}>View all artifacts <span aria-hidden="true">↗</span></a>
+            <a href={ARTIFACTS}>View all artifacts <span aria-hidden="true">→</span></a>
           </div>
           <div className="ctx-grid">
             <a className="ctx-card" href={ARTIFACTS + '#artifact-1'}>

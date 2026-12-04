@@ -94,9 +94,9 @@ button:disabled { cursor: default; }
 .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
 .work-card { position: relative; grid-column: span 6; min-width: 0; gap: 16px; transition: border-color 150ms ease-out; }
 .work-card:is(:hover,:has(a:focus-visible)) { border-color: color-mix(in srgb, var(--accent-link) 65%, var(--surface)); }
-.work-arrow { transition: transform 150ms ease-out; }
+.work-arrow { flex-shrink: 0; color: var(--accent-link); transition: transform 150ms ease-out; }
 @media (prefers-reduced-motion: no-preference) {
-  .work-card:is(:hover,:has(a:focus-visible)) .work-arrow { transform: translate(2px, -2px); }
+  .work-card:is(:hover,:has(a:focus-visible)) .work-arrow { transform: translateX(2px); }
 }
 .work-preview { display: grid; align-content: center; gap: 8px; min-height: 6rem; padding: 16px; background: var(--elevated); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--top-edge); font: .75rem/1.4 var(--font-mono); }
 .preview-pills, .deck-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }

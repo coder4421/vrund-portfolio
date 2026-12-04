@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/blocks/portfolio";
-import { artifactUrl, base } from "@/lib/portfolio";
+import { artifactUrl, base, contactUrl } from "@/lib/portfolio";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <a href={artifactUrl}>Artifacts</a>
           <a href={`${base}/#about`}>About</a>
           <a href={`${base}/#audience`}>Target Audience</a>
+          <a href={contactUrl}>Contact</a>
         </nav>
       </header>
       {children}
