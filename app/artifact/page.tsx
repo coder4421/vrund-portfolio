@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
+import { ConceptsDiagram, ScreenWiseDiagram } from "@/components/artifact-diagrams";
 import { ArtifactJumps, NotesArchive } from "@/components/portfolio-controls";
 import { ProofStrip, Team } from "@/components/blocks/portfolio";
 import KeyPointsDeck from "@/components/deck/KeyPointsDeck";
@@ -36,9 +37,11 @@ export default function ArtifactPage() {
     .replace(/<details class="artifact-more"><summary>Design process notes<\/summary>([\s\S]*?)<\/details>/, (_, stages: string) =>
       `<h3>Design process notes</h3><details class="artifact-more"><summary>Read the five design stages</summary>${stages.replace(/<(\/?)h3\b/g, "<$1h4")}</details>`)
     .replace('<div><dt>Team</dt><dd>Vrund, Raghvendra, Mitang, Vincent</dd></div>', "");
+  const screenwiseEvidence = screenwise.indexOf('<section class="card artifact-reading-notes">');
   const keyConcepts = source("key-concepts").replace(/<(\/?)h([345])\b/g, lowerHeading);
   const deckStart = keyConcepts.indexOf('<p class="scope-note" id="deck-help">');
   const deckEnd = keyConcepts.indexOf('<details class="artifact-more">', deckStart);
+  if (screenwiseEvidence === -1) throw new Error("ScreenWise evidence section is missing");
   if (deckStart === -1 || deckEnd === -1) throw new Error("Key Concepts deck markers are missing");
   const scenarioOverview = source("data-challenges-overview");
   const overview = scenarioOverview.slice(scenarioOverview.indexOf("\n") + 1, scenarioOverview.lastIndexOf("</section>"))
@@ -56,7 +59,9 @@ export default function ArtifactPage() {
     </header>
     <ArtifactJumps />
     <section id="artifact-1" className="artifact-section" aria-labelledby="screenwise-title">
-      <ArtifactMarkup html={screenwise} />
+      <ArtifactMarkup html={screenwise.slice(0, screenwiseEvidence)} />
+      <ScreenWiseDiagram />
+      <ArtifactMarkup html={screenwise.slice(screenwiseEvidence)} />
       <Team />
     </section>
     <div className="artifact-section">
@@ -65,7 +70,8 @@ export default function ArtifactPage() {
     </div>
     <section id="artifact-3" className="artifact-section" aria-labelledby="key-concepts-title">
       <ArtifactMarkup html={keyConcepts.slice(keyConcepts.indexOf("\n") + 1, deckStart)} />
-        <KeyPointsDeck />
+      <ConceptsDiagram />
+      <KeyPointsDeck />
       <ArtifactMarkup html={keyConcepts.slice(deckEnd, keyConcepts.lastIndexOf("</section>"))} />
     </section>
     <section id="artifact-4" className="artifact-section" aria-labelledby="data-challenges-title">

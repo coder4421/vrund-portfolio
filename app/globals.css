@@ -99,12 +99,30 @@ button:disabled { cursor: default; }
   .work-card:is(:hover,:has(a:focus-visible)) .work-arrow { transform: translateX(2px); }
 }
 .work-preview { display: grid; align-content: center; gap: 8px; min-height: 6rem; padding: 16px; background: var(--elevated); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--top-edge); font: .75rem/1.4 var(--font-mono); }
-.preview-pills, .deck-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.preview-pills span:not([aria-hidden]) { border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
-.sample-prompt { justify-self: start; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+.preview-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.preview-pills span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
 .ml-preview img { width: 100%; height: 6rem; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 43%; border-radius: 6px; }
-.ml-preview figcaption { display: grid; gap: 8px; margin-top: 8px; }
-.deck-preview > span { width: 28px; height: 20px; margin: 0 8px 7px 0; border: 1px solid var(--muted-text); border-radius: 3px; background: var(--surface); box-shadow: 3px 3px var(--elevated), 4px 4px var(--muted-text), 6px 6px var(--elevated), 7px 7px var(--muted-text); }
+.ml-preview figcaption, .ml-infographic figcaption { display: grid; gap: 10px; margin-top: 12px; }
+.ml-preview figcaption p, .ml-infographic figcaption .benchmark-caption { color: var(--foreground); font: .875rem/1.5 var(--font-sans); }
+.artifact-diagram { display: grid; gap: 8px; min-width: 0; }
+.artifact-diagram svg { display: block; width: 100%; height: auto; color: var(--foreground); }
+.artifact-diagram text { fill: currentColor; font: 600 17px var(--font-sans); text-anchor: middle; }
+.artifact-diagram .diagram-secondary { font-size: 15px; font-weight: 500; }
+.artifact-diagram rect { fill: var(--surface); stroke: var(--control-border); }
+.artifact-diagram .diagram-violet { --diagram-accent: var(--accent-hover); }
+.artifact-diagram .diagram-cyan { --diagram-accent: var(--accent-link); }
+.artifact-diagram g rect { fill: color-mix(in srgb, var(--diagram-accent) 12%, var(--surface)); stroke: var(--diagram-accent); }
+.diagram-connector { fill: none; stroke: var(--muted-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.artifact-diagram figcaption { color: var(--muted-text); font: .875rem/1.5 var(--font-sans); }
+:where(.artifact-section, .scenario-page) .artifact-diagram {
+  max-width: 29rem;
+  margin-block: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--top-edge);
+}
 .work-card p, .about-section p:not(.eyebrow), .architecture-grid p, .playground p:not(.eyebrow), .discuss p { color: var(--muted-text); }
 .work-title { font-size: clamp(1.1rem, 2.7vw, 1.45rem); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .work-title a { color: var(--accent-link); }
@@ -187,6 +205,8 @@ button:disabled { cursor: default; }
 .scenario-page { width: min(1250px, calc(100% - 24px)); margin: 16px auto 24px; }
 
 @media (max-width: 760px) {
+  .work-card { grid-column: 1 / -1; }
+  .work-preview { padding: 10px; }
   .hero-grid, .about-section { grid-template-columns: 1fr; }
   .architecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playground, .discuss { display: grid; }
@@ -213,7 +233,6 @@ button:disabled { cursor: default; }
   .site-header { flex-direction: column; gap: 4px; font-size: .9rem; }
   .site-header nav { gap: 16px; }
   .wallet-message { width: min(15rem, 75vw); }
-  .work-card { grid-column: 1 / -1; }
   .experiment-grid, .artifact-spec > div { grid-template-columns: 1fr; }
   .wallet-rows > div { grid-template-columns: 1fr; gap: 2px; }
   .artifact-spec > div { gap: 4px; }

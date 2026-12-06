@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { SplitDiagram } from '@/components/artifact-diagrams';
 import './DataChallengeScenarios.css';
 
 const ARTIFACTS = '/vrund-portfolio/artifact.html';
@@ -204,6 +205,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
       </nav>
 
       <Content className="wrap" id="scenario-content" tabIndex={-1}>
+        <SplitDiagram />
 
         <section className="card artifact-reading-notes">
           <ReadingHeading>Evidence and limitations</ReadingHeading>

@@ -80,7 +80,7 @@ const origin = "https://coder4421.github.io";
 for (const [route, html] of pages) {
   const ids = [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in ${route}`);
-  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+  for (const [, href] of html.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
     const target = new URL(href.replaceAll("&amp;", "&"), origin + route);
     if (target.origin !== origin) continue;
     assert.ok(target.pathname.startsWith("/vrund-portfolio/"), `Link leaves Pages base path: ${href}`);
@@ -96,8 +96,13 @@ assert.match(homepage, /href="#work"[^>]*>Browse artifacts<\/a>/);
 assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
 assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 4);
 assert.match(homepage, /id="contact".*?href="https:\/\/github\.com\/coder4421"/s);
-assert.match(homepage, /Quest Master<\/span>.*?·.*?<span>Family Coach<\/span>/);
-assert.match(homepage, /single-layer model scored 68\.8% accuracy, while the multilayer neural network scored 99\.8%/);
+const diagramTitles = html => [...html.matchAll(/<figure class="artifact-diagram"><svg [^>]*role="img" aria-label="[^"]+"><title>([^<]+)<\/title>[\s\S]*?<\/svg><figcaption>[^<]+<\/figcaption><\/figure>/g)].map(match => match[1]);
+const expectedDiagrams = ["ScreenWise request workflow", "From data to human adoption", "Row split and cluster split compared"];
+assert.deepEqual(diagramTitles(home), expectedDiagrams);
+assert.deepEqual(diagramTitles(artifact), expectedDiagrams);
+assert.deepEqual(diagramTitles(scenarios), [expectedDiagrams[2]]);
+assert.match(completed[1], /two-spirals test, the simpler model scored 68\.8% accuracy and the multilayer network scored 99\.8%/);
+assert.match(artifact, /class="benchmark-caption".*?1-unit model scored 68\.8% accuracy.*?2–32–32–1 network scored 99\.8%/);
 assert.match(homepage, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio\/issues\/new"[^>]*>Request resume \/ contact/);
 assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio">Portfolio source on GitHub/);
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;

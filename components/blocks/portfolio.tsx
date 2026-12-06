@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ConceptsDiagram, ScreenWiseDiagram, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { artifactUrl, base, contactUrl, entries, proof, walletUrl } from "@/lib/portfolio";
@@ -71,16 +72,16 @@ export function TargetAudience() {
 
 export function ArtifactIndex() {
   const previews = [
-    <><div className="preview-pills"><span>Quest Master</span>{" "}<span aria-hidden="true">·</span>{" "}<span>Family Coach</span></div><p className="sample-prompt">“2 hours, medium energy”</p></>,
+    <ScreenWiseDiagram />,
     <figure className="ml-preview">
       <Image src={`${base}/ml-vs-dl-infographic.png`} width={1536} height={1024} alt="Crop of the feature engineering and neural layers infographic" />
       <figcaption>
         <div className="preview-pills"><span>2–32–32–1 · 99.8%</span><span>1-unit · 68.8%</span></div>
-        <p>On the two-spirals test of curved patterns, the single-layer model scored 68.8% accuracy, while the multilayer neural network scored 99.8%.</p>
+        <p>On the two-spirals test, the simpler model scored 68.8% accuracy and the multilayer network scored 99.8%.</p>
       </figcaption>
     </figure>,
-    <div className="deck-preview"><span aria-hidden="true" />11 Slides · 9 Diagrams</div>,
-    <div className="preview-pills"><span>Row Split</span><span aria-hidden="true">/</span><span>Cluster Split</span></div>,
+    <ConceptsDiagram />,
+    <SplitDiagram />,
   ];
   return <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>
