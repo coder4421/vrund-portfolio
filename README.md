@@ -25,4 +25,4 @@ Open http://localhost:3000/vrund-portfolio/ for development. The build verifies 
 
 Edit portfolio layouts in [app/](app/) and [components/](components/), and the shared coursework in [artifacts/](artifacts/). The React deck and scenarios are in [components/deck/](components/deck/) and [components/scenarios/](components/scenarios/). The archive uses the AI-notes field from `artifacts/ai-learning-notes.html`. The design reference and proof follow-up are in [docs/](docs/), outside the public export.
 
-Set `NEXT_PUBLIC_LINKEDIN_URL` to your public LinkedIn profile URL at build time to replace the Contact section placeholder. Resume inquiries can start through GitHub Issues.
+Set `NEXT_PUBLIC_LINKEDIN_URL` to your public LinkedIn profile URL at build time to replace the Contact section placeholder. Resume and hiring inquiries go directly to Vrund by email.

@@ -43,7 +43,7 @@ const SLIDES = [
     image: annImg,
     imageAlt: "Three-layer neural network: inputs, hidden layer, output, with backpropagation",
     caption: "Inputs move forward to make a prediction. Errors travel back to update the weights.",
-    footnote: "Artifact 02: neuron diagram + spirals experiment (8+8 hidden units, 99.8% test accuracy).",
+    footnote: "Artifact 02: neuron diagram + spirals experiment (2–32–32–1 network, 99.8% test accuracy).",
   },
   {
     kicker: "Neural networks · 2 of 4",

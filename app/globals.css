@@ -177,7 +177,7 @@ button:disabled { cursor: default; }
 .artifact-information .artifact-spec :is(p,ul) { max-width: var(--measure); margin: 0; }
 .artifact-spec ul { list-style: disc; padding-inline-start: 1.25em; }
 .artifact-reading-notes li + li { margin-top: 8px; }
-#work .proof-strip { margin-bottom: 16px; }
+#completed-artifacts .proof-strip { margin-bottom: 16px; }
 .coursework table { display: block; overflow-x: auto; border-collapse: collapse; width: fit-content; max-width: 100%; }
 .coursework :is(th,td) { border: 1px solid var(--line); padding: 8px; text-align: start; }
 .coursework .pagehead h2 em { font-style: normal; }
@@ -190,13 +190,13 @@ button:disabled { cursor: default; }
 .team-strip ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .team-strip li { display: flex; align-items: center; gap: 8px; }
 .team-strip li > span { width: 28px; height: 28px; border-radius: 8px; }
+.team-strip [data-initial]::before { content: attr(data-initial); }
 .experiment { margin-top: 16px; }
 .experiment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
 .experiment-grid figure { display: grid; place-items: center; gap: 8px; align-content: center; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .experiment-grid svg { width: min(100%, 180px); }
 .neuron { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .neuron span { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
-.ablation-note { color: var(--muted-text); }
 .hero-actions [data-slot=button], .wallet-control [data-slot=button] { min-height: 44px; }
 .collection .kpd { border: 1px solid var(--line); border-radius: 16px; }
 .collection .dcs { margin-top: 16px; border-radius: 16px; }

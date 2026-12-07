@@ -16,7 +16,7 @@ export function Hero() {
       <p>Four AIML-500 projects by Vrund Patel on prototyping with AI, choosing models, explaining technical tradeoffs, and evaluating data risks.</p>
       <div className="hero-actions">
         <Button asChild><a href={artifactUrl}>Open full collection</a></Button>
-        <Button asChild variant="outline"><a href="#work">Browse artifacts</a></Button>
+        <Button asChild variant="outline"><a href="#completed-artifacts">Browse artifacts</a></Button>
       </div>
     </div>
     <Card className="glass identity-card">
@@ -83,7 +83,7 @@ export function ArtifactIndex() {
     <ConceptsDiagram />,
     <SplitDiagram />,
   ];
-  return <section id="work" aria-labelledby="work-title">
+  return <section id="completed-artifacts" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>
     <ProofStrip />
     <div className="work-grid">
@@ -124,14 +124,14 @@ export function Contact() {
   return <section id="contact" className="glass discuss" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">Contact</h2>
-      <p>For resume requests or hiring inquiries, open a GitHub issue to ask for a private follow-up.</p>
+      <p>Email me for resume requests or hiring inquiries. Your message goes directly to my inbox and stays private.</p>
     </div>
     <div className="hero-actions">
       <Button asChild variant="outline"><a href="https://github.com/coder4421">GitHub profile <span aria-hidden="true">↗</span></a></Button>
-      <Button asChild variant="outline"><a href="https://github.com/coder4421/vrund-portfolio/issues/new">Request resume / contact <span aria-hidden="true">↗</span></a></Button>
+      <Button asChild variant="outline"><a href="mailto:pvrund32@gmail.com?subject=Resume%20Request%20%E2%80%94%20Healthcare%20IT%20%2F%20AI%20Engineering">Email for resume or hiring inquiries</a></Button>
       {linkedInUrl
         ? <Button asChild variant="outline"><a href={linkedInUrl}>LinkedIn <span aria-hidden="true">↗</span></a></Button>
-        : <p>LinkedIn profile coming soon</p>}
+        : <p>LinkedIn profile unavailable</p>}
     </div>
   </section>;
 }
@@ -149,6 +149,6 @@ export function Footer() {
 export function Team() {
   return <section className="team-strip glass" aria-label="ScreenWise team">
     <h3>ScreenWise team</h3>
-    <ul>{["Vrund", "Raghvendra", "Mitang", "Vincent"].map(name => <li key={name}><span aria-hidden="true">{name[0]}</span>{name}</li>)}</ul>
+    <ul>{["Vrund", "Raghvendra", "Mitang", "Vincent"].map(name => <li key={name}><span aria-hidden="true" data-initial={name[0]} />{name}</li>)}</ul>
   </section>;
 }
