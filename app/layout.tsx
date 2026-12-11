@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/blocks/portfolio";
-import { artifactUrl, base, contactUrl } from "@/lib/portfolio";
+import { artifactUrl, base, contactUrl, portfolioOpenGraph } from "@/lib/portfolio";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "AI Learning Artifacts | Vrund Patel", template: "%s | Vrund Patel" },
-  description: "Five AI learning artifacts by Vrund Patel, featuring a case study on racial bias in healthcare prediction algorithms.",
+  title: { default: portfolioOpenGraph.title, template: "%s | Vrund Patel" },
+  description: portfolioOpenGraph.description,
+  openGraph: portfolioOpenGraph,
   icons: `${base}/favicon.svg`,
 };
 

@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, walletUrl } from "@/lib/portfolio";
 
-const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
-
 // Adapted from the MIT-licensed ShadcnSpace hero-01, about-us-section-01,
 // feature-01, cta-01, footer-01, and team-01 layouts.
 export function Hero() {
@@ -86,16 +84,30 @@ export function ArtifactIndex() {
   return <section id="completed-artifacts" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>
     <ProofStrip />
-    <p><a className="text-[var(--accent-link)] underline underline-offset-4" href={artifactUrl}>View artifacts in course order (01–05)</a></p>
+    <p className="course-order"><a href={artifactUrl}>View artifacts in course order (01–05)</a></p>
+    <Card className="glass work-card featured-artifact">
+      <CardHeader>
+        <div className="work-meta">Featured Spotlight · Artifact 05</div>
+        <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong</a></h3>
+      </CardHeader>
+      <CardContent>
+        <figure className="target-comparison">
+          <div className="target-pair" role="img" aria-label="Comparison of healthcare prediction targets" aria-describedby="cost-target clinical-target">
+            <div id="cost-target">
+              <strong>Cost-Proxy Target</strong>
+              <p>Uses spending as a stand-in for need. Patients facing barriers to care may spend less and go unflagged despite high medical need.</p>
+            </div>
+            <div id="clinical-target">
+              <strong>Clinical-Need Target</strong>
+              <p>Uses chronic illness burden and clinical indicators to prioritize patients by need and support more equitable care routing.</p>
+            </div>
+          </div>
+          <figcaption>What the model predicts shapes who gets extra care.</figcaption>
+        </figure>
+      </CardContent>
+      <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
+    </Card>
     <div className="work-grid">
-      <Card className="glass work-card featured-artifact">
-        <CardHeader>
-          <div className="work-meta">Featured case study · Artifact 05</div>
-          <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong</a></h3>
-        </CardHeader>
-        <CardContent><p>Explore how a healthcare algorithm used spending to rank medical need, and how changing the target changes who gets help.</p></CardContent>
-        <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
-      </Card>
       {entries.map((entry, index) => {
         const number = String(index + 1).padStart(2, "0");
         return <Card key={entry.title} className="glass work-card">
@@ -119,20 +131,6 @@ export function WorkInProgress() {
       <li>Change Leadership Plan (Planned: Workshop 6) — Apply structured change management to clinical AI adoption.</li>
       <li>Email Spam Classifier (Planned: Workshop 7) — Compare a TF-IDF baseline with a neural text classifier.</li>
     </ul>
-  </section>;
-}
-
-export function Contact() {
-  return <section id="contact" className="glass discuss" aria-labelledby="contact-title">
-    <div>
-      <h2 id="contact-title">Contact</h2>
-      <p>Email me for resume requests or hiring inquiries. Your message goes directly to my inbox and stays private.</p>
-    </div>
-    <div className="hero-actions">
-      <Button asChild variant="outline"><a href="https://github.com/coder4421">GitHub profile <span aria-hidden="true">↗</span></a></Button>
-      <Button asChild variant="outline"><a href="mailto:pvrund32@gmail.com?subject=Resume%20Request%20%E2%80%94%20Healthcare%20IT%20%2F%20AI%20Engineering">Email for resume or hiring inquiries</a></Button>
-      {linkedInUrl && <Button asChild variant="outline"><a href={linkedInUrl}>LinkedIn <span aria-hidden="true">↗</span></a></Button>}
-    </div>
   </section>;
 }
 

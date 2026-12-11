@@ -5,7 +5,7 @@ import { ArtifactJumps } from "@/components/artifact-jumps";
 import { ProofStrip, Team } from "@/components/blocks/portfolio";
 import KeyPointsDeck from "@/components/deck/KeyPointsDeck";
 import DataChallengeScenarios from "@/components/scenarios/DataChallengeScenarios";
-import { artifactUrl, base, ethicsUrl, scenarioUrl } from "@/lib/portfolio";
+import { artifactUrl, base, ethicsUrl, portfolioOpenGraph, scenarioUrl } from "@/lib/portfolio";
 import { ArtifactInformation } from "../healthcare-ai-ethics/artifact-information";
 import { caseTitle, intro } from "../healthcare-ai-ethics/content";
 import { NeuronAndSpirals } from "./spirals";
@@ -14,10 +14,7 @@ const canonical = `https://coder4421.github.io${artifactUrl}`;
 export const metadata: Metadata = {
   title: "AI Learning Artifacts",
   alternates: { canonical },
-  openGraph: {
-    url: canonical,
-    images: [{ url: `https://coder4421.github.io${base}/portfolio-social.png`, width: 1200, height: 630, alt: "Vrund Patel’s AI learning artifacts" }],
-  },
+  openGraph: { ...portfolioOpenGraph, url: canonical },
   twitter: { card: "summary_large_image" },
 };
 

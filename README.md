@@ -15,8 +15,8 @@ npm run dev
 Open http://localhost:3000/vrund-portfolio/ for development. The build verifies the static instructor route, the ten coursework fields for each artifact, the deck controls, and public export exclusions. To serve the export with the same path as GitHub Pages, mount the contents of `out/` at `/vrund-portfolio/` on a local static server.
 
 - Homepage — https://coder4421.github.io/vrund-portfolio/
-- Instructor link — https://coder4421.github.io/vrund-portfolio/artifact.html
-- Standalone Artifact 4 — https://coder4421.github.io/vrund-portfolio/data-challenge-scenarios.html
+- Instructor link — https://coder4421.github.io/vrund-portfolio/artifact/
+- Standalone Artifact 4 — https://coder4421.github.io/vrund-portfolio/data-challenge-scenarios/
 - Featured Artifact 5 — https://coder4421.github.io/vrund-portfolio/healthcare-ai-ethics/
 - Wallet and ENS preview — https://coder4421.github.io/vrund-portfolio/experiments/
 

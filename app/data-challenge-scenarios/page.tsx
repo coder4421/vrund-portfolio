@@ -1,10 +1,17 @@
+import { portfolioOpenGraph, scenarioUrl } from "@/lib/portfolio";
 import { readFileSync } from "node:fs";
 import DataChallengeScenarios from "@/components/scenarios/DataChallengeScenarios";
 
+const title = "Data Challenge Scenarios";
+const description = "Three worked scenarios on data quality, responsible scaling, and privacy in collaborative learning.";
+const url = `https://coder4421.github.io${scenarioUrl}`;
 export const metadata = {
-  title: "Data Challenge Scenarios",
-  description: "Three worked scenarios on data quality, responsible scaling, and privacy in collaborative learning.",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { ...portfolioOpenGraph, title, description, url },
 };
+
 
 export default function ScenarioPage() {
   const overview = readFileSync("artifacts/data-challenges-overview.html", "utf8");

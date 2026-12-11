@@ -5,8 +5,10 @@ for (const route of ["artifact", "data-challenge-scenarios"]) {
   copyFileSync(`out/${route}/index.html`, `out/${route}.html`);
 }
 const home = readFileSync("out/index.html", "utf8");
-const artifact = readFileSync("out/artifact.html", "utf8");
-const scenarios = readFileSync("out/data-challenge-scenarios.html", "utf8");
+const artifact = readFileSync("out/artifact/index.html", "utf8");
+assert.equal(artifact, readFileSync("out/artifact.html", "utf8"));
+const scenarios = readFileSync("out/data-challenge-scenarios/index.html", "utf8");
+assert.equal(scenarios, readFileSync("out/data-challenge-scenarios.html", "utf8"));
 const ethics = readFileSync("out/healthcare-ai-ethics/index.html", "utf8");
 for (const page of [home, artifact, scenarios, ethics]) {
   assert.match(page, /class="site-header shell"/);
@@ -22,8 +24,8 @@ assert.ok(designNotes, "ScreenWise design notes need a level-three heading and a
 assert.deepEqual([...designNotes[1].matchAll(/<h([1-6])>([^<]+)<\/h\1>/g)].map(([, level, title]) => [level, title]), [
   ["4", "Empathize"], ["4", "Define"], ["4", "Ideate"], ["4", "Prototype"], ["4", "Test"],
 ]);
-assert.match(home, /href="\/vrund-portfolio\/artifact\.html"/);
-assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\.html#(artifact-\d+)"/g)].map(match => match[1]), [
+assert.match(home, /href="\/vrund-portfolio\/artifact\/"/);
+assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\/#(artifact-\d+)"/g)].map(match => match[1]), [
   "artifact-1", "artifact-2", "artifact-3", "artifact-4",
 ]);
 const experiments = readFileSync("out/experiments/index.html", "utf8");
@@ -80,13 +82,23 @@ assert.equal((artifact.match(/class="[^"]*apa-references[^"]*"/g) ?? []).length,
 
 const pages = new Map([
   ["/vrund-portfolio/", home],
-  ["/vrund-portfolio/artifact.html", artifact],
-  ["/vrund-portfolio/data-challenge-scenarios.html", scenarios],
+  ["/vrund-portfolio/artifact/", artifact],
+  ["/vrund-portfolio/data-challenge-scenarios/", scenarios],
   ["/vrund-portfolio/experiments/", experiments],
   ["/vrund-portfolio/healthcare-ai-ethics/", ethics],
 ]);
 const origin = "https://coder4421.github.io";
 for (const [route, html] of pages) {
+  for (const property of ["title", "description", "type"]) {
+    assert.ok(html.includes(`property="og:${property}"`), `Missing Open Graph ${property} on ${route}`);
+  }
+  assert.ok(html.includes(`property="og:url" content="${origin}${route}"`), `Incorrect Open Graph URL on ${route}`);
+  for (const [link] of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]+"[^>]*>/g)) {
+    const url = new URL(link.match(/href="([^"]+)"/)[1]);
+    if (url.origin === origin) continue;
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener noreferrer"/);
+  }
   const ids = [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in ${route}`);
   for (const [, href] of html.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
@@ -95,9 +107,13 @@ for (const [route, html] of pages) {
     assert.ok(target.pathname.startsWith("/vrund-portfolio/"), `Link leaves Pages base path: ${href}`);
     const path = `out${decodeURIComponent(target.pathname.slice("/vrund-portfolio".length))}`;
     assert.ok(existsSync(path), `Missing export: ${href} on ${route}`);
+    const isDirectory = statSync(path).isDirectory();
+    if (isDirectory) {
+      assert.ok(target.pathname.endsWith("/"), `Missing trailing slash: ${href} on ${route}`);
+      assert.ok(existsSync(path + "index.html"), `Missing directory index: ${href} on ${route}`);
+    }
     if (!target.hash) continue;
-    const destination = pages.get(target.pathname) ??
-      readFileSync(statSync(path).isDirectory() ? path + "index.html" : path, "utf8");
+    const destination = pages.get(target.pathname) ?? readFileSync(isDirectory ? path + "index.html" : path, "utf8");
     assert.ok(destination.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `Missing anchor: ${href} on ${route}`);
   }
 }
@@ -105,6 +121,8 @@ assert.match(homepage, /href="#completed-artifacts"[^>]*>Browse artifacts<\/a>/)
 assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
 assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 5);
 assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/">When AI Gets Healthcare Wrong<\/a>/);
+assert.match(completed[1], /role="img" aria-label="Comparison of healthcare prediction targets"/);
+assert.match(homepage, /<button[^>]*>Copy email<\/button><span role="status" aria-live="polite">/);
 assert.match(ethics, /Obermeyer et al\. \(2019\), Figure 1B/);
 assert.match(ethics.replaceAll("<!-- -->", ""), /17\.7%.*46\.5%.*28\.8 percentage points/s);
 assert.match(ethics, /rel="canonical" href="https:\/\/coder4421\.github\.io\/vrund-portfolio\/healthcare-ai-ethics\/"/);
@@ -116,12 +134,12 @@ assert.deepEqual(diagramTitles(artifact), expectedDiagrams);
 assert.deepEqual(diagramTitles(scenarios), [expectedDiagrams[2]]);
 assert.match(completed[1], /two-spirals test, the simpler model scored 68\.8% accuracy and the multilayer network scored 99\.8%/);
 assert.match(artifact, /class="benchmark-caption".*?1-unit model scored 68\.8% accuracy.*?2–32–32–1 network scored 99\.8%/);
-assert.match(homepage, /href="mailto:[^"]+\?subject=Resume%20Request[^"]*"[^>]*>Email for resume or hiring inquiries/);
+assert.match(homepage, /href="mailto:[^"]+\?subject=Resume%20Request[^"]*"[^>]*>[^<]+@[^<]+<\/a>/);
 for (const html of pages.values()) {
   assert.doesNotMatch(html, /href="[^"]*#work"|\/issues\/new|VVrund|[48]\+[48] hidden units/);
 }
 assert.match(artifact, /id="spirals-title"[^>]*><span[^>]*>2–32–32–1<\/span>/);
-assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio">Portfolio source on GitHub/);
+assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio"[^>]*>Portfolio source on GitHub/);
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));

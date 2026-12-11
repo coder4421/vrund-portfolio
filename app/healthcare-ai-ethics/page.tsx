@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { artifactUrl, entries, ethicsUrl } from "@/lib/portfolio";
+import { artifactUrl, entries, ethicsUrl, portfolioOpenGraph } from "@/lib/portfolio";
 import { ArtifactInformation } from "./artifact-information";
 import { BiasSimulator, ReadingMode } from "./controls";
 import {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical, type: "article" },
+  openGraph: { ...portfolioOpenGraph, title, description, url: canonical, type: "article" },
   twitter: { card: "summary", title, description },
 };
 
@@ -69,7 +69,7 @@ export default function HealthcareAiEthics() {
               <dt>{label}</dt><dd>{value}%<span className="chart-track" aria-hidden="true"><span style={{ width: `${value}%` }} /></span></dd>
             </div>)}</dl>
             <p className="chart-gap">Difference of {gap} percentage points</p>
-            <figcaption>{chartNote} <a href={studyUrl}>Obermeyer et al. (2019), Figure 1B</a> · <a href="https://eliassi.org/obermeyer_science_2019.pdf">Full paper (PDF)</a></figcaption>
+            <figcaption>{chartNote} <a href={studyUrl} target="_blank" rel="noopener noreferrer">Obermeyer et al. (2019), Figure 1B</a> · <a href="https://eliassi.org/obermeyer_science_2019.pdf" target="_blank" rel="noopener noreferrer">Full paper (PDF)</a></figcaption>
           </figure>
         </section>
         <section id="simulator" className="ethics-section" aria-labelledby="simulator-title">
@@ -108,12 +108,12 @@ export default function HealthcareAiEthics() {
         </section>
         <section id="ethics-references" className="ethics-section" aria-labelledby="ethics-references-title">
           <h2 id="ethics-references-title">References</h2>
-          <ol className="ethics-sources">{references.map(([author, work, journal, url, label]) => <li key={url}>{author} {work} {journal && <cite>{journal}</cite>} <a href={url}>{label}</a></li>)}</ol>
+          <ol className="ethics-sources">{references.map(([author, work, journal, url, label]) => <li key={url}>{author} {work} {journal && <cite>{journal}</cite>} <a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ol>
           <p>Architecture documentation</p>
           <ul className="ethics-links">
-            <li><a href="https://hl7.org/fhir/R4/overview.html">HL7 FHIR R4 overview</a></li>
-            <li><a href="https://spring.io/projects/spring-boot/">Spring Boot</a></li>
-            <li><a href="https://hapifhir.io/hapi-fhir/docs/validation/instance_validator.html">HAPI FHIR instance validation</a></li>
+            <li><a href="https://hl7.org/fhir/R4/overview.html" target="_blank" rel="noopener noreferrer">HL7 FHIR R4 overview</a></li>
+            <li><a href="https://spring.io/projects/spring-boot/" target="_blank" rel="noopener noreferrer">Spring Boot</a></li>
+            <li><a href="https://hapifhir.io/hapi-fhir/docs/validation/instance_validator.html" target="_blank" rel="noopener noreferrer">HAPI FHIR instance validation</a></li>
           </ul>
           <ArtifactInformation />
         </section>

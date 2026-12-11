@@ -1,7 +1,17 @@
+import { portfolioOpenGraph, walletUrl } from "@/lib/portfolio";
 import { WalletIdentity } from "@/components/blocks/portfolio";
 import { Playground, WalletDemo } from "@/components/portfolio-controls";
 
-export const metadata = { title: "Experiments" };
+const title = "Experiments";
+const description = "Explore the portfolio’s components, architecture, and Ethereum Name Service (ENS) identity preview.";
+const url = `https://coder4421.github.io${walletUrl}`;
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { ...portfolioOpenGraph, title, description, url },
+};
+
 
 const layers = [
   ["Content", "Four coursework artifacts with ten fields each."],
