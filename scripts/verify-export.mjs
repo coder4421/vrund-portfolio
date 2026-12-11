@@ -104,7 +104,7 @@ for (const [route, html] of pages) {
 assert.match(homepage, /href="#completed-artifacts"[^>]*>Browse artifacts<\/a>/);
 assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
 assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 5);
-assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/">When AI Gets Healthcare Wrong\./);
+assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/">When AI Gets Healthcare Wrong<\/a>/);
 assert.match(ethics, /Obermeyer et al\. \(2019\), Figure 1B/);
 assert.match(ethics.replaceAll("<!-- -->", ""), /17\.7%.*46\.5%.*28\.8 percentage points/s);
 assert.match(ethics, /rel="canonical" href="https:\/\/coder4421\.github\.io\/vrund-portfolio\/healthcare-ai-ethics\/"/);

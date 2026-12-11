@@ -25,7 +25,7 @@ export default function HealthcareAiEthics() {
       <header className="ethics-hero">
         <div>
           <p className="ethics-label"><a href={artifactUrl}>AIML-500</a> / Artifact 05</p>
-          <h1 id="ethics-title">When AI Gets<br /> Healthcare Wrong.</h1>
+          <h1 id="ethics-title">When AI Gets<br /> Healthcare Wrong</h1>
           <p className="ethics-intro">{intro}</p>
           <p className="ethics-byline">Vrund Patel <span aria-hidden="true">·</span> {readingMinutes} min read <span>(full case study)</span></p>
         </div>

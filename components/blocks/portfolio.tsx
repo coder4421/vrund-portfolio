@@ -86,11 +86,12 @@ export function ArtifactIndex() {
   return <section id="completed-artifacts" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>
     <ProofStrip />
+    <p><a className="text-[var(--accent-link)] underline underline-offset-4" href={artifactUrl}>View artifacts in course order (01–05)</a></p>
     <div className="work-grid">
       <Card className="glass work-card featured-artifact">
         <CardHeader>
-          <div className="work-meta">Artifact 05 · Featured case study</div>
-          <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong.</a></h3>
+          <div className="work-meta">Featured case study · Artifact 05</div>
+          <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong</a></h3>
         </CardHeader>
         <CardContent><p>Explore how a healthcare algorithm used spending to rank medical need, and how changing the target changes who gets help.</p></CardContent>
         <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
@@ -130,9 +131,7 @@ export function Contact() {
     <div className="hero-actions">
       <Button asChild variant="outline"><a href="https://github.com/coder4421">GitHub profile <span aria-hidden="true">↗</span></a></Button>
       <Button asChild variant="outline"><a href="mailto:pvrund32@gmail.com?subject=Resume%20Request%20%E2%80%94%20Healthcare%20IT%20%2F%20AI%20Engineering">Email for resume or hiring inquiries</a></Button>
-      {linkedInUrl
-        ? <Button asChild variant="outline"><a href={linkedInUrl}>LinkedIn <span aria-hidden="true">↗</span></a></Button>
-        : <p>LinkedIn profile unavailable</p>}
+      {linkedInUrl && <Button asChild variant="outline"><a href={linkedInUrl}>LinkedIn <span aria-hidden="true">↗</span></a></Button>}
     </div>
   </section>;
 }
