@@ -69,10 +69,10 @@ export function TargetAudience() {
 
 export function ArtifactIndex() {
   const previews = [
-    <ScreenWiseDiagram />,
-    <SpiralsPreview />,
-    <ConceptsDiagram />,
-    <SplitDiagram />,
+    <ScreenWiseDiagram key="screenwise" />,
+    <SpiralsPreview key="spirals" />,
+    <ConceptsDiagram key="key-concepts" />,
+    <SplitDiagram key="data-challenges" />,
   ];
   return <section id="completed-artifacts" aria-labelledby="work-title">
     <h2 id="work-title">Completed artifacts</h2>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { artifactUrl, entries, ethicsUrl, portfolioOpenGraph } from "@/lib/portfolio";
 import { ArtifactInformation } from "./artifact-information";
-import { BiasSimulator, ReadingMode } from "./controls";
+import { BiasSimulator, ReadingMode, ReadingModeControl, ReadingTime } from "./controls";
 import {
   architecture, chartNote, competencies, finding, flow, gap, intro, issues,
-  readingMinutes, references, reflection, representation, studyUrl, technical,
+  references, reflection, representation, studyUrl, technical,
 } from "./content";
 import "./ethics.css";
 
@@ -21,13 +21,14 @@ export const metadata: Metadata = {
 
 export default function HealthcareAiEthics() {
   return <main id="main-content" className="shell ethics" tabIndex={-1}>
+    <ReadingMode>
     <article aria-labelledby="ethics-title">
       <header className="ethics-hero">
         <div>
           <p className="ethics-label"><a href={artifactUrl}>AIML-500</a> / Artifact 05</p>
           <h1 id="ethics-title">When AI Gets<br /> Healthcare Wrong</h1>
           <p className="ethics-intro">{intro}</p>
-          <p className="ethics-byline">Vrund Patel <span aria-hidden="true">·</span> {readingMinutes} min read <span>(full case study)</span></p>
+          <p className="ethics-byline">Vrund Patel <span aria-hidden="true">·</span> <ReadingTime /></p>
         </div>
         <figure className="ethics-illustration">
           <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
@@ -42,19 +43,18 @@ export default function HealthcareAiEthics() {
       </header>
       <dl className="ethics-stats">
         <div><dt>Research publication</dt><dd>2019</dd></div>
-        <div><dt>Gap in Black patient share (percentage points)</dt><dd>+{gap}</dd></div>
+        <div><dt>Representation gap</dt><dd aria-label={`${gap} percentage-point difference`}>+{gap}<span className="ethics-stat-unit">percentage points</span></dd></div>
         <div><dt>Ethical issues analyzed</dt><dd>{issues.length}</dd></div>
       </dl>
       <nav className="ethics-nav" aria-label="On this page">
         <a href="#research">Research</a><a href="#simulator">Simulator</a><a href="#ethics-issues">Ethical issues</a>
         <a href="#responsible-architecture">Architecture</a><a href="#reflection">Reflection</a><a href="#ethics-references">References</a>
       </nav>
-      <ReadingMode technicalDetails={
-        <section className="ethics-technical" aria-labelledby="technical-title">
-          <h2 id="technical-title">How to evaluate the model</h2>
-          <dl>{technical.map(([heading, body]) => <div key={heading}><dt>{heading}</dt><dd>{body}</dd></div>)}</dl>
-        </section>
-      }>
+      <ReadingModeControl />
+      <section className="ethics-technical" aria-labelledby="technical-title">
+        <h2 id="technical-title">How to evaluate the model</h2>
+        <dl>{technical.map(([heading, body]) => <div key={heading}><dt>{heading}</dt><dd>{body}</dd></div>)}</dl>
+      </section>
         <section id="research" className="ethics-section" aria-labelledby="research-title">
           <h2 id="research-title">How spending became a risk score</h2>
           <p>{finding}</p>
@@ -117,11 +117,11 @@ export default function HealthcareAiEthics() {
           </ul>
           <ArtifactInformation />
         </section>
-      </ReadingMode>
       <nav className="ethics-section ethics-other" aria-label="Other AIML-500 artifacts">
         <h2>Explore the other artifacts</h2>
         <ol>{entries.map(({ title }, index) => <li key={title}><a href={`${artifactUrl}#artifact-${index + 1}`}>{title}</a></li>)}</ol>
       </nav>
     </article>
+    </ReadingMode>
   </main>;
 }

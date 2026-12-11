@@ -8,11 +8,13 @@ Use Node.js 22 or newer.
 
 ```sh
 npm ci
+npm run typecheck
+npm run lint
 npm run build
 npm run dev
 ```
 
-Open http://localhost:3000/vrund-portfolio/ for development. The build verifies the static instructor route, the ten coursework fields for each artifact, the deck controls, and public export exclusions. To serve the export with the same path as GitHub Pages, mount the contents of `out/` at `/vrund-portfolio/` on a local static server.
+Open http://localhost:3000/vrund-portfolio/ for development. The build verifies all five artifact records, their eleven coursework fields, deck controls, routes, anchors, metadata, and public export exclusions. To serve the export with the same path as GitHub Pages, mount the contents of `out/` at `/vrund-portfolio/` on a local static server.
 
 - Homepage — https://coder4421.github.io/vrund-portfolio/
 - Instructor link — https://coder4421.github.io/vrund-portfolio/artifact/

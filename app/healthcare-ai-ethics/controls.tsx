@@ -1,18 +1,38 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-export function ReadingMode({ children, technicalDetails }: { children: ReactNode; technicalDetails: ReactNode }) {
+type ReadingModeState = { deep: boolean; setDeep: (deep: boolean) => void; minutes: number };
+const ReadingModeContext = createContext<ReadingModeState | null>(null);
+
+export function ReadingMode({ children }: { children: ReactNode }) {
   const [deep, setDeep] = useState(false);
-  return <div data-deep={deep}>
-    <fieldset className="ethics-options ethics-reading">
-      <legend>Reading mode</legend>
-      <label><input type="radio" name="reading-mode" checked={!deep} onChange={() => setDeep(false)} /> General Audience</label>
-      <label><input type="radio" name="reading-mode" checked={deep} onChange={() => setDeep(true)} /> Technical Deep Dive</label>
-    </fieldset>
-    {technicalDetails}
-    {children}
-  </div>;
+  const [minutes, setMinutes] = useState(6);
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const article = content.current?.querySelector("article");
+    if (!article) return;
+    const copy = article.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll(".ethics-reading, .ethics-byline, .ethics-nav, .ethics-other").forEach(element => element.remove());
+    if (!deep) copy.querySelectorAll(".ethics-technical").forEach(element => element.remove());
+    const words = copy.textContent?.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+    setMinutes(Math.max(1, Math.ceil(words / 220)));
+  }, [deep]);
+  return <ReadingModeContext.Provider value={{ deep, setDeep, minutes }}><div ref={content} data-deep={deep}>{children}</div></ReadingModeContext.Provider>;
+}
+
+export function ReadingModeControl() {
+  const { deep, setDeep } = useContext(ReadingModeContext)!;
+  return <fieldset className="ethics-options ethics-reading">
+    <legend>Reading mode</legend>
+    <label><input type="radio" name="reading-mode" checked={!deep} onChange={() => setDeep(false)} /> General Audience</label>
+    <label><input type="radio" name="reading-mode" checked={deep} onChange={() => setDeep(true)} /> Technical Deep Dive</label>
+  </fieldset>;
+}
+
+export function ReadingTime() {
+  const { deep, minutes } = useContext(ReadingModeContext)!;
+  return <span>Approx. {minutes} min read · {deep ? "Technical Deep Dive" : "General Audience"}</span>;
 }
 
 const patients = [

@@ -64,7 +64,7 @@ export default function ArtifactPage() {
       <Team />
     </section>
     <div className="artifact-section">
-      <ArtifactMarkup html={source("ml-vs-dl").replace(/<(\/?)h([345])\b/g, lowerHeading).replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`)} />
+      <ArtifactMarkup html={source("ml-vs-dl").replace(/<(\/?)h([345])\b/g, lowerHeading).replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`).replaceAll('="ml-vs-dl-infographic.webp"', `="${base}/ml-vs-dl-infographic.webp"`)} />
       <NeuronAndSpirals />
     </div>
     <section id="artifact-3" className="artifact-section" aria-labelledby="key-concepts-title">

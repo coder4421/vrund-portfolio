@@ -3,7 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack && node scripts/verify-export.mjs"
+    "typecheck": "tsc --noEmit --incremental false --noUnusedLocals --noUnusedParameters",
+    "lint": "eslint .",
+    "verify:export": "node scripts/verify-export.mjs",
+    "build": "next build --webpack && npm run verify:export"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -19,6 +22,8 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

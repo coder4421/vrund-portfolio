@@ -15,6 +15,9 @@ for (const page of [home, artifact, scenarios, ethics]) {
   assert.match(page, /src="\/vrund-portfolio\/_next\/static\//);
 }
 assert.match(artifact, /src="\/vrund-portfolio\/ml-vs-dl-infographic\.png"/);
+assert.match(artifact, /srcset="\/vrund-portfolio\/ml-vs-dl-infographic\.webp"/);
+assert.ok(existsSync("out/ml-vs-dl-infographic.webp"), "Optimized infographic is missing from the export");
+assert.ok(existsSync("out/ml-vs-dl-infographic.png"), "Original infographic download is missing from the export");
 assert.match(artifact, /Selected milestones, 2022–2024\./);
 assert.match(artifact, /<details class="glass archive"><summary>AI notes archive/);
 assert.doesNotMatch(artifact, /ml-vs-dl-preview\.jpg/);
@@ -88,7 +91,9 @@ const pages = new Map([
   ["/vrund-portfolio/healthcare-ai-ethics/", ethics],
 ]);
 const origin = "https://coder4421.github.io";
+const base = "/vrund-portfolio";
 for (const [route, html] of pages) {
+  assert.ok(html.includes(`rel="canonical" href="${origin}${route}"`), `Incorrect canonical URL on ${route}`);
   for (const property of ["title", "description", "type"]) {
     assert.ok(html.includes(`property="og:${property}"`), `Missing Open Graph ${property} on ${route}`);
   }
@@ -117,6 +122,11 @@ for (const [route, html] of pages) {
     assert.ok(destination.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `Missing anchor: ${href} on ${route}`);
   }
 }
+const sitemap = readFileSync("out/sitemap.xml", "utf8");
+const robots = readFileSync("out/robots.txt", "utf8");
+for (const route of pages.keys()) assert.ok(sitemap.includes(`${origin}${route}`), `Missing sitemap URL ${route}`);
+assert.ok(robots.includes(`${base}/`), "Robots rules must allow the GitHub Pages base path");
+assert.ok(robots.includes(`${origin}${base}/sitemap.xml`), "Robots file must reference the exported sitemap");
 assert.match(homepage, /href="#completed-artifacts"[^>]*>Browse artifacts<\/a>/);
 assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
 assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 5);
@@ -145,4 +155,8 @@ assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio"
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));
+assert.ok(readdirSync("out", { recursive: true }).every(file => !/playwright|axe|lighthouse|screenshot|\.trace$|\.har$/i.test(file)), "QA artifacts must not enter the public export");
+for (const stale of ["This portfolio currently presents 4", "Four published artifacts", "Four portfolio entries", "Artifacts 01–04", "Four coursework artifacts with ten fields", "10-field template"]) {
+  assert.ok(![...pages.values(), artifact].some(html => html.includes(stale)), `Stale portfolio content found: ${stale}`);
+}
 console.log("Verified the static instructor URL, 5 artifact information blocks, 11 slide controls, and public export exclusions.");

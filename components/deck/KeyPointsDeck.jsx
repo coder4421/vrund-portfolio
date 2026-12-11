@@ -154,12 +154,12 @@ const SLIDES = [
     bullets: [
       "Pick artifacts that prove competencies — tangible deliverables, not descriptions.",
       "Same artifact, different framing: outcomes for recruiters, process for managers, method for peers.",
-      "Every artifact carries the 10-field template: Title → References.",
+      "Every artifact carries the 11-field template: Title → References.",
     ],
     image: audienceImg,
     imageAlt: "Three audiences: recruiters, engineering managers, technical peers",
     caption: "Tailor the same artifact to the reader’s question about outcomes, process, or method.",
-    footnote: "Four published artifacts.",
+    footnote: "Five completed academic artifacts.",
   },
   {
     type: "closing",
@@ -170,7 +170,7 @@ const SLIDES = [
       { label: "Build the models", body: "ANN · CNN · RNN · GAN — how they learn, and where each one fits.", color: BLUE },
       { label: "Learn with AI", body: "Professor Predict — next-token prediction, the Velmora trap, Good Fit vs Danger Zone.", color: TEAL },
       { label: "Lead the change", body: "Communication strategies + presentation principles — the overlap is where adoption happens.", color: GREEN },
-      { label: "Show the work", body: "Artifacts 01–04, each customized for its audience.", color: PURPLE },
+      { label: "Show the work", body: "Artifacts 01–05, each framed for its audience.", color: PURPLE },
     ],
     footer: "AIML-500 · Vrund Patel · Fall 2026",
   },

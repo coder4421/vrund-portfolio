@@ -86,7 +86,3 @@ export const references = [
   ["University of California, Berkeley, School of Information. (2019).", "Dissecting racial bias in an algorithm that guides health decisions for millions.", "", "https://www.ischool.berkeley.edu/events/2019/dissecting-racial-bias-algorithm-guides-health-decisions-millions", "UC Berkeley research talk"],
   ["Ledford, H. (2019).", "Millions of black people affected by racial bias in health-care algorithms.", "Nature, 574, 608–609.", "https://doi.org/10.1038/d41586-019-03228-6", "Nature reporting"],
 ];
-
-export const readingMinutes = Math.ceil(JSON.stringify([
-  intro, finding, chartNote, flow, technical, issues, architecture, reflection, competencies, information, references,
-]).match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)!.length / 220);

@@ -4,7 +4,7 @@ Scope covers the Next.js homepage, the complete artifact collection, the slide d
 
 ## Design direction
 
-- **Product** · Four AI coursework artifacts for an instructor and technical readers.
+- **Product** · Five AI coursework artifacts for an instructor and technical readers.
 - **Character** · Calm, precise, and practical.
 - **Visual reference** · A course lab notebook, with dark ink surfaces and restrained violet and cyan.
 - **Focal points** · The comparison infographic, slide diagrams, and data-split demo carry the richest visuals because they explain the work.
@@ -16,7 +16,7 @@ Scope covers the Next.js homepage, the complete artifact collection, the slide d
 | --- | --- | --- |
 | Homepage and collection headers | The oversized, tightly tracked headlines, gradient text, glowing status dots, and page-wide washes compete with the work. Tall gaps push the homepage index below the opening view. | Solid headlines, lighter weights, shorter spacing, and quieter ink-colored surfaces. Violet marks primary actions and cyan marks links and focus. |
 | Homepage identity card | A tilted card, gradient initials, repeated preview labels, and a “Connect Wallet” button make a preview look like a working integration. | Align the card with the page grid, flatten the initials, and label the header control “Wallet preview.” Its disclosure states the unavailable capabilities. |
-| Homepage artifact index | Draft tiles occupy the same grid as submitted work. Four identical “Verified” badges need a separate explanation. Card footers sit at different heights. | Four linked entries with consistent labels, descriptions, and aligned category footers. The export check asserts all four destinations in order. |
+| Homepage artifact index | Draft tiles occupy the same grid as submitted work. Identical “Verified” badges need a separate explanation. Card footers sit at different heights. | Four numbered cards represent Artifacts 01–04, with Artifact 05 in its featured spotlight. The export check asserts all five completed artifact destinations. |
 | Homepage supporting sections | The architecture sequence numbers duplicate the list order. The component playground heading competes with a technical eyebrow. The final CTA promises discussion and opens the collection. | Remove redundant labels and name the final action for its destination. Keep the working tabs and accordion. |
 | Artifact collection | Imported topic tags run together. Adjacent links crowd each other, and desktop table cells repeat labels intended for mobile. Introductory paragraphs and headings use too much of the reading width. | Wrap and space tag and action groups, hide duplicate table labels, and give artifact introductions a shorter measure and clearer hierarchy. |
 | Collection and scenario navigation | Small jump links are difficult to hit. Sticky bars get taller on narrow screens, and direct scenario links can land under the bar. | Give jump links 44px targets, reserve space above desktop section targets, and let the bars scroll away on narrow screens. |
@@ -29,7 +29,7 @@ The existing diagrams and sample review text carry coursework evidence, includin
 
 ## Verification
 
-- The production export checks the four homepage links, four ten-field information blocks, 11 slide controls, and public-file exclusions.
+- The production export checks all five completed artifact destinations, five eleven-field information blocks, 11 slide controls, and public-file exclusions.
 - Chrome checks covered 320, 768, 1024, and 1440px layouts without page-wide horizontal overflow. Direct artifact and scenario targets landed below the sticky navigation on desktop.
 - At 320px, the wallet disclosure stayed in bounds, the split demo reported its selected option, and the deck responded to End by moving to slide 11. The scenario theme switched to light.
 - The existing legacy deck test passed. Physical devices, assistive technology, and the deployed site were outside this verification pass.

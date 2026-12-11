@@ -5,8 +5,10 @@ import { artifactUrl, base, contactUrl, portfolioOpenGraph } from "@/lib/portfol
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://coder4421.github.io"),
   title: { default: portfolioOpenGraph.title, template: "%s | Vrund Patel" },
   description: portfolioOpenGraph.description,
+  alternates: { canonical: `https://coder4421.github.io${base}/` },
   openGraph: portfolioOpenGraph,
   icons: `${base}/favicon.svg`,
 };
