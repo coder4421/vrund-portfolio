@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
 import { ConceptsDiagram, ScreenWiseDiagram } from "@/components/artifact-diagrams";
-import { ArtifactJumps, NotesArchive } from "@/components/portfolio-controls";
+import { ArtifactJumps } from "@/components/artifact-jumps";
 import { ProofStrip, Team } from "@/components/blocks/portfolio";
 import KeyPointsDeck from "@/components/deck/KeyPointsDeck";
 import DataChallengeScenarios from "@/components/scenarios/DataChallengeScenarios";
-import { artifactUrl, base, scenarioUrl } from "@/lib/portfolio";
+import { artifactUrl, base, ethicsUrl, scenarioUrl } from "@/lib/portfolio";
+import { ArtifactInformation } from "../healthcare-ai-ethics/artifact-information";
+import { caseTitle, intro } from "../healthcare-ai-ethics/content";
 import { NeuronAndSpirals } from "./spirals";
 
 const canonical = `https://coder4421.github.io${artifactUrl}`;
@@ -53,8 +55,8 @@ export default function ArtifactPage() {
     <header className="collection-head">
       <p className="eyebrow">AIML-500 · Vrund Patel</p>
       <h1>AI Learning Artifacts</h1>
-      <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, and three data challenge scenarios.</p>
-      <p className="updated-label">Portfolio updated <time dateTime="2026-11-19">November 19, 2026</time></p>
+      <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, three data challenge scenarios, and a featured healthcare AI ethics case study.</p>
+      <p className="updated-label"><a href={ethicsUrl}>Read the featured healthcare AI case study</a></p>
       <ProofStrip />
     </header>
     <ArtifactJumps />
@@ -78,6 +80,20 @@ export default function ArtifactPage() {
       <ArtifactMarkup html={overview} />
       <DataChallengeScenarios embedded />
     </section>
-    <NotesArchive><ArtifactMarkup html={source("ai-learning-notes")} /></NotesArchive>
+    <section id="artifact-5" className="artifact-section coursework" aria-labelledby="healthcare-ethics-title">
+      <header className="pagehead">
+        <p>Artifact 05 · Workshop Six</p>
+        <h2 id="healthcare-ethics-title">{caseTitle}</h2>
+        <p>{intro}</p>
+        <p><a href={ethicsUrl}>Read the case study and try the simulator</a></p>
+      </header>
+      <ArtifactInformation />
+    </section>
+    <section id="ai-notes" aria-label="AI notes archive">
+      <details className="glass archive">
+        <summary>AI notes archive · 2022–2024 <span aria-hidden="true">⌄</span></summary>
+        <div className="archive-content"><ArtifactMarkup html={source("ai-learning-notes")} /></div>
+      </details>
+    </section>
   </main>;
 }

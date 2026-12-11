@@ -228,7 +228,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .kpd-current { animation: kpd-enter 150ms ease-out; }
-  @keyframes kpd-enter { from { opacity: .45; } to { opacity: 1; } }
+  @keyframes kpd-enter { from { transform: translateY(3px); } to { transform: translateY(0); } }
 }
 
 @media (max-width: 820px) {

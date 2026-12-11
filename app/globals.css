@@ -153,6 +153,13 @@ button:disabled { cursor: default; }
 .jump-nav a:hover, .jump-nav a[aria-current] { background: var(--surface); color: var(--accent-link); }
 :is([id^="artifact-"],[id^="scenario-"],[id^="ref-"],#ai-notes,#main-content,#proof-title,#ml-comparison,#ml-references,#s1,#s2,#s3,#references,.coursework [id]) { scroll-margin-top: var(--anchor-offset); }
 .artifact-section { padding-block: 24px 40px; border-bottom: 1px solid var(--line); min-width: 0; }
+@media screen {
+  .collection > .artifact-section:not(#artifact-1) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 2400px;
+  }
+}
+
 .coursework { overflow-wrap: anywhere; }
 .coursework > :first-child { margin-top: 0; }
 .coursework :is(h3,h4,h5), .experiment h3, .team-strip h3 { font-size: clamp(1.05rem, 2.6vw, 1.4rem); font-weight: 600; line-height: 1.2; margin: 8px 0 12px; }
@@ -167,6 +174,7 @@ button:disabled { cursor: default; }
 .coursework :is(.card,.note,details,aside) { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--top-edge); }
 .coursework summary { cursor: pointer; font-weight: 600; }
 .coursework :is(.grid,.case-grid,.artifact-meta) { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); }
+.coursework .case-grid > article > a { display: inline-flex; align-items: center; min-height: 24px; }
 .coursework .artifact-meta > div { padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
 .coursework dt { font-weight: 600; }
 .coursework dd { margin-bottom: 8px; }
@@ -202,6 +210,12 @@ button:disabled { cursor: default; }
 .collection .dcs { margin-top: 16px; border-radius: 16px; }
 .collection .dcs .scenav { position: static; }
 .archive { margin-block: 24px; padding-inline: 24px; }
+.archive summary { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.archive summary::-webkit-details-marker { display: none; }
+.archive summary:hover { text-decoration: underline; }
+.archive summary span { color: var(--muted-text); transition: transform 150ms ease-out; }
+.archive[open] summary span { transform: rotate(180deg); }
+.archive-content { padding-bottom: 16px; font-size: .875rem; }
 .scenario-page { width: min(1250px, calc(100% - 24px)); margin: 16px auto 24px; }
 
 @media (max-width: 760px) {
@@ -302,9 +316,9 @@ button:disabled { cursor: default; }
     display: none !important;
   }
   .hero-grid, .split-states { display: block; }
-  .kpd .kpd-page[hidden] { display: block; }
   .kpd-page { break-inside: avoid; }
   .kpd :is(.kpd-kicker,.kpd-row-label) { color: var(--foreground) !important; }
+  .kpd .kpd-page[hidden] { display: block; }
   .split-state[aria-hidden="true"] { display: none; }
   :is(.artifact-spec > div,figure) { break-inside: avoid; }
   :is(h1,h2,h3,h4,summary) { break-after: avoid; }
@@ -315,3 +329,6 @@ button:disabled { cursor: default; }
   .dcs .split-status[data-split] { color: inherit; }
   :is(.glass,.kpd,.dcs .demo,.dcs .synthesis) { box-shadow: none; }
 }
+
+.work-card.featured-artifact { grid-column: 1 / -1; border-color: #39656e; }
+.featured-artifact .work-title { font: 400 clamp(1.65rem, 4vw, 2.65rem)/1.15 Georgia, serif; }

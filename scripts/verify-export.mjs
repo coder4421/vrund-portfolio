@@ -7,12 +7,14 @@ for (const route of ["artifact", "data-challenge-scenarios"]) {
 const home = readFileSync("out/index.html", "utf8");
 const artifact = readFileSync("out/artifact.html", "utf8");
 const scenarios = readFileSync("out/data-challenge-scenarios.html", "utf8");
-for (const page of [home, artifact, scenarios]) {
+const ethics = readFileSync("out/healthcare-ai-ethics/index.html", "utf8");
+for (const page of [home, artifact, scenarios, ethics]) {
   assert.match(page, /class="site-header shell"/);
   assert.match(page, /src="\/vrund-portfolio\/_next\/static\//);
 }
 assert.match(artifact, /src="\/vrund-portfolio\/ml-vs-dl-infographic\.png"/);
 assert.match(artifact, /Selected milestones, 2022–2024\./);
+assert.match(artifact, /<details class="glass archive"><summary>AI notes archive/);
 assert.doesNotMatch(artifact, /ml-vs-dl-preview\.jpg/);
 assert.match(artifact, /id="screenwise-title">ScreenWise Family Companion case study<\/h2>/);
 const designNotes = artifact.match(/<h3>Design process notes<\/h3><details[^>]*>([\s\S]*?)<\/details>/);
@@ -34,7 +36,7 @@ const completed = homepage.match(/id="completed-artifacts"[^>]*>(.*?)<\/section>
 const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
 assert.ok(completed && planned);
 assert.doesNotMatch(completed[1], /Change Leadership Plan|Email Spam Classifier/);
-assert.match(planned[1], /Artifact 05.*?Change Leadership Plan \(Planned: Workshop 6\).*?clinical AI adoption.*?Artifact 06.*?Email Spam Classifier \(Planned: Workshop 7\).*?neural text classifier/s);
+assert.match(planned[1], /Change Leadership Plan.*?clinical AI adoption.*?Email Spam Classifier.*?neural text classifier/s);
 assert.doesNotMatch(planned[1], /<a\s/);
 for (const page of [home, artifact, scenarios]) {
   assert.doesNotMatch(page, /Wallet preview|ENS preview|vrund\.eth/);
@@ -46,7 +48,13 @@ const labels = ["Artifact Title", "Introduction", "Objective", "Description", "P
 const fieldBlocks = html => [...html.matchAll(/<h3>Artifact information<\/h3>\s*<div class="artifact-spec">([\s\S]*?References \(APA 7\)<\/h4>[\s\S]*?<\/p>)/g)];
 const collectionFields = fieldBlocks(artifact);
 const standaloneFields = fieldBlocks(scenarios);
-assert.equal(collectionFields.length, 4);
+assert.equal(collectionFields.length, 5);
+assert.deepEqual([...artifact.matchAll(/href="#(artifact-\d+)"[^>]*>/g)].slice(0, 5).map(match => match[1]), [
+  "artifact-1", "artifact-2", "artifact-3", "artifact-4", "artifact-5",
+]);
+const ethicsFields = fieldBlocks(ethics);
+assert.equal(ethicsFields.length, 1);
+assert.equal(ethicsFields[0][1], collectionFields[4][1]);
 assert.equal(standaloneFields.length, 1);
 for (const [, block] of [...collectionFields, ...standaloneFields]) {
   assert.deepEqual([...block.matchAll(/<h4>([^<]+)<\/h4>/g)].map(match => match[1]), labels);
@@ -75,6 +83,7 @@ const pages = new Map([
   ["/vrund-portfolio/artifact.html", artifact],
   ["/vrund-portfolio/data-challenge-scenarios.html", scenarios],
   ["/vrund-portfolio/experiments/", experiments],
+  ["/vrund-portfolio/healthcare-ai-ethics/", ethics],
 ]);
 const origin = "https://coder4421.github.io";
 for (const [route, html] of pages) {
@@ -94,7 +103,11 @@ for (const [route, html] of pages) {
 }
 assert.match(homepage, /href="#completed-artifacts"[^>]*>Browse artifacts<\/a>/);
 assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
-assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 4);
+assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 5);
+assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/">When AI Gets Healthcare Wrong\./);
+assert.match(ethics, /Obermeyer et al\. \(2019\), Figure 1B/);
+assert.match(ethics.replaceAll("<!-- -->", ""), /17\.7%.*46\.5%.*28\.8 percentage points/s);
+assert.match(ethics, /rel="canonical" href="https:\/\/coder4421\.github\.io\/vrund-portfolio\/healthcare-ai-ethics\/"/);
 assert.match(homepage, /id="contact".*?href="https:\/\/github\.com\/coder4421"/s);
 const diagramTitles = html => [...html.matchAll(/<figure class="artifact-diagram"><svg [^>]*role="img" aria-label="[^"]+"><title>([^<]+)<\/title>[\s\S]*?<\/svg><figcaption>[^<]+<\/figcaption><\/figure>/g)].map(match => match[1]);
 const expectedDiagrams = ["ScreenWise request workflow", "From data to human adoption", "Row split and cluster split compared"];
@@ -112,4 +125,4 @@ assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio"
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));
-console.log("Verified the static instructor URL, 4 artifact information blocks, 11 slide controls, and public export exclusions.");
+console.log("Verified the static instructor URL, 5 artifact information blocks, 11 slide controls, and public export exclusions.");

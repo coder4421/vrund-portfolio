@@ -306,7 +306,7 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
       ))}
       <div className="kpd-nav" hidden={!enhanced}>
         <button onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous slide">
-          ← Prev
+          <span aria-hidden="true">←</span> Previous
         </button>
         <div className="kpd-dots">
           {SLIDES.map((_, i) => (
@@ -320,7 +320,7 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
           ))}
         </div>
         <button onClick={() => goTo(index + 1)} disabled={index === total - 1} aria-label="Next slide">
-          Next →
+          Next <span aria-hidden="true">→</span>
         </button>
         {!reducedMotion && (
           <button onClick={() => {

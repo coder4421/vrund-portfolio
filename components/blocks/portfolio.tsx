@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ConceptsDiagram, ScreenWiseDiagram, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { artifactUrl, base, contactUrl, entries, proof, walletUrl } from "@/lib/portfolio";
+import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, walletUrl } from "@/lib/portfolio";
 
 const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
 
@@ -13,9 +13,9 @@ export function Hero() {
     <div className="hero-copy">
       <p className="eyebrow">AIML-500 · Fall 2026</p>
       <h1 id="home-title">AI Learning Artifacts</h1>
-      <p>Four AIML-500 projects by Vrund Patel on prototyping with AI, choosing models, explaining technical tradeoffs, and evaluating data risks.</p>
+      <p>Five AIML-500 projects by Vrund Patel on building with AI, evaluating models, and deciding when to trust them.</p>
       <div className="hero-actions">
-        <Button asChild><a href={artifactUrl}>Open full collection</a></Button>
+        <Button asChild><a href={ethicsUrl}>Read the featured case study</a></Button>
         <Button asChild variant="outline"><a href="#completed-artifacts">Browse artifacts</a></Button>
       </div>
     </div>
@@ -87,6 +87,14 @@ export function ArtifactIndex() {
     <h2 id="work-title">Completed artifacts</h2>
     <ProofStrip />
     <div className="work-grid">
+      <Card className="glass work-card featured-artifact">
+        <CardHeader>
+          <div className="work-meta">Artifact 05 · Featured case study</div>
+          <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong.</a></h3>
+        </CardHeader>
+        <CardContent><p>Explore how a healthcare algorithm used spending to rank medical need, and how changing the target changes who gets help.</p></CardContent>
+        <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
+      </Card>
       {entries.map((entry, index) => {
         const number = String(index + 1).padStart(2, "0");
         return <Card key={entry.title} className="glass work-card">
@@ -105,18 +113,11 @@ export function ArtifactIndex() {
 
 export function WorkInProgress() {
   return <section id="in-progress" className="about-section" aria-labelledby="in-progress-title">
-    <h2 id="in-progress-title">Work in progress</h2>
+    <h2 id="in-progress-title">Other planned projects</h2>
     <ul className="audience-list">
-      <li>Artifact 05 · Change Leadership Plan (Planned: Workshop 6) — Apply structured change management to clinical AI adoption.</li>
-      <li>Artifact 06 · Email Spam Classifier (Planned: Workshop 7) — Compare a TF-IDF baseline with a neural text classifier.</li>
+      <li>Change Leadership Plan (Planned: Workshop 6) — Apply structured change management to clinical AI adoption.</li>
+      <li>Email Spam Classifier (Planned: Workshop 7) — Compare a TF-IDF baseline with a neural text classifier.</li>
     </ul>
-  </section>;
-}
-
-export function Discuss() {
-  return <section id="discuss" className="glass discuss">
-    <div><h2>Read the full collection</h2><p>Explore the methods, demos, and references behind each artifact.</p></div>
-    <Button asChild><a href={artifactUrl}>Open full collection</a></Button>
   </section>;
 }
 

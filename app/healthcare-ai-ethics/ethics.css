@@ -1,0 +1,137 @@
+.ethics {
+  --case-paper: #0f1e2a;
+  --case-panel: #152936;
+  --case-ink: #edf6f7;
+  --case-muted: #b5cbd1;
+  --case-teal: #80e1d3;
+  --case-rule: #56717a;
+  color: var(--case-ink);
+}
+@media (prefers-color-scheme: light) {
+  .ethics {
+    --case-paper: #f4f8f8;
+    --case-panel: #e2eeee;
+    --case-ink: #142e3e;
+    --case-muted: #39535e;
+    --case-teal: #00675d;
+    --case-rule: #68818a;
+    color-scheme: light;
+  }
+}
+.ethics article { background: var(--case-paper); padding: clamp(1rem, 5vw, 4.25rem); }
+.ethics :is(a, summary) { text-underline-offset: .24em; }
+.ethics a { color: var(--case-teal); text-decoration: underline; }
+.ethics :focus-visible { outline-color: var(--case-teal); }
+.ethics p { max-width: 69ch; }
+.ethics h1, .ethics h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+.ethics h1 { font-size: clamp(2.55rem, 7.2vw, 6.15rem); }
+.ethics h2 { font-size: clamp(2rem, 4.5vw, 3.45rem); margin-bottom: .65em; }
+.ethics h3 { font-size: clamp(1.15rem, 2.3vw, 1.6rem); font-weight: 650; line-height: 1.25; }
+.ethics-hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.ethics-label, .ethics-byline { color: var(--case-muted); font-size: .875rem; }
+.ethics-label { margin-bottom: 1.5rem; }
+.ethics-byline { margin-top: 1.5rem; }
+.ethics-intro { color: var(--case-muted); margin-top: 1.25rem; font-size: clamp(1rem, 2.4vw, 1.25rem); }
+.ethics-illustration { border-block: 1px solid var(--case-rule); padding: 1rem 0; }
+.ethics-illustration svg { width: 100%; height: auto; }
+.ethics-illustration figcaption { color: var(--case-muted); font-size: .875rem; }
+.illustration-record { fill: none; stroke: var(--case-rule); stroke-width: 1.5; }
+.illustration-guide, .illustration-pulse, .illustration-handle { fill: none; stroke: var(--case-teal); stroke-width: 3; }
+.illustration-handle { stroke-width: 12; stroke-linecap: round; }
+.illustration-lens { fill: var(--case-panel); stroke: var(--case-teal); stroke-width: 3; }
+.ethics-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--case-rule);
+  margin-top: clamp(1.75rem, 5vw, 3.5rem);
+}
+.ethics-stats > div { display: flex; flex-direction: column-reverse; justify-content: start; padding: clamp(.5rem, 2vw, 1rem); }
+.ethics-stats > div + div { border-left: 1px solid var(--case-rule); }
+.ethics-stats dt { color: var(--case-muted); font-size: .875rem; line-height: 1.35; }
+.ethics-stats dd { color: var(--case-teal); font-family: Georgia, serif; font-size: clamp(1.65rem, 5vw, 3.75rem); line-height: 1.15; }
+.ethics-nav, .ethics-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.ethics-nav { margin-block: .5rem 1.5rem; }
+.ethics :is(nav, .ethics-links) a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 550; }
+.ethics-options { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.ethics-options legend { font-weight: 650; margin-bottom: .5rem; }
+.ethics-options label {
+  display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; padding: .35rem .8rem;
+  border: 1px solid var(--case-rule); border-radius: 4px; cursor: pointer; font-size: .92rem;
+}
+.ethics-options input { accent-color: var(--case-teal); }
+.ethics-options label:has(:checked) { background: var(--case-panel); border-color: var(--case-teal); }
+.ethics-options label:has(:focus-visible) { outline: 2px solid var(--case-teal); outline-offset: 2px; }
+.ethics [data-deep="false"] .ethics-technical { display: none; }
+.ethics-technical:not(.ethics-issue *) { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--case-panel); }
+.ethics-technical dt, .ethics-issue dt { font-weight: 650; }
+.ethics-technical dd, .ethics-issue dd { color: var(--case-muted); max-width: 70ch; }
+.ethics-technical dl > div + div { margin-top: .8rem; }
+.ethics-section { border-top: 1px solid var(--case-rule); margin-top: clamp(2.25rem, 6vw, 4.5rem); padding-top: clamp(1.5rem, 4vw, 3rem); scroll-margin-top: 1.25rem; }
+.ethics-section > p + p { margin-top: .8rem; }
+.ethics-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-block: 1.6rem 2rem; }
+.ethics-flow li { position: relative; background: var(--case-panel); padding: .9rem; border-top: 2px solid var(--case-teal); }
+.ethics-flow li:not(:last-child)::after { content: "→" / ""; position: absolute; inset: .85rem -.95rem auto auto; color: var(--case-teal); }
+.ethics-flow p { font-size: .9rem; margin-top: .35rem; }
+.ethics-chart { padding: clamp(1rem, 4vw, 2.25rem); border: 1px solid var(--case-rule); }
+.ethics-chart > p, .ethics-chart figcaption { margin-top: .75rem; }
+.ethics-chart figcaption { max-width: 78ch; color: var(--case-muted); font-size: .91rem; }
+.chart-scale { display: flex; justify-content: space-between; color: var(--case-muted); font-size: .78rem; margin-top: 1.25rem; }
+.chart-values > div { display: grid; grid-template-columns: 1fr auto; column-gap: .65rem; position: relative; padding: .55rem 0 1.7rem; }
+.chart-values dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart-track { position: absolute; inset: auto 0 .3rem; height: 1.15rem; background: var(--case-panel); }
+.chart-track span { display: block; height: 100%; background: var(--case-teal); }
+.chart-values > div + div .chart-track span { background: repeating-linear-gradient(135deg, var(--case-panel) 0 5px, var(--case-teal) 5px 8px); border: 1px solid var(--case-teal); }
+.chart-gap { color: var(--case-teal); font-weight: 650; }
+.ethics-note { color: var(--case-muted); }
+.ethics-simulator { margin-top: 1.25rem; }
+.ethics-queue { margin-top: 1.25rem; border-top: 1px solid var(--case-rule); }
+.ethics-queue li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .75rem; align-items: center; padding: .8rem .65rem; border-bottom: 1px solid var(--case-rule); }
+.ethics-queue li:first-child { background: var(--case-panel); }
+.ethics-queue p { color: var(--case-muted); font-size: .875rem; }
+.ethics-queue li > div:last-child { text-align: end; }
+.queue-rank { font-family: Georgia, serif; font-size: 1.55rem; color: var(--case-teal); text-align: center; }
+.ethics-result { margin-top: .9rem; min-height: 3.2em; }
+.ethics-issue { padding: 1.25rem 0 1.25rem 1rem; border-left: 3px solid var(--case-teal); }
+.ethics-issue + .ethics-issue { border-top: 1px solid var(--case-rule); margin-top: 1rem; }
+.ethics-issue:nth-of-type(2) { border-left-style: dashed; }
+.ethics-issue:nth-of-type(3) { border-left: 4px double var(--case-teal); }
+.ethics-issue h3 span { color: var(--case-teal); font: 400 .85rem var(--font-mono); margin-right: .35rem; }
+.ethics-issue dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1.5rem; margin-top: .8rem; }
+.ethics-issue .ethics-technical { grid-column: 1 / -1; }
+.ethics-pipeline { counter-reset: stage; margin-top: 1.2rem; max-width: 48rem; }
+.ethics-pipeline li { counter-increment: stage; position: relative; padding-left: 2.9rem; }
+.ethics-pipeline li:not(:last-child) { padding-bottom: .65rem; }
+.ethics-pipeline li:not(:last-child)::after { content: "↓" / ""; position: absolute; bottom: -.5rem; left: .75rem; color: var(--case-teal); }
+.ethics-pipeline li::before { content: counter(stage, decimal-leading-zero) / ""; position: absolute; top: .8rem; left: .2rem; color: var(--case-teal); font: .9rem var(--font-mono); }
+.ethics-pipeline details { background: var(--case-panel); }
+.ethics-pipeline summary { padding: .65rem .9rem; min-height: 44px; font-weight: 650; cursor: pointer; }
+.ethics-pipeline details p { padding: 0 .9rem 1rem; }
+.ethics-reflection { border-top: 3px solid var(--case-teal); }
+.ethics-competencies { display: flex; flex-wrap: wrap; gap: .55rem; }
+.ethics-competencies li { border: 1px solid var(--case-rule); padding: .25rem .65rem; }
+.ethics-sources { padding-left: 1.4rem; list-style: decimal; overflow-wrap: anywhere; }
+.ethics-sources li { margin-bottom: .8rem; }
+.ethics-other ol { columns: 2; }
+.ethics-other li { break-inside: avoid; }
+.ethics-section > h3:not(:first-child) { margin-top: 1.25rem; }
+.ethics .artifact-spec { color: var(--case-ink); --muted-text: var(--case-muted); --line: var(--case-rule); }
+@media (max-width: 680px) {
+  .ethics-hero, .ethics-issue dl { grid-template-columns: 1fr; }
+  .ethics-illustration { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: .85rem; padding-block: .55rem; }
+  .ethics-illustration svg { max-height: 6.5rem; }
+  .ethics-flow { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ethics-flow li:not(:last-child)::after { content: "↓" / ""; inset: auto auto -1.5rem .9rem; }
+  .ethics-other ol { columns: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chart-track span { animation: ethics-bar-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes ethics-bar-reveal { from { opacity: .72; } to { opacity: 1; } }

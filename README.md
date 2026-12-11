@@ -1,6 +1,6 @@
 # Vrund Patel Portfolio
 
-A static Next.js App Router portfolio for four AIML-500 artifacts. It uses TypeScript, Tailwind CSS, and shadcn/ui with Radix components. The ShadcnSpace block adaptations are covered by the [MIT license](docs/shadcnspace-LICENSE.txt).
+A static Next.js App Router portfolio for five AIML-500 artifacts. It uses TypeScript, Tailwind CSS, and shadcn/ui with Radix components. The ShadcnSpace block adaptations are covered by the [MIT license](docs/shadcnspace-LICENSE.txt).
 
 ## Build and preview
 
@@ -17,6 +17,7 @@ Open http://localhost:3000/vrund-portfolio/ for development. The build verifies 
 - Homepage — https://coder4421.github.io/vrund-portfolio/
 - Instructor link — https://coder4421.github.io/vrund-portfolio/artifact.html
 - Standalone Artifact 4 — https://coder4421.github.io/vrund-portfolio/data-challenge-scenarios.html
+- Featured Artifact 5 — https://coder4421.github.io/vrund-portfolio/healthcare-ai-ethics/
 - Wallet and ENS preview — https://coder4421.github.io/vrund-portfolio/experiments/
 
 [The Pages workflow](.github/workflows/pages.yml) builds pull requests and deploys the `out/` export from `main`. In repository settings, the Pages publishing source is GitHub Actions.

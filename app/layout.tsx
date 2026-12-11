@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "AI Learning Artifacts | Vrund Patel", template: "%s | Vrund Patel" },
-  description: "Four AI learning artifacts by Vrund Patel, covering ScreenWise, model selection, key AI concepts, and data challenges.",
+  description: "Five AI learning artifacts by Vrund Patel, featuring a case study on racial bias in healthcare prediction algorithms.",
   icons: `${base}/favicon.svg`,
 };
 
