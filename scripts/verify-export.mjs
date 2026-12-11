@@ -30,7 +30,7 @@ assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\/#(artifac
 ]);
 const experiments = readFileSync("out/experiments/index.html", "utf8");
 const homepage = home.replaceAll("<!-- -->", "");
-assert.match(homepage, /id="home-title">AI Learning Artifacts<\/h1>.*?class="profile-title".*?id="completed-artifacts".*?id="about".*?id="audience-title">Target Audience<\/h2>/s);
+assert.match(homepage, /id="home-title">AI Learning Artifacts<\/h1>.*?class="profile-title".*?id="completed-artifacts".*?id="about".*?id="target-audience".*?id="audience">Target Audience<\/h2>/s);
 assert.doesNotMatch(home, /id="(?:architecture|playground-title)"/);
 assert.match(experiments, /id="architecture"/);
 assert.match(experiments, /id="playground-title"/);
@@ -132,6 +132,8 @@ const expectedDiagrams = ["ScreenWise request workflow", "From data to human ado
 assert.deepEqual(diagramTitles(home), expectedDiagrams);
 assert.deepEqual(diagramTitles(artifact), expectedDiagrams);
 assert.deepEqual(diagramTitles(scenarios), [expectedDiagrams[2]]);
+assert.doesNotMatch(home, /ml-vs-dl-infographic\.png/);
+assert.match(completed[1], /<dt>1-unit baseline<\/dt><dd>68\.8%<\/dd>.*?<dt>2-32-32-1 multilayer network<\/dt><dd>99\.8%<\/dd>/s);
 assert.match(completed[1], /two-spirals test, the simpler model scored 68\.8% accuracy and the multilayer network scored 99\.8%/);
 assert.match(artifact, /class="benchmark-caption".*?1-unit model scored 68\.8% accuracy.*?2–32–32–1 network scored 99\.8%/);
 assert.match(homepage, /href="mailto:[^"]+\?subject=Resume%20Request[^"]*"[^>]*>[^<]+@[^<]+<\/a>/);

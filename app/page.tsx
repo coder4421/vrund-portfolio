@@ -5,8 +5,10 @@ export default function Home() {
   return <main id="main-content" className="shell home" tabIndex={-1}>
     <Hero />
     <ArtifactIndex />
-    <About />
-    <TargetAudience />
+    <div className="portfolio-profile grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <About />
+      <TargetAudience />
+    </div>
     <WorkInProgress />
     <Contact />
   </main>;

@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <nav aria-label="Main navigation">
           <a href={artifactUrl}>Artifacts</a>
           <a href={`${base}/#about`}>About</a>
-          <a href={`${base}/#audience`}>Target Audience</a>
+          <a href={`${base}/#target-audience`}>Target Audience</a>
           <a href={contactUrl}>Contact</a>
         </nav>
       </header>

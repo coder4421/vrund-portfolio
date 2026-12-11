@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ConceptsDiagram, ScreenWiseDiagram, SplitDiagram } from "@/components/artifact-diagrams";
+import { ConceptsDiagram, ScreenWiseDiagram, SpiralsPreview, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, walletUrl } from "@/lib/portfolio";
@@ -59,8 +58,8 @@ export function About() {
 }
 
 export function TargetAudience() {
-  return <section id="audience" className="about-section" aria-labelledby="audience-title">
-    <h2 id="audience-title">Target Audience</h2>
+  return <section id="target-audience" className="about-section" aria-labelledby="audience">
+    <h2 id="audience">Target Audience</h2>
     <ul className="audience-list">
       <li><strong>AIML-500 instructors and classmates</strong> can review each artifact’s objective, process, evidence, and sources.</li>
       <li><strong>Healthcare IT hiring teams and engineering peers</strong> can see how I explain technical decisions and approach interoperability, data quality, and privacy in AI projects.</li>
@@ -71,13 +70,7 @@ export function TargetAudience() {
 export function ArtifactIndex() {
   const previews = [
     <ScreenWiseDiagram />,
-    <figure className="ml-preview">
-      <Image src={`${base}/ml-vs-dl-infographic.png`} width={1536} height={1024} alt="Crop of the feature engineering and neural layers infographic" />
-      <figcaption>
-        <div className="preview-pills"><span>2–32–32–1 · 99.8%</span><span>1-unit · 68.8%</span></div>
-        <p>On the two-spirals test, the simpler model scored 68.8% accuracy and the multilayer network scored 99.8%.</p>
-      </figcaption>
-    </figure>,
+    <SpiralsPreview />,
     <ConceptsDiagram />,
     <SplitDiagram />,
   ];
@@ -93,17 +86,18 @@ export function ArtifactIndex() {
       <CardContent>
         <figure className="target-comparison">
           <div className="target-pair" role="img" aria-label="Comparison of healthcare prediction targets" aria-describedby="cost-target clinical-target">
-            <div id="cost-target">
+            <div id="cost-target" className="diagram-risk">
               <strong>Cost-Proxy Target</strong>
               <p>Uses spending as a stand-in for need. Patients facing barriers to care may spend less and go unflagged despite high medical need.</p>
             </div>
-            <div id="clinical-target">
+            <div id="clinical-target" className="diagram-valid">
               <strong>Clinical-Need Target</strong>
               <p>Uses chronic illness burden and clinical indicators to prioritize patients by need and support more equitable care routing.</p>
             </div>
           </div>
           <figcaption>What the model predicts shapes who gets extra care.</figcaption>
         </figure>
+        <p className="mt-4">Examines how predicting healthcare spending can miss patients with high medical needs and how targeting clinical need can make care routing more equitable.</p>
       </CardContent>
       <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
     </Card>
@@ -138,7 +132,7 @@ export function Footer() {
   return <footer className="site-footer shell">
     <a className="wordmark" href={`${base}/`}><span aria-hidden="true">◈</span> Vrund Patel</a>
     <span>AI Learning Artifacts · AIML-500</span>
-    <a href={artifactUrl}>Artifact collection</a>
+    <a href={artifactUrl}>Artifacts</a>
     <a href={walletUrl}>Experiments</a>
     <a href={contactUrl}>Contact</a>
   </footer>;

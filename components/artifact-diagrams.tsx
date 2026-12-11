@@ -20,6 +20,20 @@ export function ScreenWiseDiagram() {
   </figure>;
 }
 
+export function SpiralsPreview() {
+  return <figure className="artifact-diagram spirals-preview">
+    <dl aria-label="Two-spirals accuracy comparison">
+      <div className="diagram-violet">
+        <dt>1-unit baseline</dt><dd>68.8%</dd>
+      </div>
+      <div className="diagram-cyan">
+        <dt>2-32-32-1 multilayer network</dt><dd>99.8%</dd>
+      </div>
+    </dl>
+    <figcaption>On the two-spirals test, the simpler model scored 68.8% accuracy and the multilayer network scored 99.8%.</figcaption>
+  </figure>;
+}
+
 export function ConceptsDiagram() {
   return <figure className="artifact-diagram">
     <svg viewBox="0 0 320 160" role="img" aria-label="The slide deck follows four steps: data, model training, evaluation metrics, and human adoption.">
@@ -46,7 +60,7 @@ export function SplitDiagram() {
   return <figure className="artifact-diagram">
     <svg viewBox="0 0 320 166" role="img" aria-label="Row split: patient A appears in both training and testing, which can inflate accuracy. Cluster split: all records for patient A stay in training and all records for patient B are held out for testing on a new group.">
       <title>Row split and cluster split compared</title>
-      <g className="diagram-violet">
+      <g className="diagram-risk">
         <rect x="2" y="2" width="152" height="162" rx="10" />
         <text x="78" y="27">Row Split<tspan x="78" dy="19" className="diagram-secondary">Leakage risk</tspan></text>
         <text className="diagram-secondary" x="42" y="83">Train</text>
@@ -57,7 +71,7 @@ export function SplitDiagram() {
         <text x="114" y="117">A</text>
         <text className="diagram-secondary" x="78" y="151">Same patient</text>
       </g>
-      <g className="diagram-cyan">
+      <g className="diagram-valid">
         <rect x="166" y="2" width="152" height="162" rx="10" />
         <text x="242" y="27">Cluster Split<tspan x="242" dy="19" className="diagram-secondary">Realistic validation</tspan></text>
         <text className="diagram-secondary" x="206" y="83">Train</text>
