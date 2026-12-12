@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const jumps = [
-  ["artifact-1", "ScreenWise"], ["artifact-2", "ML vs. DL"], ["artifact-3", "Key Concepts"],
-  ["artifact-4", "Data Challenges"], ["artifact-5", "Healthcare AI Ethics"],
-];
+import { entries } from "@/lib/portfolio";
+
+const jumps = entries.map(({ id, short }) => [id, short]);
 
 function revealJumpLink(track: HTMLElement, link: HTMLAnchorElement) {
   if (track.scrollWidth <= track.clientWidth) return;

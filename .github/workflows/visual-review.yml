@@ -1,0 +1,44 @@
+name: Local export comparison
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Build original and candidate exports
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/original" d179f53d581e6033c3e56a6477826d65eb60cd3d
+          for version in before after; do
+            source_dir="$GITHUB_WORKSPACE"
+            if [[ "$version" == before ]]; then source_dir="$RUNNER_TEMP/original"; fi
+            (cd "$source_dir" && npm ci && npm run typecheck && npm run lint && npm run build)
+            mkdir "$RUNNER_TEMP/$version"
+            mv "$source_dir/out" "$RUNNER_TEMP/$version/vrund-portfolio"
+          done
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts playwright-core@1.58.2 axe-core@4.14.1 lighthouse@13.8.0
+      - name: Compare screenshots, interactions, axe and three Lighthouse runs per profile
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export CHROME_PATH="$(which google-chrome)"
+          python3 -m http.server 8774 --bind 127.0.0.1 --directory "$RUNNER_TEMP/before" > /dev/null 2>&1 &
+          python3 -m http.server 8775 --bind 127.0.0.1 --directory "$RUNNER_TEMP/after" > /dev/null 2>&1 &
+          mkdir reports
+          failed=0
+          node scripts/browser-check.mjs || failed=1
+          bash scripts/measure.sh || failed=1
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: portfolio-review
+          path: reports/
+          retention-days: 7

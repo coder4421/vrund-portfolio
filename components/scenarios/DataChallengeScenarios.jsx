@@ -1,69 +1,8 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import { ScenarioNav, SplitDemo } from './controls';
 import { SplitDiagram } from '@/components/artifact-diagrams';
 import './DataChallengeScenarios.css';
 
-import { artifactUrl as ARTIFACTS } from '@/lib/portfolio';
-
-const REVIEWS = [
-  { t: '\u201cLoved it!! \u2605\u2605\u2605\u2605\u2605\u201d', c: 'A' },
-  { t: '\u201cLoved it!! \u2605\u2605\u2605\u2605\u2605\u201d (repost)', c: 'A' },
-  { t: '\u201cBattery died in a day\u201d', c: 'B' },
-  { t: '\u201cbattery died in a day\u2026\u201d', c: 'B' },
-  { t: '\u201c\ud83d\ude0d\ud83d\ude0d\ud83d\ude0d\u201d', c: 'C' },
-  { t: '\u201cGreat value for money\u201d', c: 'D' },
-  { t: '\u201cTerrible. Never again.\u201d', c: 'E' },
-  { t: '\u201cTr\u00e8s d\u00e9\u00e7u, vraiment\u201d', c: 'F' },
-];
-
-// cls: 'leak' / 'safe' for duplicate-cluster reviews; singletons get the
-// default 'single dup' (dashed border, not a duplicate) — matches the
-// static page's data-challenge-scenarios.js exactly.
-function chip({ r, cls }) {
-  return (
-    <span key={r.t + r.c} className={'chip ' + (cls || 'single dup')}>
-      {r.t} · cluster {r.c}
-    </span>
-  );
-}
-
-const ROW_TRAIN = [
-  { r: REVIEWS[0], cls: 'leak' },
-  { r: REVIEWS[2], cls: 'leak' },
-  { r: REVIEWS[4] },
-  { r: REVIEWS[5] },
-  { r: REVIEWS[7] },
-];
-const ROW_TEST = [
-  { r: REVIEWS[1], cls: 'leak' },
-  { r: REVIEWS[3], cls: 'leak' },
-  { r: REVIEWS[6] },
-];
-const CLUSTER_TRAIN = [
-  { r: REVIEWS[0], cls: 'safe' },
-  { r: REVIEWS[1], cls: 'safe' },
-  { r: REVIEWS[2], cls: 'safe' },
-  { r: REVIEWS[3], cls: 'safe' },
-  { r: REVIEWS[5] },
-  { r: REVIEWS[7] },
-];
-const CLUSTER_TEST = [{ r: REVIEWS[4], cls: 'safe' }, { r: REVIEWS[6], cls: 'safe' }];
-
-const SPLITS = {
-  row: {
-    label: 'Shared Cluster Leakage',
-    train: ROW_TRAIN,
-    test: ROW_TEST,
-    takeaway: 'Clusters A and B appear in both sets. Seeing near-duplicates during training can make the test score look better than it is.',
-  },
-  cluster: {
-    label: 'Unseen Cluster Generalization',
-    train: CLUSTER_TRAIN,
-    test: CLUSTER_TEST,
-    takeaway: 'Each cluster stays in one set. The test set measures performance on unseen clusters, including the retained emoji-only review.',
-  },
-};
+import { artifactUrl as ARTIFACTS, entries, ethicsUrl } from '@/lib/portfolio';
 
 function Cite({ number, children }) {
   return <a href={'#scenario-ref-' + number}>{children}</a>;
@@ -72,75 +11,16 @@ function Cite({ number, children }) {
 /** @param {{ embedded?: boolean, artifactInformation?: import('react').ReactNode }} props */
 export default function DataChallengeScenarios({ embedded = false, artifactInformation }) {
   const infoTarget = embedded ? 'artifact-4-information' : 'artifact-info';
-  const [split, setSplit] = useState('row');
-  const [active, setActive] = useState('');
-  const [theme, setTheme] = useState('dark');
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('scenario-theme');
-      if (saved === 'light' || saved === 'dark') setTheme(saved);
-    } catch {
-      // The toggle still works when storage is unavailable.
-    }
-  }, []);
-
-  function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    try {
-      window.localStorage.setItem('scenario-theme', nextTheme);
-    } catch {
-      // The toggle still works when storage is unavailable.
-    }
-  }
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: '-30% 0px -60% 0px' }
-    );
-    ['s1', 's2', 's3', infoTarget, 'references'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, [infoTarget]);
-
-  const navLink = (id, num, label) => (
-    <a
-      href={'#' + id}
-      data-target={id}
-      aria-current={active === id ? 'location' : undefined}
-    >
-      <span>{num}</span> {label}
-    </a>
-  );
-
-  const Content = embedded ? 'div' : 'main';
   const Headline = embedded ? 'h3' : 'h1';
   const ReadingHeading = embedded ? 'h3' : 'h2';
 
   return (
-    <div className="dcs" data-theme={theme}>
+    <div className="dcs">
       <a className="skip-link" href="#scenario-content">Skip to scenarios</a>
       <div className="wrap">
         <div className="portbar">
           <a className="backlink" href={ARTIFACTS}>← All artifacts</a>
           <span className="who"><strong>Vrund Patel</strong> · AIML-500 — Fall 2026</span>
-          <button
-            className="backlink theme-toggle"
-            type="button"
-            aria-pressed={theme === "light"}
-            onClick={toggleTheme}
-          >
-            Light theme
-          </button>
         </div>
 
         <header className="hero-panel">
@@ -169,42 +49,22 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
             <a href={ARTIFACTS}>View all artifacts <span aria-hidden="true">→</span></a>
           </div>
           <div className="ctx-grid">
-            <a className="ctx-card" href={ARTIFACTS + '#artifact-1'}>
-              <span className="n">Artifact 1</span>
-              <h3>ScreenWise Family Companion</h3>
-              <p>Two chatbot modes for children and parents, with a documented offline-game test.</p>
-            </a>
-            <a className="ctx-card" href={ARTIFACTS + '#artifact-2'}>
-              <span className="n">Artifact 2</span>
-              <h3>Machine Learning vs. Deep Learning</h3>
-              <p>Compare the data, features, and model tradeoffs across two applications.</p>
-            </a>
-            <a className="ctx-card" href={ARTIFACTS + '#artifact-3'}>
-              <span className="n">Artifact 3</span>
-              <h3>Key Concepts in AI &amp; Machine Learning</h3>
-              <p>Eleven slides on neural networks, AI ethics, communication, and leading change.</p>
-            </a>
-            <div className="ctx-card current" aria-current="page">
-              <span className="n">Artifact 4</span>
-              <h3>Data Challenge Scenarios</h3>
-              <p>Data quality, bias &amp; responsible scaling, and privacy in collaborative learning.</p>
-              <div className="here">You’re reading this one ↓</div>
-            </div>
+            {entries.map(({ id, title, description }, index) => (
+              <a className="ctx-card" key={id} href={id === 'artifact-5' ? ethicsUrl : ARTIFACTS + '#' + id}
+                aria-current={id === 'artifact-4' ? 'page' : undefined}>
+                <span className="n">Artifact 0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                {id === 'artifact-4' && <span className="here">Current project</span>}
+              </a>
+            ))}
           </div>
         </div>}
       </div>
 
-      <nav className="scenav" aria-label="Scenarios">
-        <div className="wrap"><div className="scenav-inner" id="scenav">
-          {navLink('s1', '01', 'Data Quality')}
-          {navLink('s2', '02', 'Bias & Scaling')}
-          {navLink('s3', '03', 'Privacy & Hospitals')}
-          {navLink(infoTarget, '§', 'Artifact Info')}
-          {navLink('references', '§', 'References')}
-        </div></div>
-      </nav>
+      <ScenarioNav infoTarget={infoTarget} />
 
-      <Content className="wrap" id="scenario-content" tabIndex={-1}>
+      <div className="wrap" id="scenario-content" tabIndex={-1}>
         <SplitDiagram />
 
         <section className="card artifact-reading-notes">
@@ -231,6 +91,11 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
           </div>
 
           <div className="prompt"><strong>The setup</strong><p>A review dataset needs checking before any training: similarities and near-duplicates, missing data, and label quality — especially labels that come partly from star ratings rather than from what the review actually says.</p></div>
+          <dl className="decision">
+            <div><dt>Diagnosis</dt><dd>Repeated reviews can leak across the train and test sets.</dd></div>
+            <div><dt>Response</dt><dd>Group related reviews before splitting.</dd></div>
+            <div><dt>Expected outcome</dt><dd>No duplicate cluster should appear in both sets.</dd></div>
+          </dl>
 
           <div className="grid3">
             <article className="card"><span className="label">1 · Audit the labels</span><h3>Blind human annotation</h3><p>Test star labels against annotators who <strong>cannot see the stars</strong>. If they could, they’d just copy them — and you’d learn nothing about whether the labels are trustworthy.</p></article>
@@ -238,28 +103,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
             <article className="card"><span className="label">3 · Don’t erase people</span><h3>Tag, don’t delete</h3><ul><li>Keep a raw view <em>and</em> a cleaned view</li><li>Preserve emoji as tokens / features</li><li>Detect language → multilingual annotation &amp; models</li><li>Flag spam separately from “unusual”</li><li>Stratify the audit: emoji-only, non-English, short, oddly formatted</li></ul></article>
           </div>
 
-          <div className="demo" role="region" aria-label="Interactive: row split versus cluster split">
-            <div className="demo-head">
-              <div><h3>Try it: why the split matters</h3><p>Same reviews, two ways to split. Toggle to see what leaks into the test set.</p></div>
-              <div className="toggle" role="group" aria-label="Split method">
-                <button type="button" aria-pressed={split === 'row'} onClick={() => setSplit('row')}>By Row</button>
-                <button type="button" aria-pressed={split === 'cluster'} onClick={() => setSplit('cluster')}>By Cluster</button>
-              </div>
-            </div>
-            <p className="sr-only" role="status">{SPLITS[split].label}</p>
-            <div className="split-states">
-              {Object.entries(SPLITS).map(([mode, state]) => (
-                <div className="split-state" key={mode} aria-hidden={split !== mode}>
-                  <p className="split-status" data-split={mode} aria-hidden="true">{state.label}</p>
-                  <div className="splitviz">
-                    <div className="splitbox"><h4>Train</h4><div className="chips">{state.train.map(chip)}</div></div>
-                    <div className="splitbox"><h4>Test</h4><div className="chips">{state.test.map(chip)}</div></div>
-                  </div>
-                  <p className="demo-foot">{state.takeaway}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <SplitDemo />
 
           <figure className="quote"><div className="quote-mark" aria-hidden="true">“</div><div><blockquote>If the conclusion changes a lot when you exclude those reviews, that’s a finding — not a cleaning detail.</blockquote><figcaption>Run the star-vs-human comparison with <em>and</em> without exclusions, and report inclusion / exclusion rates (<Cite number={4}>Gebru et al., 2021</Cite>). Sensitivity is evidence.</figcaption></div></figure>
         </section>
@@ -275,6 +119,11 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
           </div>
 
           <div className="prompt"><strong>The trap</strong><p>“Hired in the past” sounds like a label for talent. It isn’t. The old held-out test can’t reveal the problem — it contains no new-country examples, and it shares the old feature semantics, base rates, and decisions.</p></div>
+          <dl className="decision">
+            <div><dt>Diagnosis</dt><dd>Historical hiring choices can encode bias that differs by location.</dd></div>
+            <div><dt>Response</dt><dd>Run a local pilot with human review.</dd></div>
+            <div><dt>Expected outcome</dt><dd>Expand only if local error rates and appeals meet the agreed safeguards.</dd></div>
+          </dl>
 
           <figure className="quote"><div className="quote-mark" aria-hidden="true">“</div><div><blockquote>“Hired in the past” measures past gatekeeping, not talent or future job performance.</blockquote><figcaption>A model trained to reproduce those decisions learns the gate, not the job.</figcaption></div></figure>
 
@@ -305,6 +154,11 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
           </div>
 
           <div className="prompt"><strong>The proposal</strong><p><strong>A federated learning consortium</strong> — common data model, local preprocessing, secure aggregation, and formal governance. Not a central data lake. Not a naive “just share the weights” arrangement (<Cite number={5}>McMahan et al., 2017</Cite>).</p></div>
+          <dl className="decision">
+            <div><dt>Diagnosis</dt><dd>Sharing model updates can still reveal sensitive information.</dd></div>
+            <div><dt>Response</dt><dd>Limit what each site sends and audit the combined updates.</dd></div>
+            <div><dt>Expected outcome</dt><dd>Check privacy protections and clinical performance at every hospital before use.</dd></div>
+          </dl>
 
           <figure className="fed">
             <p className="fed-hint" id="fed-hint">Scroll horizontally to read the full diagram.</p>
@@ -312,19 +166,19 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
               <svg viewBox="0 0 900 300" role="img" aria-label="Diagram: Riverbend and Lakeside each train locally; only protected model updates go to secure aggregation; raw records stay local and the shared model returns to both hospitals.">
                 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".6" /></marker></defs>
                 <rect x="20" y="60" width="250" height="150" rx="16" fill="var(--c3-bg)" stroke="var(--c3-line)" />
-                <text x="145" y="92" textAnchor="middle" fontFamily="Archivo,sans-serif" fontWeight="800" fontSize="16" fill="var(--ink)">Riverbend Hospital</text>
-                <text x="145" y="116" textAnchor="middle" fontFamily="IBM Plex Mono,monospace" fontSize="11" fill="var(--muted)">LOCAL DATA · LOCAL TRAINING</text>
+                <text x="145" y="92" textAnchor="middle" fontWeight="700" fontSize="16" fill="var(--ink)">Riverbend Hospital</text>
+                <text x="145" y="116" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11" fill="var(--muted)">LOCAL DATA · LOCAL TRAINING</text>
                 <rect x="45" y="132" width="200" height="34" rx="8" fill="var(--surface)" stroke="var(--line)" />
                 <text x="145" y="154" textAnchor="middle" fontSize="12.5" fill="var(--ink)">🔒 Raw records stay here</text>
                 <text x="145" y="188" textAnchor="middle" fontSize="12" fill="var(--muted)">Own locked holdout for testing</text>
                 <rect x="630" y="60" width="250" height="150" rx="16" fill="var(--c1-bg)" stroke="var(--c1-line)" />
-                <text x="755" y="92" textAnchor="middle" fontFamily="Archivo,sans-serif" fontWeight="800" fontSize="16" fill="var(--ink)">Lakeside Medical Center</text>
-                <text x="755" y="116" textAnchor="middle" fontFamily="IBM Plex Mono,monospace" fontSize="11" fill="var(--muted)">LOCAL DATA · LOCAL TRAINING</text>
+                <text x="755" y="92" textAnchor="middle" fontWeight="700" fontSize="16" fill="var(--ink)">Lakeside Medical Center</text>
+                <text x="755" y="116" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11" fill="var(--muted)">LOCAL DATA · LOCAL TRAINING</text>
                 <rect x="655" y="132" width="200" height="34" rx="8" fill="var(--surface)" stroke="var(--line)" />
                 <text x="755" y="154" textAnchor="middle" fontSize="12.5" fill="var(--ink)">🔒 Raw records stay here</text>
                 <text x="755" y="188" textAnchor="middle" fontSize="12" fill="var(--muted)">Own locked holdout for testing</text>
                 <rect x="345" y="78" width="210" height="114" rx="16" fill="var(--ink)" />
-                <text x="450" y="110" textAnchor="middle" fontFamily="Archivo,sans-serif" fontWeight="800" fontSize="15" fill="var(--bg)">Secure Aggregation</text>
+                <text x="450" y="110" textAnchor="middle" fontWeight="700" fontSize="15" fill="var(--bg)">Secure Aggregation</text>
                 <text x="450" y="132" textAnchor="middle" fontSize="12" fill="var(--bg)" opacity=".8">+ Differential Privacy [3]</text>
                 <text x="450" y="152" textAnchor="middle" fontSize="12" fill="var(--bg)" opacity=".8">Common data model</text>
                 <text x="450" y="172" textAnchor="middle" fontSize="12" fill="var(--bg)" opacity=".8">Formal governance</text>
@@ -334,9 +188,9 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
                   <path d="M338 160 L270 160" stroke="currentColor" strokeWidth="2" markerEnd="url(#arr)" opacity=".35" strokeDasharray="5 4" />
                   <path d="M623 160 L562 160" stroke="currentColor" strokeWidth="2" markerEnd="url(#arr)" opacity=".35" strokeDasharray="5 4" />
                 </g>
-                <text x="304" y="108" textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono,monospace" fill="var(--muted)">Updates</text>
-                <text x="592" y="108" textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono,monospace" fill="var(--muted)">Updates</text>
-                <text x="450" y="248" textAnchor="middle" fontSize="13" fontStyle="italic" fontFamily="Newsreader,serif" fill="var(--muted)">No central data lake. No raw-record transfer.</text>
+                <text x="304" y="108" textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="var(--muted)">Updates</text>
+                <text x="592" y="108" textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="var(--muted)">Updates</text>
+                <text x="450" y="248" textAnchor="middle" fontSize="13" fontStyle="italic" fill="var(--muted)">No central data lake. No raw-record transfer.</text>
                 <text x="450" y="272" textAnchor="middle" fontSize="12" fill="var(--muted)">Shared global model returns to each site — then must prove itself at each site.</text>
               </svg>
             </div>
@@ -402,7 +256,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
           <p><strong style={{ color: 'var(--ink)' }}>Vrund Patel</strong> — AIML-500, Fall 2026 · Artifact 4 of the professional portfolio · <a href={ARTIFACTS}>Back to all artifacts</a></p>
           <p>This page presents an AI-generated practice summary of a guided exercise. It documents the reasoning from that conversation.</p>
         </footer>
-      </Content>
+      </div>
     </div>
   );
 }

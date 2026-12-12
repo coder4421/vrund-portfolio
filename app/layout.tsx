@@ -1,3 +1,4 @@
+import { Theme, themeScript } from "@/components/theme";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/blocks/portfolio";
@@ -13,18 +14,29 @@ export const metadata: Metadata = {
   icons: `${base}/favicon.svg`,
 };
 
+const navigation = <nav aria-label="Main navigation">
+  <a href={`${base}/#completed-artifacts`}>Projects</a>
+  <a href={`${base}/#expertise`}>Expertise</a>
+  <a href={`${base}/#about`}>About</a>
+  <a href={artifactUrl}>Academic portfolio</a>
+  <a href={contactUrl}>Contact</a>
+</nav>;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" className="dark">
+  return <html lang="en" suppressHydrationWarning>
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+    </head>
     <body>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header shell">
         <a className="wordmark" href={`${base}/`}><span aria-hidden="true">◈</span> Vrund Patel</a>
-        <nav aria-label="Main navigation">
-          <a href={artifactUrl}>Artifacts</a>
-          <a href={`${base}/#about`}>About</a>
-          <a href={`${base}/#target-audience`}>Target Audience</a>
-          <a href={contactUrl}>Contact</a>
-        </nav>
+        {navigation}
+        <Theme />
+        <details className="mobile-menu">
+          <summary>Menu</summary>
+          {navigation}
+        </details>
       </header>
       {children}
       <Footer />

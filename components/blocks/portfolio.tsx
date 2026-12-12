@@ -1,32 +1,34 @@
 import { ConceptsDiagram, ScreenWiseDiagram, SpiralsPreview, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, walletUrl } from "@/lib/portfolio";
+import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, scenarioUrl, walletUrl } from "@/lib/portfolio";
 
 // Adapted from the MIT-licensed ShadcnSpace hero-01, about-us-section-01,
 // feature-01, cta-01, footer-01, and team-01 layouts.
 export function Hero() {
   return <section className="hero-grid" aria-labelledby="home-title">
     <div className="hero-copy">
-      <p className="eyebrow">AIML-500 · Fall 2026</p>
-      <h1 id="home-title">AI Learning Artifacts</h1>
-      <p>Five AIML-500 projects by Vrund Patel on building with AI, evaluating models, and deciding when to trust them.</p>
+      <p className="eyebrow">Vrund Patel</p>
+      <h1 id="home-title">Healthcare software.<br />Connected systems.<br /><span>Responsible AI.</span></h1>
+    </div>
+    <div className="hero-intro">
+      <p>I’m a Java full-stack developer focused on healthcare IT. I work with Spring Boot and FHIR APIs to connect systems, and I study how machine learning shapes decisions about patient care.</p>
       <div className="hero-actions">
-        <Button asChild><a href={ethicsUrl}>Read the featured case study</a></Button>
-        <Button asChild variant="outline"><a href="#completed-artifacts">Browse artifacts</a></Button>
+        <Button asChild><a href="#completed-artifacts">Explore projects ↓</a></Button>
+        <a href={artifactUrl}>Academic portfolio →</a>
       </div>
     </div>
-    <Card className="glass identity-card">
-      <CardHeader>
-        <div className="identity-person">
-          <span className="identity-avatar" aria-hidden="true">VP</span>
-          <h2 className="profile-title">Java full-stack development and responsible AI</h2>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <p className="profile-copy">I bring an integration developer’s perspective to AI. I look at how data moves between systems, what can go wrong, and what teams need to test before relying on a model.</p>
-      </CardContent>
-    </Card>
+  </section>;
+}
+
+export function Expertise() {
+  return <section id="expertise" className="about-section" aria-labelledby="expertise-title">
+    <h2 id="expertise-title">How I approach engineering</h2>
+    <dl>
+      <div><dt>Trace the data</dt><dd>FHIR gives systems a common format. I still need to check what a code means at each hospital. <a href={`${ethicsUrl}#responsible-architecture`}>Proposed Spring Boot and FHIR workflow</a></dd></div>
+      <div><dt>Test the assumptions</dt><dd>Two versions of one review can end up in training and testing. <a href={`${scenarioUrl}#s1`}>Compare two ways to split the data</a></dd></div>
+      <div><dt>Keep decisions accountable</dt><dd>Before trusting a score, I ask who might be missed and who can review the decision. <a href={`${ethicsUrl}#ethics-issues`}>Explore the ethical issues</a></dd></div>
+    </dl>
   </section>;
 }
 
@@ -75,43 +77,36 @@ export function ArtifactIndex() {
     <SplitDiagram key="data-challenges" />,
   ];
   return <section id="completed-artifacts" aria-labelledby="work-title">
-    <h2 id="work-title">Completed artifacts</h2>
-    <ProofStrip />
-    <p className="course-order"><a href={artifactUrl}>View artifacts in course order (01–05)</a></p>
-    <Card className="glass work-card featured-artifact">
-      <CardHeader>
-        <div className="work-meta">Featured Spotlight · Artifact 05</div>
-        <h3 className="work-title"><a href={ethicsUrl}>When AI Gets Healthcare Wrong</a></h3>
-      </CardHeader>
-      <CardContent>
-        <figure className="target-comparison">
-          <div className="target-pair" role="img" aria-label="Comparison of healthcare prediction targets" aria-describedby="cost-target clinical-target">
-            <div id="cost-target" className="diagram-risk">
-              <strong>Cost-Proxy Target</strong>
-              <p>Uses spending as a stand-in for need. Patients facing barriers to care may spend less and go unflagged despite high medical need.</p>
-            </div>
-            <div id="clinical-target" className="diagram-valid">
-              <strong>Clinical-Need Target</strong>
-              <p>Uses chronic illness burden and clinical indicators to prioritize patients by need and support more equitable care routing.</p>
-            </div>
-          </div>
-          <figcaption>What the model predicts shapes who gets extra care.</figcaption>
-        </figure>
-        <p className="mt-4">Examines how predicting healthcare spending can miss patients with high medical needs and how targeting clinical need can make care routing more equitable.</p>
-      </CardContent>
-      <CardFooter><span>AIML-500 · AI Ethics Critical Thinking</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
-    </Card>
+    <div className="project-heading">
+      <h2 id="work-title">Selected projects</h2>
+      <a href={artifactUrl}>AIML-500 · All five in course order →</a>
+    </div>
+    <article className="work-card featured-artifact">
+      <div>
+        <p className="work-meta">05 / Featured case study · Healthcare AI ethics</p>
+        <h3 className="work-title"><a href={ethicsUrl}>Who gets the next call?</a></h3>
+        <p>A hospital can reach one more patient. Ranking people by expected spending can put someone with greater medical need last. See how changing the prediction target changes the queue.</p>
+        <span className="work-arrow" aria-hidden="true">Read the study and try the simulator →</span>
+      </div>
+      <figure className="target-comparison">
+        <figcaption>First in line · Synthetic example</figcaption>
+        <dl>
+          <div><dt>By expected spending</dt><dd>Patient A <span>$9,000</span></dd></div>
+          <div><dt>By medical need</dt><dd>Patient B <span>90/100</span></dd></div>
+        </dl>
+      </figure>
+    </article>
     <div className="work-grid">
-      {entries.map((entry, index) => {
+      {entries.slice(0, 4).map((entry, index) => {
         const number = String(index + 1).padStart(2, "0");
-        return <Card key={entry.title} className="glass work-card">
+        return <Card key={entry.id} className="glass work-card">
           <CardHeader>
-            <div className="work-meta">Artifact {number}</div>
+            <div className="work-meta">{number} / {entry.category}</div>
             <div className="work-preview">{previews[index]}</div>
-            <h3 className="work-title"><a href={`${artifactUrl}#artifact-${index + 1}`}>{entry.title}</a></h3>
+            <h3 className="work-title"><a href={`${artifactUrl}#${entry.id}`}>{entry.title}</a></h3>
           </CardHeader>
           <CardContent><p>{entry.description}</p></CardContent>
-          <CardFooter><span>AIML-500 · {entry.category}</span><span className="work-arrow" aria-hidden="true">View artifact →</span></CardFooter>
+          <CardFooter><span className="work-arrow" aria-hidden="true">{index === 0 ? "Explore the team prototype" : "Explore project"} →</span></CardFooter>
         </Card>;
       })}
     </div>

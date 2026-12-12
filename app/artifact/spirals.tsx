@@ -18,8 +18,8 @@ export function NeuronAndSpirals() {
       </figure>
       <figure>
         <svg viewBox="0 0 200 200" role="img" aria-label="Illustration of two intertwined spiral classes">
-          <polyline points={spiral} fill="none" stroke="#b69bff" strokeWidth="4" />
-          <polyline points={spiral} fill="none" stroke="#6ce8f4" strokeWidth="4" transform="rotate(180 100 100)" />
+          <polyline points={spiral} fill="none" stroke="var(--secondary-ink)" strokeWidth="4" />
+          <polyline points={spiral} fill="none" stroke="var(--accent-link)" strokeWidth="4" transform="rotate(180 100 100)" />
         </svg>
         <figcaption>The two spirals interleave. A straight line can’t separate them.</figcaption>
       </figure>

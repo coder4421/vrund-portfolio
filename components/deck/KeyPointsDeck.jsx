@@ -13,12 +13,12 @@ import fitDangerImg from "./diagrams/fit_danger.png";
 import overlapImg from "./diagrams/overlap.png";
 import audienceImg from "./diagrams/audience.png";
 
-const BLUE = "#5B8DEF";
-const TEAL = "#2EC4B6";
-const AMBER = "#F4A259";
-const RED = "#E4572E";
-const GREEN = "#4CAF7D";
-const PURPLE = "#9B7EDE";
+const BLUE = "var(--secondary-ink)";
+const TEAL = "var(--accent-link)";
+const AMBER = "var(--foreground)";
+const RED = "var(--risk)";
+const GREEN = "var(--accent-link)";
+const PURPLE = "var(--secondary-ink)";
 
 const SLIDES = [
   {
@@ -234,6 +234,7 @@ export default function KeyPointsDeck({ initialSlide = 0 }) {
 
   return (
     <div
+      id="deck"
       ref={deck}
       className="kpd"
       tabIndex={0}

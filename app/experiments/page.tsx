@@ -16,7 +16,7 @@ export const metadata = {
 const layers = [
   ["Content", "Five completed artifacts with eleven required fields each."],
   ["Components", "shadcn/ui and Radix for tabs and accordions."],
-  ["Theme", "Tailwind CSS and a violet–cyan glass design."],
+  ["Theme", "Shared colors for light, dark, and system themes."],
   ["Framework", "Next.js App Router and TypeScript static export."],
   ["Hosting", "GitHub Pages with a direct instructor link."],
 ];

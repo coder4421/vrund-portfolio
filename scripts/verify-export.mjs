@@ -18,30 +18,32 @@ assert.match(artifact, /src="\/vrund-portfolio\/ml-vs-dl-infographic\.png"/);
 assert.match(artifact, /srcset="\/vrund-portfolio\/ml-vs-dl-infographic\.webp"/);
 assert.ok(existsSync("out/ml-vs-dl-infographic.webp"), "Optimized infographic is missing from the export");
 assert.ok(existsSync("out/ml-vs-dl-infographic.png"), "Original infographic download is missing from the export");
-assert.match(artifact, /Selected milestones, 2022–2024\./);
-assert.match(artifact, /<details class="glass archive"><summary>AI notes archive/);
+assert.match(artifact, /id="ai-notes"[^>]*>\s*<details[^>]*><summary>.+?<\/summary>.*?class="archive-content".*?<h2>/s);
 assert.doesNotMatch(artifact, /ml-vs-dl-preview\.jpg/);
-assert.match(artifact, /id="screenwise-title">ScreenWise Family Companion case study<\/h2>/);
-const designNotes = artifact.match(/<h3>Design process notes<\/h3><details[^>]*>([\s\S]*?)<\/details>/);
-assert.ok(designNotes, "ScreenWise design notes need a level-three heading and a disclosure");
-assert.deepEqual([...designNotes[1].matchAll(/<h([1-6])>([^<]+)<\/h\1>/g)].map(([, level, title]) => [level, title]), [
-  ["4", "Empathize"], ["4", "Define"], ["4", "Ideate"], ["4", "Prototype"], ["4", "Test"],
-]);
+assert.match(artifact, /<h2 id="screenwise-title">[^<]+<\/h2>/);
+const team = artifact.match(/class="team-strip glass"[^>]*>.*?<ul>(.*?)<\/ul>/s);
+assert.deepEqual([...team[1].matchAll(/<\/span>([^<]+)<\/li>/g)].map(match => match[1]),
+  ["Vrund", "Raghvendra", "Mitang", "Vincent"]);
+const designNotes = artifact.match(/<h3>[^<]+<\/h3>\s*<details class="artifact-more"><summary>[^<]+<\/summary>(.*?)<\/details>/s);
+assert.ok(designNotes, "ScreenWise design notes need a heading and disclosure");
+assert.equal((designNotes[1].match(/<h4>[^<]+<\/h4>/g) ?? []).length, 5);
 assert.match(home, /href="\/vrund-portfolio\/artifact\/"/);
 assert.deepEqual([...home.matchAll(/href="\/vrund-portfolio\/artifact\/#(artifact-\d+)"/g)].map(match => match[1]), [
   "artifact-1", "artifact-2", "artifact-3", "artifact-4",
 ]);
 const experiments = readFileSync("out/experiments/index.html", "utf8");
 const homepage = home.replaceAll("<!-- -->", "");
-assert.match(homepage, /id="home-title">AI Learning Artifacts<\/h1>.*?class="profile-title".*?id="completed-artifacts".*?id="about".*?id="target-audience".*?id="audience">Target Audience<\/h2>/s);
+assert.match(homepage, /<h1 id="home-title">[^<]+/);
+for (const id of ["completed-artifacts", "expertise", "about", "target-audience", "audience", "contact"]) {
+  assert.ok(homepage.includes(`id="${id}"`), `Missing homepage section ${id}`);
+}
 assert.doesNotMatch(home, /id="(?:architecture|playground-title)"/);
 assert.match(experiments, /id="architecture"/);
 assert.match(experiments, /id="playground-title"/);
 const completed = homepage.match(/id="completed-artifacts"[^>]*>(.*?)<\/section>/s);
 const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
 assert.ok(completed && planned);
-assert.doesNotMatch(completed[1], /Change Leadership Plan|Email Spam Classifier/);
-assert.match(planned[1], /Change Leadership Plan.*?clinical AI adoption.*?Email Spam Classifier.*?neural text classifier/s);
+assert.equal((planned[1].match(/<li>/g) ?? []).length, 2);
 assert.doesNotMatch(planned[1], /<a\s/);
 for (const page of [home, artifact, scenarios]) {
   assert.doesNotMatch(page, /Wallet preview|ENS preview|vrund\.eth/);
@@ -66,13 +68,14 @@ for (const [, block] of [...collectionFields, ...standaloneFields]) {
 }
 assert.equal(standaloneFields[0][1].replace(/>\s+</g, "><"), collectionFields[3][1].replace(/>\s+</g, "><"));
 for (const [page, count] of [[artifact, 4], [scenarios, 1]]) {
-  for (const heading of ["Evidence and limitations", "Healthcare IT &amp; Backend Engineering Connection"]) {
-    assert.equal([...page.matchAll(new RegExp(`<h[23]>${heading}</h[23]>`, "g"))].length, count);
-  }
+  const notes = [...page.matchAll(/<section class="card artifact-reading-notes">\s*<h([23])>[^<]+<\/h\1>\s*<(?:p|ul)>/g)];
+  assert.equal(notes.length, count * 2);
+
 }
 assert.equal((artifact.match(/aria-label="Go to slide \d+"/g) ?? []).length, 11);
 for (const page of [artifact, scenarios]) {
-  assert.match(page, /role="status">Shared Cluster Leakage/);
+  assert.doesNotMatch(page, /Newsreader|IBM Plex Mono|Archivo,sans-serif/);
+  assert.match(page, /role="status">[^<]+<\/p>/);
   assert.deepEqual([...page.matchAll(/<h2 id="scenario-([1-3])"/g)].map(match => match[1]), ["1", "2", "3"]);
   assert.deepEqual([...page.matchAll(/href="#scenario-ref-(\d+)"/g)].map(match => Number(match[1])).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   for (let citation = 1; citation <= 9; citation++) {
@@ -93,6 +96,9 @@ const pages = new Map([
 const origin = "https://coder4421.github.io";
 const base = "/vrund-portfolio";
 for (const [route, html] of pages) {
+  assert.equal((html.match(/<main id="main-content"/g) ?? []).length, 1, route);
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, route);
+  assert.match(html, /<select aria-label="Color theme"[^>]*>.*?value="system".*?value="light".*?value="dark"/s);
   assert.ok(html.includes(`rel="canonical" href="${origin}${route}"`), `Incorrect canonical URL on ${route}`);
   for (const property of ["title", "description", "type"]) {
     assert.ok(html.includes(`property="og:${property}"`), `Missing Open Graph ${property} on ${route}`);
@@ -122,17 +128,29 @@ for (const [route, html] of pages) {
     assert.ok(destination.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `Missing anchor: ${href} on ${route}`);
   }
 }
+for (const file of readdirSync("out/_next/static", { recursive: true })) {
+  if (!file.endsWith(".css")) continue;
+  const css = readFileSync("out/_next/static/" + file, "utf8");
+  assert.doesNotMatch(css, /@media[^{]*var\(|Newsreader/);
+}
 const sitemap = readFileSync("out/sitemap.xml", "utf8");
 const robots = readFileSync("out/robots.txt", "utf8");
 for (const route of pages.keys()) assert.ok(sitemap.includes(`${origin}${route}`), `Missing sitemap URL ${route}`);
 assert.ok(robots.includes(`${base}/`), "Robots rules must allow the GitHub Pages base path");
 assert.ok(robots.includes(`${origin}${base}/sitemap.xml`), "Robots file must reference the exported sitemap");
-assert.match(homepage, /href="#completed-artifacts"[^>]*>Browse artifacts<\/a>/);
-assert.equal((homepage.match(/href="\/vrund-portfolio\/#contact">Contact<\/a>/g) ?? []).length, 2);
-assert.equal((completed[1].match(/View artifact →/g) ?? []).length, 5);
-assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/">When AI Gets Healthcare Wrong<\/a>/);
-assert.match(completed[1], /role="img" aria-label="Comparison of healthcare prediction targets"/);
-assert.match(homepage, /<button[^>]*>Copy email<\/button><span role="status" aria-live="polite">/);
+assert.match(homepage, /href="#completed-artifacts"/);
+const menus = [...homepage.matchAll(/<nav aria-label="Main navigation">(.*?)<\/nav>/gs)];
+assert.equal(menus.length, 2);
+assert.equal(menus[0][1], menus[1][1]);
+assert.match(menus[0][1], /href="\/vrund-portfolio\/#contact"/);
+assert.equal((completed[1].match(/<h3 class="work-title"><a href=/g) ?? []).length, 5);
+assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/"/);
+assert.match(completed[1], /<figure class="target-comparison">.*?synthetic/i);
+assert.match(homepage, /id="contact".*?<button[^>]*>.*?<span role="status" aria-live="polite">/s);
+assert.equal((scenarios.match(/class="ctx-card"/g) ?? []).length, 5);
+assert.match(scenarios, /class="ctx-card" href="\/vrund-portfolio\/healthcare-ai-ethics\/"/);
+const times = [...ethics.replaceAll("<!-- -->", "").matchAll(/class="(?:general|deep)-time">[^0-9]*(\d+)/g)].map(match => Number(match[1]));
+assert.ok(times.length === 2 && times[0] > 0 && times[1] > times[0], "Expected two increasing static reading times");
 assert.match(ethics, /Obermeyer et al\. \(2019\), Figure 1B/);
 assert.match(ethics.replaceAll("<!-- -->", ""), /17\.7%.*46\.5%.*28\.8 percentage points/s);
 assert.match(ethics, /rel="canonical" href="https:\/\/coder4421\.github\.io\/vrund-portfolio\/healthcare-ai-ethics\/"/);
@@ -144,14 +162,14 @@ assert.deepEqual(diagramTitles(artifact), expectedDiagrams);
 assert.deepEqual(diagramTitles(scenarios), [expectedDiagrams[2]]);
 assert.doesNotMatch(home, /ml-vs-dl-infographic\.png/);
 assert.match(completed[1], /<dt>1-unit baseline<\/dt><dd>68\.8%<\/dd>.*?<dt>2-32-32-1 multilayer network<\/dt><dd>99\.8%<\/dd>/s);
-assert.match(completed[1], /two-spirals test, the simpler model scored 68\.8% accuracy and the multilayer network scored 99\.8%/);
-assert.match(artifact, /class="benchmark-caption".*?1-unit model scored 68\.8% accuracy.*?2–32–32–1 network scored 99\.8%/);
+assert.match(completed[1], /two-spirals/i);
+assert.match(artifact, /class="benchmark-caption".*?1-unit[^<]*68\.8%[^<]*2–32–32–1[^<]*99\.8%/);
 assert.match(homepage, /href="mailto:[^"]+\?subject=Resume%20Request[^"]*"[^>]*>[^<]+@[^<]+<\/a>/);
 for (const html of pages.values()) {
   assert.doesNotMatch(html, /href="[^"]*#work"|\/issues\/new|VVrund|[48]\+[48] hidden units/);
 }
 assert.match(artifact, /id="spirals-title"[^>]*><span[^>]*>2–32–32–1<\/span>/);
-assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio"[^>]*>Portfolio source on GitHub/);
+assert.match(artifact, /href="https:\/\/github\.com\/coder4421\/vrund-portfolio"[^>]*>[^<]+/);
 const forbidden = /Professional reflection|Reflections for this artifact|contact_phone/i;
 assert.equal((home + artifact + scenarios).match(forbidden)?.[0], undefined);
 assert.ok(readdirSync("out", { recursive: true }).every(file => !/\.pdf$|web3-preview\.html$/i.test(file)));

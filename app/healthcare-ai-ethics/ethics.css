@@ -1,10 +1,10 @@
 .ethics {
-  --case-paper: #0f1e2a;
-  --case-panel: #152936;
-  --case-ink: #edf6f7;
-  --case-muted: #b5cbd1;
-  --case-teal: #80e1d3;
-  --case-rule: #56717a;
+  --case-paper: var(--background);
+  --case-panel: var(--surface);
+  --case-ink: var(--foreground);
+  --case-muted: var(--muted-text);
+  --case-teal: var(--accent-link);
+  --case-rule: var(--line);
   color: var(--case-ink);
 }
 .ethics article { background: var(--case-paper); padding: clamp(1rem, 5vw, 4.25rem); }
@@ -26,7 +26,7 @@
 .ethics-label, .ethics-byline { color: var(--case-muted); font-size: .875rem; }
 .ethics-label { margin-bottom: 1.5rem; }
 .ethics-byline { margin-top: 1.5rem; }
-.ethics-byline > span:last-child { display: inline-block; min-width: 15rem; }
+.ethics-byline :is(.general-time,.deep-time) { display: inline-block; }
 .ethics-intro { color: var(--case-muted); margin-top: 1.25rem; font-size: clamp(1rem, 2.4vw, 1.25rem); }
 .ethics-illustration { border-block: 1px solid var(--case-rule); padding: 1rem 0; }
 .ethics-illustration svg { width: 100%; height: auto; }
@@ -37,7 +37,7 @@
 .illustration-lens { fill: var(--case-panel); stroke: var(--case-teal); stroke-width: 3; }
 .ethics-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 2fr 1fr 1fr;
   border-block: 1px solid var(--case-rule);
   margin-top: clamp(1.75rem, 5vw, 3.5rem);
 }
@@ -58,7 +58,8 @@
 .ethics-options input { accent-color: var(--case-teal); }
 .ethics-options label:has(:checked) { background: var(--case-panel); border-color: var(--case-teal); }
 .ethics-options label:has(:focus-visible) { outline: 2px solid var(--case-teal); outline-offset: 2px; }
-.ethics [data-deep="false"] .ethics-technical { display: none; }
+article:not(:has(#deep-mode:checked)) :is(.ethics-technical,.deep-time),
+article:has(#deep-mode:checked) .general-time { display: none; }
 .ethics-technical:not(.ethics-issue *) { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--case-panel); }
 .ethics-technical dt, .ethics-issue dt { font-weight: 650; }
 .ethics-technical dd, .ethics-issue dd { color: var(--case-muted); max-width: 70ch; }
@@ -120,14 +121,20 @@
   .ethics-flow li:not(:last-child)::after { content: "↓" / ""; inset: auto auto -1.5rem .9rem; }
   .ethics-other ol { columns: 1; }
 }
-@media (max-width: 420px) {
-  .ethics-stats { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-  .ethics-stats > div { padding: .65rem .55rem; }
-  .ethics-stats > div + div { border-left: 0; }
-  .ethics-stats > div:first-child { border-right: 1px solid var(--case-rule); }
-  .ethics-stats > div:nth-child(2) { padding-left: .8rem; }
-  .ethics-stats > div:nth-child(3) { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--case-rule); }
-  .ethics-stat-unit { font-size: .68rem; }
+.ethics-pipeline details { border: 1px solid var(--case-rule); border-radius: var(--radius); }
+.ethics-pipeline details[open] { border-inline-start: 3px solid var(--case-teal); }
+.ethics-pipeline summary:hover { color: var(--case-teal); }
+.ethics-nav a { padding-block: .65rem; }
+@media screen and (min-width: 64rem) {
+  .ethics-nav { position: sticky; top: 0; background: var(--case-paper); border-bottom: 1px solid var(--case-rule); z-index: 2; }
+  .ethics-section { scroll-margin-top: 7rem; }
+}
+@media (max-width: 40rem) {
+  .ethics-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ethics-stats > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--case-rule); }
+  .ethics-stats > div:nth-child(2) { border-left: 0; }
+  .ethics-stats > div:first-child dd { font-size: 2.5rem; }
+  .ethics-stat-unit { display: inline-block; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

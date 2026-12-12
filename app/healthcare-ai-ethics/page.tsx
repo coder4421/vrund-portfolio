@@ -1,10 +1,11 @@
+import { isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { artifactUrl, entries, ethicsUrl, portfolioOpenGraph } from "@/lib/portfolio";
 import { ArtifactInformation } from "./artifact-information";
-import { BiasSimulator, ReadingMode, ReadingModeControl, ReadingTime } from "./controls";
+import { BiasSimulator } from "./controls";
 import {
   architecture, chartNote, competencies, finding, flow, gap, intro, issues,
-  references, reflection, representation, studyUrl, technical,
+  information, references, reflection, representation, studyUrl, technical,
 } from "./content";
 import "./ethics.css";
 
@@ -19,38 +20,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
+// Count the static article, excluding navigation and the interactive exercise.
+function wordCount(node: ReactNode, deep: boolean): number {
+  if (typeof node === "string") return node.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+  if (Array.isArray(node)) return node.reduce((sum, child) => sum + wordCount(child, deep), 0);
+  if (!isValidElement<{ children?: ReactNode; className?: string }>(node)) return 0;
+  if (node.type === ArtifactInformation) return wordCount(Object.entries(information), deep);
+  if (!deep && node.props.className === "ethics-technical") return 0;
+  return wordCount(node.props.children, deep);
+}
+
 export default function HealthcareAiEthics() {
-  return <main id="main-content" className="shell ethics" tabIndex={-1}>
-    <ReadingMode>
-    <article aria-labelledby="ethics-title">
-      <header className="ethics-hero">
-        <div>
-          <p className="ethics-label"><a href={artifactUrl}>AIML-500</a> / Artifact 05</p>
-          <h1 id="ethics-title">When AI Gets<br /> Healthcare Wrong</h1>
-          <p className="ethics-intro">{intro}</p>
-          <p className="ethics-byline">Vrund Patel <span aria-hidden="true">·</span> <ReadingTime /></p>
-        </div>
-        <figure className="ethics-illustration">
-          <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
-            <path d="M38 32H286V214H38Z M85 64H240 M85 96H193 M85 128H240 M85 160H169" className="illustration-record" />
-            <path d="M38 54V32H60 M264 32H286V54 M38 192V214H60" className="illustration-guide" />
-            <circle cx="262" cy="159" r="69" className="illustration-lens" />
-            <path d="M310 208L355 253" className="illustration-handle" />
-            <path d="M211 160H236L246 138L261 183L274 150L281 160H312" className="illustration-pulse" />
-          </svg>
-          <figcaption>A risk score can hide who needs care.</figcaption>
-        </figure>
-      </header>
-      <dl className="ethics-stats">
-        <div><dt>Research publication</dt><dd>2019</dd></div>
-        <div><dt>Representation gap</dt><dd aria-label={`${gap} percentage-point difference`}>+{gap}<span className="ethics-stat-unit">percentage points</span></dd></div>
-        <div><dt>Ethical issues analyzed</dt><dd>{issues.length}</dd></div>
-      </dl>
-      <nav className="ethics-nav" aria-label="On this page">
-        <a href="#research">Research</a><a href="#simulator">Simulator</a><a href="#ethics-issues">Ethical issues</a>
-        <a href="#responsible-architecture">Architecture</a><a href="#reflection">Reflection</a><a href="#ethics-references">References</a>
-      </nav>
-      <ReadingModeControl />
+  const body = <>
       <section className="ethics-technical" aria-labelledby="technical-title">
         <h2 id="technical-title">How to evaluate the model</h2>
         <dl>{technical.map(([heading, body]) => <div key={heading}><dt>{heading}</dt><dd>{body}</dd></div>)}</dl>
@@ -117,11 +98,49 @@ export default function HealthcareAiEthics() {
           </ul>
           <ArtifactInformation />
         </section>
+  </>;
+  const minutes = (deep: boolean) => Math.ceil((wordCount(intro, deep) + wordCount(body, deep)) / 220);
+
+  return <main id="main-content" className="shell ethics" tabIndex={-1}>
+    <article aria-labelledby="ethics-title">
+      <header className="ethics-hero">
+        <div>
+          <p className="ethics-label"><a href={artifactUrl}>AIML-500</a> / Artifact 05</p>
+          <h1 id="ethics-title">When AI Gets<br /> Healthcare Wrong</h1>
+          <p className="ethics-intro">{intro}</p>
+          <p className="ethics-byline">Vrund Patel <span aria-hidden="true">·</span> <span className="general-time">Approx. {minutes(false)} min read · General Audience</span>
+            <span className="deep-time">Approx. {minutes(true)} min read · Technical Deep Dive</span></p>
+        </div>
+        <figure className="ethics-illustration">
+          <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
+            <path d="M38 32H286V214H38Z M85 64H240 M85 96H193 M85 128H240 M85 160H169" className="illustration-record" />
+            <path d="M38 54V32H60 M264 32H286V54 M38 192V214H60" className="illustration-guide" />
+            <circle cx="262" cy="159" r="69" className="illustration-lens" />
+            <path d="M310 208L355 253" className="illustration-handle" />
+            <path d="M211 160H236L246 138L261 183L274 150L281 160H312" className="illustration-pulse" />
+          </svg>
+          <figcaption>A risk score can hide who needs care.</figcaption>
+        </figure>
+      </header>
+      <dl className="ethics-stats">
+        <div><dt>Difference in the share of Black patients flagged for extra care</dt><dd>+{gap} <span className="ethics-stat-unit">percentage points</span></dd></div>
+        <div><dt>Research publication</dt><dd>2019</dd></div>
+        <div><dt>Ethical issues analyzed</dt><dd>{issues.length}</dd></div>
+      </dl>
+      <nav className="ethics-nav" aria-label="On this page">
+        <a href="#research">Research</a><a href="#simulator">Simulator</a><a href="#ethics-issues">Ethical issues</a>
+        <a href="#responsible-architecture">Architecture</a><a href="#reflection">Reflection</a><a href="#ethics-references">References</a>
+      </nav>
+      <fieldset className="ethics-options ethics-reading">
+        <legend>Reading mode</legend>
+        <label><input type="radio" name="reading-mode" defaultChecked /> General Audience</label>
+        <label><input type="radio" name="reading-mode" id="deep-mode" /> Technical Deep Dive</label>
+      </fieldset>
+      {body}
       <nav className="ethics-section ethics-other" aria-label="Other AIML-500 artifacts">
         <h2>Explore the other artifacts</h2>
-        <ol>{entries.map(({ title }, index) => <li key={title}><a href={`${artifactUrl}#artifact-${index + 1}`}>{title}</a></li>)}</ol>
+        <ol>{entries.slice(0, 4).map(({ title, id }) => <li key={id}><a href={`${artifactUrl}#${id}`}>{title}</a></li>)}</ol>
       </nav>
     </article>
-    </ReadingMode>
   </main>;
 }

@@ -20,7 +20,7 @@ export default function ScenarioPage() {
 
   const html = information.replace(/<(\/?)h([45])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`)
     .replace('href="data-challenge-scenarios.html#references"', 'href="#references"');
-  return <div id="main-content" className="scenario-page" tabIndex={-1}>
+  return <main id="main-content" className="scenario-page" tabIndex={-1}>
     <DataChallengeScenarios artifactInformation={<div className="artifact-information" dangerouslySetInnerHTML={{ __html: html }} />} />
-  </div>;
+  </main>;
 }
