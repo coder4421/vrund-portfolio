@@ -31,8 +31,8 @@ export function Playground() {
       </TabsList>
       <div className="play-panels">
         <TabsContent forceMount value="status" className="play-panel">
-          <div className="flex flex-wrap gap-2"><Badge className="verified">Verified</Badge><Badge className="planned">In progress</Badge></div>
-          <p>Published coursework and planned work have distinct status badges.</p>
+          <div className="flex flex-wrap gap-2"><Badge variant="outline">Completed</Badge><Badge className="featured-label">Featured</Badge></div>
+          <p>All five artifacts are complete. Artifact 05 is the featured healthcare AI ethics case study.</p>
           <Button asChild variant="outline"><a href={artifactUrl}>View coursework</a></Button>
         </TabsContent>
         <TabsContent forceMount value="fields" className="play-panel">

@@ -41,10 +41,7 @@ assert.doesNotMatch(home, /id="(?:architecture|playground-title)"/);
 assert.match(experiments, /id="architecture"/);
 assert.match(experiments, /id="playground-title"/);
 const completed = homepage.match(/id="completed-artifacts"[^>]*>(.*?)<\/section>/s);
-const planned = homepage.match(/id="in-progress"[^>]*>(.*?)<\/section>/s);
-assert.ok(completed && planned);
-assert.equal((planned[1].match(/<li>/g) ?? []).length, 2);
-assert.doesNotMatch(planned[1], /<a\s/);
+assert.ok(completed);
 for (const page of [home, artifact, scenarios]) {
   assert.doesNotMatch(page, /Wallet preview|ENS preview|vrund\.eth/);
 }
@@ -56,6 +53,7 @@ const fieldBlocks = html => [...html.matchAll(/<h3>Artifact information<\/h3>\s*
 const collectionFields = fieldBlocks(artifact);
 const standaloneFields = fieldBlocks(scenarios);
 assert.equal(collectionFields.length, 5);
+assert.deepEqual([...artifact.matchAll(/id="artifact-([1-5])"/g)].map(m => m[1]), ["1", "2", "3", "4", "5"]);
 assert.deepEqual([...artifact.matchAll(/href="#(artifact-\d+)"[^>]*>/g)].slice(0, 5).map(match => match[1]), [
   "artifact-1", "artifact-2", "artifact-3", "artifact-4", "artifact-5",
 ]);
@@ -96,6 +94,7 @@ const pages = new Map([
 const origin = "https://coder4421.github.io";
 const base = "/vrund-portfolio";
 for (const [route, html] of pages) {
+  assert.doesNotMatch(html, /id="in-progress"|Other planned projects|Change Leadership Plan|Email Spam Classifier|Artifact 0?[6-9]\b/i, route);
   assert.equal((html.match(/<main id="main-content"/g) ?? []).length, 1, route);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, route);
   assert.match(html, /<select aria-label="Color theme"[^>]*>.*?value="system".*?value="light".*?value="dark"/s);
@@ -143,8 +142,11 @@ const menus = [...homepage.matchAll(/<nav aria-label="Main navigation">(.*?)<\/n
 assert.equal(menus.length, 2);
 assert.equal(menus[0][1], menus[1][1]);
 assert.match(menus[0][1], /href="\/vrund-portfolio\/#contact"/);
-assert.equal((completed[1].match(/<h3 class="work-title"><a href=/g) ?? []).length, 5);
-assert.match(completed[1], /href="\/vrund-portfolio\/healthcare-ai-ethics\/"/);
+const destinations = [1, 2, 3, 4].map(n => `${base}/artifact/#artifact-${n}`).concat(`${base}/healthcare-ai-ethics/`);
+assert.deepEqual([...completed[1].matchAll(/<h3 class="work-title"><a href="([^"]+)"/g)].map(m => m[1]), destinations);
+assert.deepEqual([...scenarios.matchAll(/class="ctx-card" href="([^"]+)"/g)].map(m => m[1]), destinations);
+assert.deepEqual([...completed[1].matchAll(/class="work-meta">(\d+)/g)].map(m => m[1]), ["01", "02", "03", "04", "05"]);
+assert.match(completed[1], /class="work-meta">05 \/ <span class="featured-label">Featured<\/span>/);
 assert.match(completed[1], /<figure class="target-comparison">.*?synthetic/i);
 assert.match(homepage, /id="contact".*?<button[^>]*>.*?<span role="status" aria-live="polite">/s);
 assert.equal((scenarios.match(/class="ctx-card"/g) ?? []).length, 5);

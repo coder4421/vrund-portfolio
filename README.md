@@ -1,6 +1,6 @@
 # Vrund Patel · Healthcare engineering portfolio
 
-[The portfolio](https://coder4421.github.io/vrund-portfolio/) connects Java full-stack development, Spring Boot and FHIR interoperability with responsible AI. Healthcare AI Ethics leads the professional homepage. ScreenWise shows the team’s product development process and prototype limitations.
+[The portfolio](https://coder4421.github.io/vrund-portfolio/) connects Java full-stack development, Spring Boot and FHIR interoperability with responsible AI. The collection is complete. The homepage and academic collection present all five artifacts in course order, from the ScreenWise team prototype (01) to the featured Healthcare AI Ethics case study (05).
 
 ## Explore the work
 

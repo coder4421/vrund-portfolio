@@ -81,27 +81,26 @@ export function ArtifactIndex() {
       <h2 id="work-title">Selected projects</h2>
       <a href={artifactUrl}>AIML-500 · All five in course order →</a>
     </div>
-    <article className="work-card featured-artifact">
-      <div>
-        <p className="work-meta">05 / Featured case study · Healthcare AI ethics</p>
-        <h3 className="work-title"><a href={ethicsUrl}>Who gets the next call?</a></h3>
-        <p>A hospital can reach one more patient. Ranking people by expected spending can put someone with greater medical need last. See how changing the prediction target changes the queue.</p>
-        <span className="work-arrow" aria-hidden="true">Read the study and try the simulator →</span>
-      </div>
-      <figure className="target-comparison">
-        <figcaption>First in line · Synthetic example</figcaption>
-        <dl>
-          <div><dt>By expected spending</dt><dd>Patient A <span>$9,000</span></dd></div>
-          <div><dt>By medical need</dt><dd>Patient B <span>90/100</span></dd></div>
-        </dl>
-      </figure>
-    </article>
     <div className="work-grid">
-      {entries.slice(0, 4).map((entry, index) => {
-        const number = String(index + 1).padStart(2, "0");
+      {entries.map((entry, index) => {
+        if (entry.order === 5) return <article key={entry.id} className="work-card featured-artifact">
+          <div>
+            <p className="work-meta">{entry.number} / <span className="featured-label">Featured</span> case study · {entry.category}</p>
+            <h3 className="work-title"><a href={ethicsUrl}>Who gets the next call?</a></h3>
+            <p>A hospital can reach one more patient. Ranking people by expected spending can put someone with greater medical need last. See how changing the prediction target changes the queue.</p>
+            <span className="work-arrow" aria-hidden="true">Read the study and try the simulator →</span>
+          </div>
+          <figure className="target-comparison">
+            <figcaption>First in line · Synthetic example</figcaption>
+            <dl>
+              <div><dt>By expected spending</dt><dd>Patient A <span>$9,000</span></dd></div>
+              <div><dt>By medical need</dt><dd>Patient B <span>90/100</span></dd></div>
+            </dl>
+          </figure>
+        </article>;
         return <Card key={entry.id} className="glass work-card">
           <CardHeader>
-            <div className="work-meta">{number} / {entry.category}</div>
+            <div className="work-meta">{entry.number} / {entry.category}</div>
             <div className="work-preview">{previews[index]}</div>
             <h3 className="work-title"><a href={`${artifactUrl}#${entry.id}`}>{entry.title}</a></h3>
           </CardHeader>
@@ -110,16 +109,6 @@ export function ArtifactIndex() {
         </Card>;
       })}
     </div>
-  </section>;
-}
-
-export function WorkInProgress() {
-  return <section id="in-progress" className="about-section" aria-labelledby="in-progress-title">
-    <h2 id="in-progress-title">Other planned projects</h2>
-    <ul className="audience-list">
-      <li>Change Leadership Plan (Planned: Workshop 6) — Apply structured change management to clinical AI adoption.</li>
-      <li>Email Spam Classifier (Planned: Workshop 7) — Compare a TF-IDF baseline with a neural text classifier.</li>
-    </ul>
   </section>;
 }
 

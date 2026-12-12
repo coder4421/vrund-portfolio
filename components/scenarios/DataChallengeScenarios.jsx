@@ -49,12 +49,13 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
             <a href={ARTIFACTS}>View all artifacts <span aria-hidden="true">→</span></a>
           </div>
           <div className="ctx-grid">
-            {entries.map(({ id, title, description }, index) => (
+            {entries.map(({ id, number, title, description }) => (
               <a className="ctx-card" key={id} href={id === 'artifact-5' ? ethicsUrl : ARTIFACTS + '#' + id}
                 aria-current={id === 'artifact-4' ? 'page' : undefined}>
-                <span className="n">Artifact 0{index + 1}</span>
+                <span className="n">Artifact {number}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
+                {id === 'artifact-5' && <span className="featured-label">Featured</span>}
                 {id === 'artifact-4' && <span className="here">Current project</span>}
               </a>
             ))}

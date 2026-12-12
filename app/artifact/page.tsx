@@ -50,7 +50,6 @@ export default function ArtifactPage() {
       <p className="eyebrow">AIML-500 · Vrund Patel</p>
       <h1>AI Learning Artifacts</h1>
       <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, three data challenge scenarios, and a featured healthcare AI ethics case study.</p>
-      <p className="updated-label"><a href={ethicsUrl}>Read the featured healthcare AI case study</a></p>
       <ProofStrip />
     </header>
     <p className="jump-hint">Scroll sideways for all five artifacts <span aria-hidden="true">↔</span></p>
@@ -96,7 +95,7 @@ export default function ArtifactPage() {
     </section>
     <section id="artifact-5" className="artifact-section coursework" aria-labelledby="healthcare-ethics-title">
       <header className="pagehead">
-        <p>Artifact 05 · Workshop Six</p>
+        <p>Artifact 05 · Workshop Six · <span className="featured-label">Featured</span></p>
         <h2 id="healthcare-ethics-title">{caseTitle}</h2>
         <p>{intro}</p>
         <p><a href={ethicsUrl}>Read the case study and try the simulator</a></p>
