@@ -3,12 +3,19 @@ export const themeScript = `(() => {
   const system = matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
   let theme;
-  try { theme = localStorage.getItem("portfolio-theme") || localStorage.getItem("scenario-theme"); } catch {}
-  if (theme !== "dark" && theme !== "light") theme = "system";
+  function restore() {
+    try { theme = localStorage.getItem("portfolio-theme") || localStorage.getItem("scenario-theme"); } catch {}
+    if (theme !== "dark" && theme !== "light") theme = "system";
+    apply();
+  }
   function apply() {
     root.classList.toggle("dark", theme === "dark" || (theme === "system" && system.matches));
   }
-  apply();
+  restore();
+  window.addEventListener("pageshow", () => {
+    restore();
+    document.getElementById("color-theme").value = theme;
+  });
   system.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
     const select = document.getElementById("color-theme");

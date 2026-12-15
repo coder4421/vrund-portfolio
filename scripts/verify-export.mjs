@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
 import { copyFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
+import { verifyFiles } from "./release-files.mjs";
+
+verifyFiles("out");
 for (const route of ["artifact", "data-challenge-scenarios"]) {
   copyFileSync(`out/${route}/index.html`, `out/${route}.html`);
 }
 const home = readFileSync("out/index.html", "utf8");
+assert.doesNotMatch(home, /__next_f|<script[^>]+src=/);
+assert.match(home, /navigator\.clipboard/);
+assert.deepEqual([...home.matchAll(/<script\b[^>]*>/g)].map(match => match[0]),
+  ['<script id="portfolio-theme-script">', '<script id="copy-email-script">']);
+assert.doesNotMatch(home, /\/vrund-portfolio\/v2\//);
 const artifact = readFileSync("out/artifact/index.html", "utf8");
 assert.equal(artifact, readFileSync("out/artifact.html", "utf8"));
 const scenarios = readFileSync("out/data-challenge-scenarios/index.html", "utf8");
@@ -12,7 +20,7 @@ assert.equal(scenarios, readFileSync("out/data-challenge-scenarios.html", "utf8"
 const ethics = readFileSync("out/healthcare-ai-ethics/index.html", "utf8");
 for (const page of [home, artifact, scenarios, ethics]) {
   assert.match(page, /class="site-header shell"/);
-  assert.match(page, /src="\/vrund-portfolio\/_next\/static\//);
+  if (page !== home) assert.match(page, /src="\/vrund-portfolio\/_next\/static\//);
 }
 assert.match(artifact, /src="\/vrund-portfolio\/ml-vs-dl-infographic\.png"/);
 assert.match(artifact, /srcset="\/vrund-portfolio\/ml-vs-dl-infographic\.webp"/);
@@ -143,11 +151,14 @@ assert.equal(menus.length, 2);
 assert.equal(menus[0][1], menus[1][1]);
 assert.match(menus[0][1], /href="\/vrund-portfolio\/#contact"/);
 const destinations = [1, 2, 3, 4].map(n => `${base}/artifact/#artifact-${n}`).concat(`${base}/healthcare-ai-ethics/`);
-assert.deepEqual([...completed[1].matchAll(/<h3 class="work-title"><a href="([^"]+)"/g)].map(m => m[1]), destinations);
+assert.deepEqual([...completed[1].matchAll(/<h3 class="work-title"><a href="([^"]+)"/g)].map(m => m[1]), [destinations[4], ...destinations.slice(0, 4)]);
 assert.deepEqual([...scenarios.matchAll(/class="ctx-card" href="([^"]+)"/g)].map(m => m[1]), destinations);
-assert.deepEqual([...completed[1].matchAll(/class="work-meta">(\d+)/g)].map(m => m[1]), ["01", "02", "03", "04", "05"]);
+assert.deepEqual([...completed[1].matchAll(/class="work-meta">(\d+)/g)].map(m => m[1]), ["05", "01", "02", "03", "04"]);
 assert.match(completed[1], /class="work-meta">05 \/ <span class="featured-label">Featured<\/span>/);
-assert.match(completed[1], /<figure class="target-comparison">.*?synthetic/i);
+assert.match(completed[1], /<fieldset class="ranking">.*?synthetic/i);
+assert.equal((completed[1].match(/name="priority"/g) ?? []).length, 2);
+assert.equal((homepage.match(/<details name="pipeline"/g) ?? []).length, 6);
+assert.match(homepage, /healthcare-ai-ethics\/#simulator/);
 assert.match(homepage, /id="contact".*?<button[^>]*>.*?<span role="status" aria-live="polite">/s);
 assert.equal((scenarios.match(/class="ctx-card"/g) ?? []).length, 5);
 assert.match(scenarios, /class="ctx-card" href="\/vrund-portfolio\/healthcare-ai-ethics\/"/);

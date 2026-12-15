@@ -1,15 +1,6 @@
-import { Contact } from "@/components/blocks/contact";
-import { About, ArtifactIndex, Expertise, Hero, TargetAudience } from "@/components/blocks/portfolio";
+import { Portfolio } from "@/components/portfolio-home";
+import "./hybrid.css";
 
 export default function Home() {
-  return <main id="main-content" className="shell home" tabIndex={-1}>
-    <Hero />
-    <ArtifactIndex />
-    <Expertise />
-    <div className="portfolio-profile grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <About />
-      <TargetAudience />
-    </div>
-    <Contact />
-  </main>;
+  return <Portfolio />;
 }

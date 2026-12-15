@@ -1,6 +1,6 @@
 # Vrund Patel · Healthcare engineering portfolio
 
-[The portfolio](https://coder4421.github.io/vrund-portfolio/) connects Java full-stack development, Spring Boot and FHIR interoperability with responsible AI. The collection is complete. The homepage and academic collection present all five artifacts in course order, from the ScreenWise team prototype (01) to the featured Healthcare AI Ethics case study (05).
+[The portfolio](https://coder4421.github.io/vrund-portfolio/) connects Java full-stack development, Spring Boot and FHIR interoperability with responsible AI. The collection is complete. The homepage features Healthcare AI Ethics (05), then the ScreenWise team prototype (01) and three supporting projects. The academic collection retains course order and all 55 information fields.
 
 ## Explore the work
 
@@ -12,6 +12,8 @@
 The collection and scenarios also support `artifact.html` and `data-challenge-scenarios.html`. Links such as `artifact/#artifact-5` open individual sections.
 
 ## Architecture
+
+The [static homepage contract](docs/static-homepage.md) covers the Next.js 16.4.6 export, native controls and release checks. Only the exported homepage skips hydration. Revalidate the contract before changing Next.js, homepage controls, navigation or client components.
 
 Next.js App Router generates static HTML with React, TypeScript, Tailwind CSS and shadcn/ui components built on Radix. The editorial design uses navy, neutral surfaces, teal, Inter and Geist Mono. The [ShadcnSpace adaptations](docs/shadcnspace-LICENSE.txt) are MIT licensed.
 
@@ -39,7 +41,9 @@ npm run verify:export
 npm audit
 ```
 
-The build generates `out/` and runs the export verifier. The standalone verification command repeats the checks and refreshes compatibility copies. It checks record counts, field labels, credits, research values, diagrams, slide controls, metadata, internal anchors and public file exclusions. Serve the export under `/vrund-portfolio/` to preserve the Pages base path.
+Development also serves the original concepts at `/vrund-portfolio/v2/pulse/`, `/vrund-portfolio/v2/line/` and `/vrund-portfolio/v2/trace/`. Production excludes all three. Leave review packages and QA files outside public assets.
+
+Use `npm run build` for a release. It checks and removes the homepage framework scripts, preserves the native theme and clipboard handlers and rejects unexpected export files. The build generates `out/` and runs the export verifier. The standalone verification command repeats the checks and refreshes compatibility copies. It checks record counts, field labels, credits, research values, diagrams, slide controls, metadata, internal anchors and public file exclusions. Serve the export under `/vrund-portfolio/` to preserve the Pages base path.
 
 For a browser comparison, run [Local export comparison](.github/workflows/visual-review.yml) manually in GitHub Actions. It builds the pinned baseline and selected revision, runs Playwright with Chrome and axe, and repeats Lighthouse measurements for mobile and desktop. Download the portfolio-review artifact within seven days. The workflow shows the local server ports, QA tool versions and environment variables for reproducing the checks. Set `REPORTS` to an external directory for local runs.
 
@@ -49,4 +53,4 @@ Also check keyboard and touch access to the mobile menu, sideways artifact navig
 
 [The Pages workflow](.github/workflows/pages.yml) checks pull requests and publishes the verified `out/` from `main` on push or manual dispatch. Keep the Pages source set to GitHub Actions. Match the successful deploy job to the intended commit, then check the live routes, aliases and infographic download.
 
-For rollback, revert the release commit with `git revert <release-sha>`, run the checks above, and push the revert to `main`. Verify the replacement deployment in Actions.
+Before publication, record the live Pages SHA. If rollback is authorized, create a branch from current main and revert the release commit with `git revert <release-sha>` (or `git revert -m 1 <merge-sha>` for a merge with main as first parent). Preserve later unrelated work. Rerun the checks above and review the revert before merging it through the normal release process. Verify the replacement Pages workflow, live homepage, both aliases, study interactions and infographic downloads.

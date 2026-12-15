@@ -1,3 +1,4 @@
+import { checkHome } from "./home-check.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -118,6 +119,7 @@ try {
       await page.close();
     }
   }
+  await checkHome(browser, "http://127.0.0.1:8775/vrund-portfolio/");
   const deepLink = await browser.newPage({ reducedMotion: "no-preference" });
   await deepLink.goto("http://127.0.0.1:8775/vrund-portfolio/artifact/#artifact-5", { waitUntil: "networkidle" });
   await deepLink.locator('.jump-nav [href="#artifact-5"][aria-current]').waitFor();

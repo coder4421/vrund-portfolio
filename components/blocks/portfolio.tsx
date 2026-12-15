@@ -1,3 +1,4 @@
+import { Heart, Workflow } from "@/components/healthcare";
 import { ConceptsDiagram, ScreenWiseDiagram, SpiralsPreview, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,29 +7,35 @@ import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, scenarioUrl, 
 // Adapted from the MIT-licensed ShadcnSpace hero-01, about-us-section-01,
 // feature-01, cta-01, footer-01, and team-01 layouts.
 export function Hero() {
-  return <section className="hero-grid" aria-labelledby="home-title">
-    <div className="hero-copy">
-      <p className="eyebrow">Vrund Patel</p>
-      <h1 id="home-title">Healthcare software.<br />Connected systems.<br /><span>Responsible AI.</span></h1>
-    </div>
-    <div className="hero-intro">
-      <p>I’m a Java full-stack developer focused on healthcare IT. I work with Spring Boot and FHIR APIs to connect systems, and I study how machine learning shapes decisions about patient care.</p>
+  return <section className="pulse-intro" aria-labelledby="home-title">
+    <div>
+      <p className="byline">Vrund Patel</p>
+      <h1 id="home-title">Healthcare<br /> software with<br /> <span>a pulse.</span></h1>
+      <p>I’m a Java full-stack developer working on healthcare interoperability with Spring Boot and FHIR APIs. My responsible AI projects explore how models influence patient care.</p>
       <div className="hero-actions">
-        <Button asChild><a href="#completed-artifacts">Explore projects ↓</a></Button>
+        <Button asChild><a href="#completed-artifacts">Selected projects ↓</a></Button>
         <a href={artifactUrl}>Academic portfolio →</a>
       </div>
     </div>
+    <Heart />
   </section>;
 }
 
-export function Expertise() {
+export function Expertise({ hybrid }: { hybrid: boolean }) {
   return <section id="expertise" className="about-section" aria-labelledby="expertise-title">
+    <div className={hybrid ? undefined : "contents"}>
     <h2 id="expertise-title">How I approach engineering</h2>
     <dl>
       <div><dt>Trace the data</dt><dd>FHIR gives systems a common format. I still need to check what a code means at each hospital. <a href={`${ethicsUrl}#responsible-architecture`}>Proposed Spring Boot and FHIR workflow</a></dd></div>
       <div><dt>Test the assumptions</dt><dd>Two versions of one review can end up in training and testing. <a href={`${scenarioUrl}#s1`}>Compare two ways to split the data</a></dd></div>
       <div><dt>Keep decisions accountable</dt><dd>Before trusting a score, I ask who might be missed and who can review the decision. <a href={`${ethicsUrl}#ethics-issues`}>Explore the ethical issues</a></dd></div>
     </dl>
+    </div>
+    {hybrid && <div>
+      <h3>Proposed healthcare AI architecture</h3>
+      <p>Explore six stages of a proposed Spring Boot referral workflow, from FHIR records to ongoing monitoring.</p>
+      <Workflow />
+    </div>}
   </section>;
 }
 
@@ -69,7 +76,8 @@ export function TargetAudience() {
   </section>;
 }
 
-export function ArtifactIndex() {
+export function ArtifactIndex({ hybrid }: { hybrid: boolean }) {
+  const projects = hybrid ? [entries[4], ...entries.slice(0, 4)] : entries;
   const previews = [
     <ScreenWiseDiagram key="screenwise" />,
     <SpiralsPreview key="spirals" />,
@@ -82,21 +90,31 @@ export function ArtifactIndex() {
       <a href={artifactUrl}>AIML-500 · All five in course order →</a>
     </div>
     <div className="work-grid">
-      {entries.map((entry, index) => {
+      {projects.map(entry => {
+        const index = entry.order - 1;
         if (entry.order === 5) return <article key={entry.id} className="work-card featured-artifact">
           <div>
             <p className="work-meta">{entry.number} / <span className="featured-label">Featured</span> case study · {entry.category}</p>
             <h3 className="work-title"><a href={ethicsUrl}>Who gets the next call?</a></h3>
             <p>A hospital can reach one more patient. Ranking people by expected spending can put someone with greater medical need last. See how changing the prediction target changes the queue.</p>
-            <span className="work-arrow" aria-hidden="true">Read the study and try the simulator →</span>
+            {hybrid ? <a className="work-arrow" href={ethicsUrl + "#simulator"}>Try the full simulator →</a>
+              : <span className="work-arrow" aria-hidden="true">Read the study and try the simulator →</span>}
           </div>
-          <figure className="target-comparison">
+          {hybrid ? <fieldset className="ranking">
+            <legend>Synthetic example · Rank by</legend>
+            <label><input type="radio" name="priority" defaultChecked aria-describedby="cost-result" /> Expected spending</label>
+            <label><input type="radio" name="priority" aria-describedby="need-result" /> Medical need</label>
+            <div role="status" aria-atomic="true">
+              <p id="cost-result"><strong>Patient A</strong> is first with $9,000 in expected spending.</p>
+              <p id="need-result"><strong>Patient B</strong> is first with a medical need score of 90/100.</p>
+            </div>
+          </fieldset> : <figure className="target-comparison">
             <figcaption>First in line · Synthetic example</figcaption>
             <dl>
               <div><dt>By expected spending</dt><dd>Patient A <span>$9,000</span></dd></div>
               <div><dt>By medical need</dt><dd>Patient B <span>90/100</span></dd></div>
             </dl>
-          </figure>
+          </figure>}
         </article>;
         return <Card key={entry.id} className="glass work-card">
           <CardHeader>

@@ -1,23 +1,23 @@
-"use client";
-
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function CopyEmail({ email }: { email: string }) {
-  const [status, setStatus] = useState("");
-
-  async function copyEmail() {
-    setStatus("");
+const copyScript = `(() => {
+  const button = document.querySelector(".email-copy button");
+  const status = button.nextElementSibling;
+  button.addEventListener("click", async () => {
+    status.textContent = "";
     try {
-      await navigator.clipboard.writeText(email);
-      setStatus("Copied!");
+      await navigator.clipboard.writeText(button.dataset.email);
+      status.textContent = "Copied!";
     } catch {
-      setStatus("Couldn’t copy. Select the email address to copy it manually.");
+      status.textContent = "Couldn’t copy. Select the email address to copy it manually.";
     }
-  }
+  });
+})();`;
 
+export function CopyEmail({ email }: { email: string }) {
   return <div className="email-copy">
-    <Button type="button" variant="outline" onClick={copyEmail}>Copy email</Button>
-    <span role="status" aria-live="polite">{status}</span>
+    <Button type="button" variant="outline" data-email={email}>Copy email</Button>
+    <span role="status" aria-live="polite" />
+    <script id="copy-email-script" dangerouslySetInnerHTML={{ __html: copyScript }} />
   </div>;
 }

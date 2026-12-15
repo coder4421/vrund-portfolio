@@ -6,7 +6,7 @@
     "typecheck": "tsc --noEmit --incremental false --noUnusedLocals --noUnusedParameters",
     "lint": "eslint .",
     "verify:export": "node scripts/verify-export.mjs",
-    "build": "next build --webpack && npm run verify:export"
+    "build": "next build --webpack && node scripts/static-home.mjs && npm run verify:export"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
