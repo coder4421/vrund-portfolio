@@ -14,13 +14,8 @@ function revealJumpLink(track: HTMLElement, link: HTMLAnchorElement) {
   const left = pill.left - (bounds.left + track.clientLeft + inset);
   const right = pill.right - (bounds.left + track.clientLeft + track.clientWidth - inset);
   if (left >= 0 && right <= 0) return;
-  if (bounds.top >= 0 && bounds.bottom <= window.innerHeight) {
-    const options = { block: "nearest", inline: "nearest", behavior: "instant", container: "nearest" } as const;
-    link.scrollIntoView(options);
-  } else {
-    // Adjust the track without bringing an offscreen bar into view.
-    track.scrollLeft += left < 0 ? left : right;
-  }
+  // scrollIntoView changes Chrome’s starting point for Tab even when the link is unfocused.
+  track.scrollLeft += left < 0 ? left : right;
 }
 
 export function ArtifactJumps() {

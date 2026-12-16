@@ -1,23 +1,49 @@
+import { AuroraBackground } from "@/components/aurora-background";
 import { Heart, Workflow } from "@/components/healthcare";
 import { ConceptsDiagram, ScreenWiseDiagram, SpiralsPreview, SplitDiagram } from "@/components/artifact-diagrams";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { artifactUrl, base, contactUrl, entries, ethicsUrl, proof, scenarioUrl, walletUrl } from "@/lib/portfolio";
 
+const positions = [
+  ["2023–present", "Cigna Evernorth", "Full Stack Developer"],
+  ["2023", "Centene", "Java/Python Developer · Contract"],
+  ["2022–2023", "Gentiva Health", "Full Stack Developer"],
+  ["2018–2021", "MyMonograph", "Java Developer"],
+  ["2015–2018", "EPU IT Services", "Web Developer"],
+];
+
 // Adapted from the MIT-licensed ShadcnSpace hero-01, about-us-section-01,
 // feature-01, cta-01, footer-01, and team-01 layouts.
 export function Hero() {
-  return <section className="pulse-intro" aria-labelledby="home-title">
+  return <>
+  <AuroraBackground />
+  <section className="pulse-intro" aria-labelledby="home-title">
     <div>
-      <p className="byline">Vrund Patel</p>
-      <h1 id="home-title">Healthcare<br /> software with<br /> <span>a pulse.</span></h1>
-      <p>I’m a Java full-stack developer working on healthcare interoperability with Spring Boot and FHIR APIs. My responsible AI projects explore how models influence patient care.</p>
+      <p className="byline">Healthcare engineering</p>
+      <h1 id="home-title">Vrund Patel</h1>
+      <p>Java Full Stack Developer building healthcare systems with <em>responsible AI.</em></p>
+      <p className="tools">Java · Spring Boot · FHIR interoperability · AI/ML</p>
       <div className="hero-actions">
-        <Button asChild><a href="#completed-artifacts">Selected projects ↓</a></Button>
+        <Button asChild><a href="#completed-artifacts">Explore my work ↓</a></Button>
         <a href={artifactUrl}>Academic portfolio →</a>
       </div>
     </div>
     <Heart />
+  </section>
+  <ul className="proof-strip" aria-label="Portfolio at a glance">
+    <li><b>{entries.length}</b> artifacts</li><li><b>11</b> slides</li>
+    <li><b>3</b> project diagrams</li><li><b>{positions.length}</b> roles</li>
+  </ul>
+  </>;
+}
+
+export function Experience() {
+  return <section id="experience" aria-labelledby="career">
+    <h2 id="career">Experience</h2>
+    <ol>{positions.map(([date, company, role]) => <li key={company}>
+      <span>{date}</span><div><strong>{company}</strong>{role}</div>
+    </li>)}</ol>
   </section>;
 }
 
@@ -25,6 +51,12 @@ export function Expertise({ hybrid }: { hybrid: boolean }) {
   return <section id="expertise" className="about-section" aria-labelledby="expertise-title">
     <div className={hybrid ? undefined : "contents"}>
     <h2 id="expertise-title">How I approach engineering</h2>
+    {hybrid && <ul className="stack">
+      <li><b>Services</b> Java, Spring Boot, Spring Security</li>
+      <li><b>Interoperability</b> FHIR, REST APIs</li>
+      <li><b>Interface</b> React, Next.js, TypeScript, Tailwind CSS</li>
+      <li><b>Models</b> Python, AI/ML</li>
+    </ul>}
     <dl>
       <div><dt>Trace the data</dt><dd>FHIR gives systems a common format. I still need to check what a code means at each hospital. <a href={`${ethicsUrl}#responsible-architecture`}>Proposed Spring Boot and FHIR workflow</a></dd></div>
       <div><dt>Test the assumptions</dt><dd>Two versions of one review can end up in training and testing. <a href={`${scenarioUrl}#s1`}>Compare two ways to split the data</a></dd></div>
@@ -92,9 +124,9 @@ export function ArtifactIndex({ hybrid }: { hybrid: boolean }) {
     <div className="work-grid">
       {projects.map(entry => {
         const index = entry.order - 1;
-        if (entry.order === 5) return <article key={entry.id} className="work-card featured-artifact">
+        if (entry.order === 5) return <article key={entry.id} data-artifact={hybrid ? entry.id : undefined} className="work-card featured-artifact">
           <div>
-            <p className="work-meta">{entry.number} / <span className="featured-label">Featured</span> case study · {entry.category}</p>
+            <p className="work-meta">{hybrid ? <b>{entry.number}</b> : entry.number} / <span className="featured-label">Featured</span> case study · {entry.category}</p>
             <h3 className="work-title"><a href={ethicsUrl}>Who gets the next call?</a></h3>
             <p>A hospital can reach one more patient. Ranking people by expected spending can put someone with greater medical need last. See how changing the prediction target changes the queue.</p>
             {hybrid ? <a className="work-arrow" href={ethicsUrl + "#simulator"}>Try the full simulator →</a>
@@ -116,9 +148,9 @@ export function ArtifactIndex({ hybrid }: { hybrid: boolean }) {
             </dl>
           </figure>}
         </article>;
-        return <Card key={entry.id} className="glass work-card">
+        return <Card key={entry.id} data-artifact={hybrid ? entry.id : undefined} className="glass work-card">
           <CardHeader>
-            <div className="work-meta">{entry.number} / {entry.category}</div>
+            <div className="work-meta">{hybrid ? <b>{entry.number}</b> : entry.number} / {hybrid ? ["Chatbot · Two modes", "Neural networks · Classification", "AI/ML · Model evaluation", "Validation · Data privacy"][index] : entry.category}</div>
             <div className="work-preview">{previews[index]}</div>
             <h3 className="work-title"><a href={`${artifactUrl}#${entry.id}`}>{entry.title}</a></h3>
           </CardHeader>

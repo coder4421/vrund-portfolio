@@ -1,3 +1,4 @@
+import { ArtifactLayout } from "@/components/artifact-layout";
 import { isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { artifactUrl, entries, ethicsUrl, portfolioOpenGraph } from "@/lib/portfolio";
@@ -5,7 +6,7 @@ import { ArtifactInformation } from "./artifact-information";
 import { BiasSimulator } from "./controls";
 import {
   architecture, chartNote, competencies, finding, flow, gap, intro, issues,
-  information, references, reflection, representation, studyUrl, technical,
+  information, references, representation, studyUrl, technical,
 } from "./content";
 import "./ethics.css";
 
@@ -79,10 +80,6 @@ export default function HealthcareAiEthics() {
             {architecture.map(([step, body]) => <li key={step}><details><summary>{step}</summary><p>{body}</p></details></li>)}
           </ol>
         </section>
-        <section id="reflection" className="ethics-section ethics-reflection" aria-labelledby="reflection-title">
-          <h2 id="reflection-title">Critical reflection</h2>
-          {reflection.map(body => <p key={body}>{body}</p>)}
-        </section>
         <section className="ethics-section" aria-labelledby="competencies-title">
           <h2 id="competencies-title">Professional competencies</h2>
           <ul className="ethics-competencies">{competencies.map(skill => <li key={skill}>{skill}</li>)}</ul>
@@ -102,6 +99,7 @@ export default function HealthcareAiEthics() {
   const minutes = (deep: boolean) => Math.ceil((wordCount(intro, deep) + wordCount(body, deep)) / 220);
 
   return <main id="main-content" className="shell ethics" tabIndex={-1}>
+    <ArtifactLayout id="artifact-5" standalone>
     <article aria-labelledby="ethics-title">
       <header className="ethics-hero">
         <div>
@@ -127,20 +125,24 @@ export default function HealthcareAiEthics() {
         <div><dt>Research publication</dt><dd>2019</dd></div>
         <div><dt>Ethical issues analyzed</dt><dd>{issues.length}</dd></div>
       </dl>
+      <div className="case-reading">
       <nav className="ethics-nav" aria-label="On this page">
         <a href="#research">Research</a><a href="#simulator">Simulator</a><a href="#ethics-issues">Ethical issues</a>
-        <a href="#responsible-architecture">Architecture</a><a href="#reflection">Reflection</a><a href="#ethics-references">References</a>
+        <a href="#responsible-architecture">Architecture</a><a href="#ethics-references">References</a>
       </nav>
+      <div>
       <fieldset className="ethics-options ethics-reading">
         <legend>Reading mode</legend>
         <label><input type="radio" name="reading-mode" defaultChecked /> General Audience</label>
         <label><input type="radio" name="reading-mode" id="deep-mode" /> Technical Deep Dive</label>
       </fieldset>
       {body}
+      </div></div>
       <nav className="ethics-section ethics-other" aria-label="Other AIML-500 artifacts">
         <h2>Explore the other artifacts</h2>
         <ol>{entries.slice(0, 4).map(({ title, id }) => <li key={id}><a href={`${artifactUrl}#${id}`}>{title}</a></li>)}</ol>
       </nav>
     </article>
+    </ArtifactLayout>
   </main>;
 }

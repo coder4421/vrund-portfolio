@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 
-const assets = new Set(["favicon.svg", "portfolio-social.png", "ml-vs-dl-infographic.png", "ml-vs-dl-infographic.webp"]);
+const assets = new Set(["aurora.webp", "aurora-day.webp", "favicon.svg", "portfolio-social.png", "ml-vs-dl-infographic.png", "ml-vs-dl-infographic.webp"]);
 const routes = new Set(["artifact", "data-challenge-scenarios", "experiments", "healthcare-ai-ethics", "_not-found"]);
 const rootFiles = new Set(["404.html", "404/index.html", "robots.txt", "sitemap.xml", "artifact.html", "data-challenge-scenarios.html"]);
 

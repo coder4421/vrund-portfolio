@@ -9,6 +9,12 @@ export function NeuronAndSpirals() {
     <p className="eyebrow">ARTIFACT 02 / TWO-SPIRALS BENCHMARK</p>
     <h3 id="spirals-title"><span className="font-mono metric">2–32–32–1</span> network reached <span className="font-mono metric">99.8%</span> test accuracy</h3>
     <p>The course deck reports that a single neuron reached <span className="font-mono metric">68.8%</span>. A straight decision boundary cannot separate the two intertwined classes.</p>
+    <figure className="accuracy">
+      <figcaption>Two-spirals accuracy · Course presentation, slide 2</figcaption>
+      <dl>{[["Single neuron", 68.8], ["2–32–32–1 network", 99.8]].map(([model, score]) =>
+        <div key={model}><dt>{model}</dt><dd>{score}%<span aria-hidden="true" style={{ width: score + "%" }} /></dd></div>
+      )}</dl>
+    </figure>
     <div className="experiment-grid">
       <figure>
         <div role="img" aria-label="Inputs are multiplied by weights, then summed with a bias. An activation function maps the sum to the output." className="neuron">

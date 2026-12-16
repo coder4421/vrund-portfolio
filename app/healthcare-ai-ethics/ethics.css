@@ -104,7 +104,6 @@ article:has(#deep-mode:checked) .general-time { display: none; }
 .ethics-pipeline details { background: var(--case-panel); }
 .ethics-pipeline summary { padding: .65rem .9rem; min-height: 44px; font-weight: 650; cursor: pointer; }
 .ethics-pipeline details p { padding: 0 .9rem 1rem; }
-.ethics-reflection { border-top: 3px solid var(--case-teal); }
 .ethics-competencies { display: flex; flex-wrap: wrap; gap: .55rem; }
 .ethics-competencies li { border: 1px solid var(--case-rule); padding: .25rem .65rem; }
 .ethics-sources { padding-left: 1.4rem; list-style: decimal; overflow-wrap: anywhere; }

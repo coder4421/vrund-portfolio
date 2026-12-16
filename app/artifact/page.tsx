@@ -1,3 +1,5 @@
+import { ArtifactLayout } from "@/components/artifact-layout";
+import { AuroraBackground } from "@/components/aurora-background";
 import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
 import { ConceptsDiagram, ScreenWiseDiagram } from "@/components/artifact-diagrams";
@@ -47,6 +49,7 @@ export default function ArtifactPage() {
     .replace('href="data-challenge-scenarios.html"', `href="${scenarioUrl}"`);
   return <main id="main-content" className="shell collection" tabIndex={-1}>
     <header className="collection-head">
+      <AuroraBackground />
       <p className="eyebrow">AIML-500 · Vrund Patel</p>
       <h1>AI Learning Artifacts</h1>
       <p>A team-built chatbot, a comparison of learning models, a course presentation on AI and leading change, three data challenge scenarios, and a featured healthcare AI ethics case study.</p>
@@ -54,7 +57,7 @@ export default function ArtifactPage() {
     </header>
     <p className="jump-hint">Scroll sideways for all five artifacts <span aria-hidden="true">↔</span></p>
     <ArtifactJumps />
-    <section id="artifact-1" className="artifact-section" aria-labelledby="screenwise-title">
+    <ArtifactLayout id="artifact-1">
       <ArtifactMarkup html={screenwise} />
       <div className="journey">
         <ScreenWiseDiagram />
@@ -66,9 +69,9 @@ export default function ArtifactPage() {
         </div>
       </div>
       <Team />
-    </section>
-    <div className="artifact-section">
-      <ArtifactMarkup html={source("ml-vs-dl").replace(/<(\/?)h([345])\b/g, lowerHeading).replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`).replaceAll('="ml-vs-dl-infographic.webp"', `="${base}/ml-vs-dl-infographic.webp"`)} />
+    </ArtifactLayout>
+    <ArtifactLayout id="artifact-2">
+      <ArtifactMarkup html={sectionBody("ml-vs-dl").replaceAll('="ml-vs-dl-infographic.png"', `="${base}/ml-vs-dl-infographic.png"`).replaceAll('="ml-vs-dl-infographic.webp"', `="${base}/ml-vs-dl-infographic.webp"`)} />
       <div className="model-choice">
         <h3>Which model would I test first?</h3>
         <div><h4>Spam detection</h4><p>Start with word frequencies weighted by how distinctive each word is (TF-IDF). Check which legitimate messages the baseline blocks.</p></div>
@@ -76,8 +79,8 @@ export default function ArtifactPage() {
         <p>These are proposed comparisons. The measured results below come from the separate two-spirals experiment.</p>
       </div>
       <NeuronAndSpirals />
-    </div>
-    <section id="artifact-3" className="artifact-section" aria-labelledby="key-concepts-title">
+    </ArtifactLayout>
+    <ArtifactLayout id="artifact-3">
       <ArtifactMarkup html={concepts} />
       <div className="journey">
         <ConceptsDiagram />
@@ -88,20 +91,20 @@ export default function ArtifactPage() {
       </div>
       <KeyPointsDeck />
       <ArtifactMarkup html={notes} />
-    </section>
-    <section id="artifact-4" className="artifact-section" aria-labelledby="data-challenges-title">
+    </ArtifactLayout>
+    <ArtifactLayout id="artifact-4">
       <ArtifactMarkup html={overview} />
       <DataChallengeScenarios embedded />
-    </section>
-    <section id="artifact-5" className="artifact-section coursework" aria-labelledby="healthcare-ethics-title">
-      <header className="pagehead">
+    </ArtifactLayout>
+    <ArtifactLayout id="artifact-5">
+      <div className="coursework"><header className="pagehead">
         <p>Artifact 05 · Workshop Six · <span className="featured-label">Featured</span></p>
         <h2 id="healthcare-ethics-title">{caseTitle}</h2>
         <p>{intro}</p>
         <p><a href={ethicsUrl}>Read the case study and try the simulator</a></p>
       </header>
-      <ArtifactInformation />
-    </section>
+      <div id="ethics-information"><ArtifactInformation /></div></div>
+    </ArtifactLayout>
     <section id="ai-notes" aria-label="AI notes archive">
       <details className="glass archive">
         <summary>AI notes archive · 2022–2024 <span aria-hidden="true">⌄</span></summary>

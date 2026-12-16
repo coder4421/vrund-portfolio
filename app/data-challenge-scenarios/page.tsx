@@ -1,3 +1,4 @@
+import { ArtifactLayout } from "@/components/artifact-layout";
 import { portfolioOpenGraph, scenarioUrl } from "@/lib/portfolio";
 import { readFileSync } from "node:fs";
 import DataChallengeScenarios from "@/components/scenarios/DataChallengeScenarios";
@@ -21,6 +22,8 @@ export default function ScenarioPage() {
   const html = information.replace(/<(\/?)h([45])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`)
     .replace('href="data-challenge-scenarios.html#references"', 'href="#references"');
   return <main id="main-content" className="scenario-page" tabIndex={-1}>
+    <ArtifactLayout id="artifact-4" standalone>
     <DataChallengeScenarios artifactInformation={<div className="artifact-information" dangerouslySetInnerHTML={{ __html: html }} />} />
+    </ArtifactLayout>
   </main>;
 }

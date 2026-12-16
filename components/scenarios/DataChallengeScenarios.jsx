@@ -43,7 +43,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
           </div>
         </header>
 
-        {!embedded && <div className="context" aria-label="Where this artifact sits in the portfolio">
+        {!embedded && <nav className="context" aria-label="Where this artifact sits in the portfolio">
           <div className="context-head">
             <h2>In the portfolio</h2>
             <a href={ARTIFACTS}>View all artifacts <span aria-hidden="true">→</span></a>
@@ -60,7 +60,7 @@ export default function DataChallengeScenarios({ embedded = false, artifactInfor
               </a>
             ))}
           </div>
-        </div>}
+        </nav>}
       </div>
 
       <ScenarioNav infoTarget={infoTarget} />

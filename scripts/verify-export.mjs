@@ -67,6 +67,8 @@ assert.deepEqual([...artifact.matchAll(/href="#(artifact-\d+)"[^>]*>/g)].slice(0
 ]);
 const ethicsFields = fieldBlocks(ethics);
 assert.equal(ethicsFields.length, 1);
+assert.match(ethicsFields[0][1], /Tools and Technologies Used.*?I used ChatGPT.*?interactive example and proposed architecture/s);
+assert.doesNotMatch(ethics, /Critical reflection|#reflection/i);
 assert.equal(ethicsFields[0][1], collectionFields[4][1]);
 assert.equal(standaloneFields.length, 1);
 for (const [, block] of [...collectionFields, ...standaloneFields]) {
@@ -153,8 +155,8 @@ assert.match(menus[0][1], /href="\/vrund-portfolio\/#contact"/);
 const destinations = [1, 2, 3, 4].map(n => `${base}/artifact/#artifact-${n}`).concat(`${base}/healthcare-ai-ethics/`);
 assert.deepEqual([...completed[1].matchAll(/<h3 class="work-title"><a href="([^"]+)"/g)].map(m => m[1]), [destinations[4], ...destinations.slice(0, 4)]);
 assert.deepEqual([...scenarios.matchAll(/class="ctx-card" href="([^"]+)"/g)].map(m => m[1]), destinations);
-assert.deepEqual([...completed[1].matchAll(/class="work-meta">(\d+)/g)].map(m => m[1]), ["05", "01", "02", "03", "04"]);
-assert.match(completed[1], /class="work-meta">05 \/ <span class="featured-label">Featured<\/span>/);
+assert.deepEqual([...completed[1].matchAll(/class="work-meta"><b>(\d+)<\/b>/g)].map(m => m[1]), ["05", "01", "02", "03", "04"]);
+assert.match(completed[1], /class="work-meta"><b>05<\/b> \/ <span class="featured-label">Featured<\/span>/);
 assert.match(completed[1], /<fieldset class="ranking">.*?synthetic/i);
 assert.equal((completed[1].match(/name="priority"/g) ?? []).length, 2);
 assert.equal((homepage.match(/<details name="pipeline"/g) ?? []).length, 6);
@@ -191,3 +193,15 @@ for (const stale of ["This portfolio currently presents 4", "Four published arti
   assert.ok(![...pages.values(), artifact].some(html => html.includes(stale)), `Stale portfolio content found: ${stale}`);
 }
 console.log("Verified the static instructor URL, 5 artifact information blocks, 11 slide controls, and public export exclusions.");
+
+for (const file of ["404.html", "404/index.html", "_not-found/index.html"]) {
+  const page = readFileSync("out/" + file, "utf8");
+  assert.match(page, /href="#main-content"/);
+  assert.match(page, /<main[^>]*id="main-content"/);
+}
+assert.deepEqual([...completed[1].matchAll(/data-artifact="artifact-(\d)"/g)].map(m => m[1]), ["5", "1", "2", "3", "4"]);
+const timeline = homepage.match(/id="experience"[^>]*>(.*?)<\/section>/s);
+assert.equal(timeline[1].match(/<li>/g).length, 5);
+for (const label of ["5 artifacts", "11 slides", "3 project diagrams", "5 roles"]) {
+  assert.ok(homepage.replaceAll(/<\/?b>/g, "").includes(label), label);
+}

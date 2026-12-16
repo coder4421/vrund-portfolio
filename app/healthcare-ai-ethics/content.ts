@@ -60,12 +60,6 @@ export const architecture = [
   ["Continuous monitoring", "The program owner tracks data drift, delayed outcomes, missed referrals and overrides by group where sample sizes permit. Alerts trigger investigation, reassessment or suspension. Feed findings back into validation."],
 ];
 
-export const reflection = [
-  "I used to assume that a model could be relatively fair if it performed well and left race out of training. This case changed what I look for in an evaluation. Accuracy tells me how well a model predicts its chosen outcome. I also need to ask whether that outcome reflects the decision people are trying to make and who is missed.",
-  "My background in Java full-stack development and healthcare IT led me to focus on integration, functionality and reliability. In future work, I would bring the same attention to defining the target with clinicians, validating inputs from FHIR APIs and testing performance across patient groups before and after deployment.",
-  "I used ChatGPT to assist with case study research, organizing the ethical issues and developing possible mitigations. I also used generative AI to adapt my assignment into this web case study, including the interactive example and proposed architecture.",
-];
-
 export const competencies = ["AI ethics", "Machine learning evaluation", "Algorithmic fairness", "Healthcare interoperability", "Critical thinking", "Responsible AI governance", "Technical communication"];
 
 export const information = {
@@ -74,7 +68,7 @@ export const information = {
   Objective: "Explain how a spending target introduced racial disparity and propose safeguards for allocating additional care.",
   Description: "A Workshop Six critical analysis of a 2019 study, with a research chart, synthetic ranking exercise and proposed oversight workflow.",
   Process: "Review the original study, examine three ethical issues and connect each issue to a mitigation and an accountable role.",
-  "Tools and Technologies Used": "Science and its published Figure 1B, ChatGPT assistance, Next.js, TypeScript and CSS. Spring Boot and FHIR R4 are part of the architecture proposal.",
+  "Tools and Technologies Used": "Science and its published Figure 1B, Next.js, TypeScript and CSS. Spring Boot and FHIR R4 are part of the architecture proposal. I used ChatGPT to assist with case study research, organizing the ethical issues and developing possible mitigations. I also used generative AI to adapt my assignment into this web case study, including the interactive example and proposed architecture.",
   "Value Proposition": "Shows how to evaluate whether a healthcare model supports the decision it was intended to inform.",
   "Unique Value": "Connects a documented allocation disparity to specific checks an integration developer, evaluator and clinical reviewer can own.",
   Relevance: "Applies target validation and subgroup evaluation to healthcare IT and responsible AI governance.",

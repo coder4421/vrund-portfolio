@@ -8,9 +8,9 @@ export function Header() {
   const path = usePathname();
   const home = path.startsWith("/v2/") ? "./" : `${base}/`;
   const navigation = <nav aria-label="Main navigation">
-  <a href={`${home}#completed-artifacts`}>Projects</a>
+  <a href={`${home}#completed-artifacts`}>{path === "/" ? "Selected Work" : "Projects"}</a>
   <a href={`${home}#expertise`}>Expertise</a>
-  <a href={`${home}#about`}>About</a>
+  {path === "/" ? <a href="#experience">Experience</a> : <a href={`${home}#about`}>About</a>}
   <a href={artifactUrl}>Academic portfolio</a>
   <a href={`${home}#contact`}>Contact</a>
 </nav>;
